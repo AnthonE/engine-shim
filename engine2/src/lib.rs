@@ -31,6 +31,7 @@ mod lines;
 mod window;
 mod rendermesh;
 mod serverlist;
+mod sdl_support;
 mod siwe;
 pub mod standin;
 mod state;

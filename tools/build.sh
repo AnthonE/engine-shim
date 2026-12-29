@@ -57,7 +57,7 @@ out=$(cd "$out" && pwd)
 # the samples, the closed natives (bin/win64) or the API docs; and without the
 # other platform's natives and the Linux apphost
 (cd "$SBOX/game" && tar cf - \
-	--exclude=./bin/win64 --exclude=./bin/linuxsteamrt64 --exclude=./sbox-server \
+	--exclude=./bin/win64 --exclude=./bin/linuxsteamrt64 --exclude=./bin/dotnet --exclude=./sbox-server \
 	--exclude=./editor --exclude=./samples --exclude=./templates \
 	--exclude=./unittest --exclude=./addons/editor --exclude=./addons/tools \
 	--exclude='./bin/managed/*.xml' --exclude='./bin/managed/*.so' \
@@ -72,9 +72,10 @@ if [ "$platform" = win-x86_64 ]; then
 	nat=$out/game/bin/win64; mkdir -p "$nat"
 	x86_64-w64-mingw32-strip --strip-debug -o "$nat/engine2.dll" target/x86_64-pc-windows-gnu/release/engine2.dll
 	# the engine modules the managed side loads by name, all this one library
-	for m in vfx_vulkan filesystem_stdio; do cp "$nat/engine2.dll" "$nat/$m.dll"; done
+	for m in vfx_vulkan filesystem_stdio sdl_support; do cp "$nat/engine2.dll" "$nat/$m.dll"; done
 	# SkiaSharp's and HarfBuzz's Windows natives (MIT, NuGet), as setup does Linux's
-	for pkg in skiasharp.nativeassets.win32:3.116.0 harfbuzzsharp.nativeassets.win32:8.3.0; do
+	harf=$(grep -oE 'HarfBuzzSharp/[0-9.]+' "$SBOX/engine/Sandbox.Engine/obj/project.assets.json" | head -n 1 | cut -d/ -f2)
+	for pkg in skiasharp.nativeassets.win32:4.157.2 "harfbuzzsharp.nativeassets.win32:$harf"; do
 		id=${pkg%%:*}; v=${pkg#*:}
 		fetch "https://api.nuget.org/v3-flatcontainer/$id/$v/$id.$v.nupkg" "$id.$v.zip"
 		unzip -q -o -j "$cache/$id.$v.zip" 'runtimes/win-x64/native/*.dll' -d "$nat"
@@ -86,12 +87,12 @@ if [ "$platform" = win-x86_64 ]; then
 	hv=$(ls "$out/dotnet/host/fxr" | sort -V | tail -n 1)
 else
 	nat=$out/game/bin/linuxsteamrt64; mkdir -p "$nat"
-	cp "$SBOX"/game/bin/linuxsteamrt64/libSkiaSharp.so "$SBOX"/game/bin/linuxsteamrt64/libHarfBuzzSharp.so "$nat/"
+	cp "$SBOX"/game/bin/linuxsteamrt64/libSkiaSharp.so "$SBOX"/game/bin/linuxsteamrt64/libHarfBuzzSharp.so "$SBOX"/game/bin/linuxsteamrt64/libSDL3.so.0 "$nat/"
 	cp "$nat"/libSkiaSharp.so "$nat"/libHarfBuzzSharp.so "$out/game/bin/managed/"
 	# without its debug info (the release profile keeps it for profiling: 180 MB)
 	strip --strip-debug -o "$nat/libengine2.so" target/release/libengine2.so
 	# the engine modules the managed side loads by name, all this one library
-	for m in vfx_vulkan filesystem_stdio; do ln -sf libengine2.so "$nat/lib$m.so"; done
+	for m in vfx_vulkan filesystem_stdio sdl_support; do ln -sf libengine2.so "$nat/lib$m.so"; done
 	# the .NET runtime the server's runtimeconfig names (the shared framework
 	# and the host that finds it), not the SDK
 	hv=$(ls "$DOTNET_ROOT/host/fxr" | sort -V | tail -n 1)

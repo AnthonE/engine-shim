@@ -10,6 +10,53 @@ our own servers, on Linux, and later in a browser.
 
 This is research. Nothing here is a product yet.
 
+## Where this stands: s&box of 29 December 2026
+
+`SBOX_PUBLIC_COMMIT` moved 1,891 commits, from 28 October. In between, s&box
+replaced Source 2's renderer with its own (Borealis: C#, Vulkan, Slang
+shaders, MIT, in sbox-public), and took its sound mixing, its windows and
+its Steam calls apart from the native engine or into C#. There is less under
+it to stand in for: `igen_engine` has 3,153 slots (it had 3,578).
+
+Works, on this library, with none of Facepunch's downloads:
+
+- the dedicated server boots, loads Sweeper, hosts it (`status` says so)
+- a headless player joins it, by its own identity and ticket, is sent the
+  game's code, compiles it, and is in ("joined in 1.4s")
+- physics: `tools/physdrop.sh`, `jointrig.sh` and `surfacerig.sh` measure
+  what they did (below)
+- s&box's own renderer starts, on lavapipe, and presents its loading screen
+  to a window; that player joins too
+
+Doesn't yet, or isn't known to:
+
+- **our own renderer** (`render/`, and in `engine2` `camera.rs`, `window.rs`
+  and `render/`) drew the scene native kept. Native keeps none now, so it
+  doesn't build against this s&box; the `render` feature is off by default.
+  What it did is in the sections below, and builds at 7336e94
+- **a frame of a game** in that window hasn't been seen: it stayed on the
+  loading screen or black for as long as it was watched (up to 170 s). The
+  player's load also waits its full 60 seconds on a model that isn't there
+  (`models=True` in "Borealis content still loading")
+- **sound**: s&box mixes in C# and wants a device to play to
+  (`AudioNative`): not answered yet, so a client is silent
+- **models**: `ModelAnimationInstance` (a model's pose) is ported and
+  tested by itself, not yet seen in a game. The engine's own models
+  (`models/dev/box`) come compiled only in Facepunch's download, as before.
+  s&box's new animation graphs (`HAnimGraph2`) are stubs
+- **Sandbox and Grubs** (`SANDBOX_COMMIT`, `tools/fullgame.sh`,
+  `tools/grubs.sh`), the Windows build and `tools/build.sh`'s packages
+  haven't been tried on it
+- **a game's code isn't sandboxed.** s&box now sandboxes games with its own
+  build of .NET, which its download brings; on Microsoft's, which this uses,
+  a game's C# can do what the process can (the server says so as it loads
+  one). Host and join only what you trust
+- players and servers on Facepunch's own builds: never tried. Both ends say
+  their network protocol (1136 here) and refuse another
+
+The sections from "What runs now" on were written and measured on the s&box
+before, except where they say otherwise.
+
 ## How the two halves meet
 
 Measured on sbox-public at the commit in `SBOX_PUBLIC_COMMIT`:
@@ -21,15 +68,20 @@ Measured on sbox-public at the commit in `SBOX_PUBLIC_COMMIT`:
 - The table is written by Facepunch's own generator (`engine/Tools/InteropGen`,
   MIT) from the `.def` files in `engine/Definitions` (MIT). The same
   generator writes the C++ side, so the slot order is exact.
-- The runtime table, `igen_engine`, has 3,578 slots: about 3,000 functions,
-  548 field accessors and the casts between classes, plus 71 managed
-  callbacks the other way. The editor is a separate table, `igen_tools`,
+- The runtime table, `igen_engine`, has 3,153 slots: functions, field
+  accessors and the casts between classes, plus 75 managed callbacks the
+  other way. The editor is a separate table, `igen_tools`,
   with 4,773 slots (the Qt layer the editor's C# draws with). Hammer,
   ModelDoc and AnimGraph's editors add 642, 31 and 3. A game or a server
   needs only `igen_engine`.
-- Besides `engine2`, the managed side calls Valve's `steam_api` directly
-  (Steam networking, lobbies, identity). Its shader compiler loads
-  `vfx_vulkan`. Those need answers too.
+- Steam is behind the same table (`SteamNative`: networking, lobbies,
+  identity, the Workshop).
+- Besides `engine2`, the managed side loads SDL3 for its windows and input,
+  and a client meshoptimizer, all open; and `sdl_support`, which isn't in
+  sbox-public (`engine2/src/sdl_support.rs` answers for it).
+- A string or an array comes back by value (`InteropData`: a pointer, a
+  length, and whether managed is to free it). Ours are lent. `gen/` turns a
+  function here that returns a C string's pointer into one.
 
 ## What runs now
 
@@ -1679,19 +1731,25 @@ library and a Vulkan driver at run time (`apt-get install
 libxkbcommon-x11-0 mesa-vulkan-drivers`: without the first, its window's
 thread panics). `setup.sh` says which are missing.
 Where Microsoft's download host is out of reach, a distribution's SDK does
-(`apt-get install dotnet-sdk-10.0` on Ubuntu 24.04): `setup.sh` takes the
+(`apt-get install dotnet-sdk-11.0`, where it has one): `setup.sh` takes the
 `dotnet` on the path.
 
 ```sh
 sh tools/setup.sh
-sh tools/compile.sh ../sbox-public/game/samples/sweeper
 SBOX=../sbox-public sh spike.sh 90 +shimgame $PWD/../sbox-public/game/samples/sweeper/.sbproj
 ```
+
+A client that draws wants its shaders compiled too, some minutes of every
+core, once: `sh tools/client.sh`. A headless player (`+shimclient` without
+`+shimwindow`) doesn't.
+
+A checkout from before, with the old patch in it, is in the new commit's
+way: `setup.sh` stops and says so.
 
 By hand:
 
 ```sh
-# .NET 10 SDK and Rust
+# .NET 11 SDK and Rust
 git clone https://github.com/Facepunch/sbox-public && cd sbox-public
 git checkout $(cat ../engine-shim/SBOX_PUBLIC_COMMIT)
 git apply ../engine-shim/sbox-public.patch     # below
@@ -1699,9 +1757,11 @@ git apply ../engine-shim/sbox-public.patch     # below
 #   see "Generating the interop" below
 DOTNET_ROOT=~/.dotnet dotnet build engine/Launcher/SboxServer/Sbox-Server.csproj -c Release -p:ApplicationIcon=
 # SkiaSharp and HarfBuzz's Linux natives (MIT, NuGet's *.NativeAssets.Linux)
-#   into game/bin/linuxsteamrt64/ and game/bin/managed/
+#   into game/bin/linuxsteamrt64/ and game/bin/managed/; SDL3 (zlib, NuGet's
+#   SDL3-CS.Linux) into the first
+# the .NET runtime where the launcher looks for it: game/bin/dotnet
 # .NET's reference assemblies (MIT, the SDK's packs/Microsoft.NETCore.App.Ref/
-#   <version>/ref/net10.0/*.dll) into engine/Sandbox.Compiling/EmbeddedRefs/
+#   <version>/ref/net11.0/*.dll) into engine/Sandbox.Compiling/EmbeddedRefs/
 #   before the build: the engine's C# compiler embeds them
 cd ../engine-shim
 sh tools/compile.sh ../sbox-public/game/samples/sweeper      # its scene as engine2 reads it
@@ -1736,17 +1796,16 @@ first.
 - `+shimrun <command>` runs a console command on that player before it
   connects (the server browser's `servers`, say).
 - `+shimwindow` makes that player a game with a window, as s&box's client
-  is (no console app). Its splash closes rather than handing over to the
-  startup screen when there is no menu to show it in, and a camera with
-  tonemapping on but no tonemapper (no graphics device) sets none rather
-  than throwing. An app that fails to start prints where.
+  is (no console app). Its splash goes when there is no menu to wait for.
+  An app that fails to start prints where.
 - A dedicated server running a local project counts as a developer host
   (`NetworkSystem.IsDeveloperHost`). It already sends such a game's code
   to its players (`GameInstanceDll`'s code archives), but told them it was
   no developer host, so they looked for a published package and failed.
-  And it names its game `org.ident#local` to them: a local project that
-  shares its ident with a published game (Facepunch's own Sandbox) sent
-  its players to download the published one, through Steam's workshop.
+  And a player joining one looks for no published package: a local project
+  that shares its ident with a published game (Facepunch's own Sandbox)
+  would send its players to download the published one, through Steam's
+  workshop.
 - A map's entities (its spawn points, soundscapes, static props, the
   generic map objects) stay out of the snapshot, as its lights already
   do: every player builds them from the map's pak, so a player who also
@@ -1755,6 +1814,9 @@ first.
   for itself. Measured: a player of Sandbox on flatgrass has 190, and one
   map object, as the server does.
   These are fixes upstream could take.
+- One line of the screen-space shadows' shader (`(void)pixel_xy;`, which
+  does nothing) goes: Slang's own releases (2026.5.2 and 2026.12, tried)
+  stop at it.
 
 `tools/compile.sh` copies a project's scenes and prefabs to their `_c`
 names, which is all a JSON resource needs here. A GameResource s&box

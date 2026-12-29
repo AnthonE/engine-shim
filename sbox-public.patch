@@ -129,6 +129,20 @@ index aed83f5c3..22c8a298a 100644
  		if ( !NativeLibrary.TryLoad( dllName, out steamApiDll ) )
  		{
  			throw new System.Exception( "Couldn't load bin/win64/steam_api64.dll" );
+diff --git a/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs b/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
+index 3227c9d31..b04817ba7 100644
+--- a/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
++++ b/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
+@@ -170,7 +170,8 @@ internal sealed partial class GameWindow : IDisposable
+ 		// Advance the device normally so that work doesn't accumulate until the reveal frame.
+ 		if ( RenderBackend.Default is BorealisVulkanRenderBackend backend ) backend.FollowFrame();
+ 
+-		if ( !StartupReadiness.TryReveal() )
++		// engine-shim: the splash waits for the menu, which only s&box's own client has (a server's launcher run as a player has none)
++		if ( IMenuDll.Current is not null && !StartupReadiness.TryReveal() )
+ 		{
+ 			if ( borealis is not null && cover.PresentCover( borealis, window.PixelSize ) ) return true;
+ 			StartupReadiness.Reveal( "splash_failed" );
 diff --git a/engine/Sandbox.Engine/Sandbox.Engine.csproj b/engine/Sandbox.Engine/Sandbox.Engine.csproj
 index 3a04449b6..ffec8738a 100644
 --- a/engine/Sandbox.Engine/Sandbox.Engine.csproj
@@ -174,6 +188,20 @@ index 53c830024..b0ee0950e 100644
  		ConnectionInfo = new( this );
  
  		log = new( $"NetworkSystem/{debugName}" );
+diff --git a/engine/Sandbox.GameInstance/GameInstance.cs b/engine/Sandbox.GameInstance/GameInstance.cs
+index 3e26f66b6..bd7c5a707 100644
+--- a/engine/Sandbox.GameInstance/GameInstance.cs
++++ b/engine/Sandbox.GameInstance/GameInstance.cs
+@@ -182,7 +182,8 @@ internal class GameInstance : IGameInstance
+ 
+ 		LoadingScreen.Title = "Fetching Package Info";
+ 		Api.Activity.LoadStage( "fetch" );
+-		_package = await Package.FetchAsync( Ident, false ).WaitAsync( token );
++		// engine-shim: a player takes a developer host's game from the host alone, never a published package that shares its ident
++		_package = IsDeveloperHost && flags.Contains( GameLoadingFlags.Remote ) ? null : await Package.FetchAsync( Ident, false ).WaitAsync( token );
+ 
+ 		// A newer load may have started while we were fetching. Bail before we
+ 		// touch the shared loading screen state that now belongs to it.
 diff --git a/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh b/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh
 index cd8a169ef..d1366ffa4 100644
 --- a/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh
