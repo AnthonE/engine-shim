@@ -150,13 +150,16 @@ pub struct TraceRequest {
     pub tag_require: [u32; 8],
     pub tag_any: [u32; 8],
     pub tag_exclude: [u32; 8],
+    /// As the two above, by the tags' bits in the collision rules (`RuleTags`).
+    pub rule_exclude: u64,
+    pub rule_any: u64,
     pub filter: usize,
     pub trigger_filter: u8,
     pub object_set_mask: u16,
     pub use_hit_position: u8,
     pub shape: TraceShape,
 }
-const _: () = assert!(core::mem::size_of::<TraceRequest>() == 208);
+const _: () = assert!(core::mem::size_of::<TraceRequest>() == 224);
 
 /// PhysicsTrace.Request.Shape: a sphere (radius 0: a ray), a box, a capsule
 /// or a cylinder (a cone when its radii differ), turned by `rotation`.
@@ -282,6 +285,9 @@ const RULE_IGNORE: u8 = 3;
 struct Rules {
     defaults: HashMap<u32, u8>,
     pairs: HashMap<(u32, u32), u8>,
+    /// The tags the rules name, each one's place its bit in a trace's rule
+    /// masks (CollisionTagBits, 64 at most).
+    bits: Vec<u32>,
 }
 
 fn rule_of(v: &serde_json::Value) -> u8 {
@@ -315,6 +321,9 @@ impl Rules {
                 let was = r.pairs.get(&key).copied().unwrap_or(RULE_UNSET);
                 r.pairs.insert(key, was.max(rule));
             }
+        }
+        if let Some(b) = v.get("RuleTags").and_then(|b| b.as_array()) {
+            r.bits = b.iter().map(|t| t.as_u64().unwrap_or(0) as u32).collect();
         }
         r
     }
@@ -1645,10 +1654,16 @@ fn trace_shape(t: &TraceShape) -> Option<(SharedShape, Pose)> {
 
 /// Whether a shape's tags pass a trace's: all of `require`, one of `any`
 /// (if it names any), none of `exclude`.
-fn tags_pass(tags: &[u32], r: &TraceRequest) -> bool {
+/// Whether a shape's tags are ones `r` may hit. `bits` are the collision
+/// rules' tags in bit order; the mask of any and the list of any are one set.
+fn tags_pass(tags: &[u32], r: &TraceRequest, bits: &[u32]) -> bool {
     let (require, any, exclude) = (r.tag_require, r.tag_any, r.tag_exclude);
+    let mask = if r.rule_any | r.rule_exclude == 0 { 0 } else {
+        bits.iter().take(64).enumerate().filter(|(_, t)| tags.contains(t)).fold(0u64, |m, (i, _)| m | 1 << i)
+    };
     require.iter().filter(|&&t| t != 0).all(|t| tags.contains(t))
-        && (any.iter().all(|&t| t == 0) || any.iter().any(|t| *t != 0 && tags.contains(t)))
+        && ((r.rule_any == 0 && any.iter().all(|&t| t == 0)) || mask & r.rule_any != 0 || any.iter().any(|t| *t != 0 && tags.contains(t)))
+        && mask & r.rule_exclude == 0
         && !exclude.iter().any(|t| *t != 0 && tags.contains(t))
 }
 
@@ -1756,7 +1771,7 @@ fn sweep(w: &mut World, r: &TraceRequest, many: bool) -> Vec<(i32, S_PhysicsTrac
             2 if !trigger => return false,
             _ => {}
         }
-        tags_pass(&s.tags, r)
+        tags_pass(&s.tags, r, &shapes.rules.bits)
     };
     let filter = QueryFilter { flags: set_flags(r.object_set_mask), exclude_rigid_body: own, predicate: Some(&pass), ..Default::default() };
     let swept: Option<(SharedShape, Pose)> = if r.body != 0 {
@@ -1926,6 +1941,8 @@ mod tests {
             tag_require: [0; 8],
             tag_any: [0; 8],
             tag_exclude: [0; 8],
+            rule_exclude: 0,
+            rule_any: 0,
             filter: 0,
             trigger_filter: 0,
             object_set_mask: 0,
@@ -1996,6 +2013,19 @@ mod tests {
         let hit = trace(&r, false)[0];
         assert!(hit.f_Fraction < 1.0);
         assert_eq!(hit.f_Tags[0], murmur2("world"));
+        // the same by the rules' tag bits: "ghostfloor" is the second
+        r.tag_any = [0; 8];
+        set_rules(w, &format!(r#"{{"Defaults":{{}},"Pairs":[],"RuleTags":[{},{}]}}"#, murmur2("nothing"), murmur2("ghostfloor")));
+        r.rule_any = 0b01;
+        assert_eq!(trace(&r, false)[0].f_Fraction, 1.0, "none of the tags in the mask");
+        r.tag_any[0] = murmur2("ghostfloor");
+        assert!(trace(&r, false)[0].f_Fraction < 1.0, "but one in the list, which is the same set");
+        r.tag_any[0] = 0;
+        r.rule_any = 0b10;
+        assert!(trace(&r, false)[0].f_Fraction < 1.0);
+        (r.rule_any, r.rule_exclude) = (0, 0b10);
+        assert_eq!(trace(&r, false)[0].f_Fraction, 1.0);
+        r.rule_exclude = 0;
         // a ball tagged "ghost", which the rules say ignores "ghostfloor": it falls through
         set_rules(w, r#"{"Defaults":{"solid":"Collide"},"Pairs":[{"a":"ghost","b":"ghostfloor","r":"Ignore"}]}"#);
         let ball = ptr();

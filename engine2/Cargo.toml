@@ -10,10 +10,12 @@ crate-type = ["cdylib", "rlib"]
 path = "src/lib.rs"
 
 [features]
-# What a client draws (render/): wgpu and what it brings. A server can
-# build without it.
-default = ["render"]
-render = ["dep:wgpu", "dep:pollster", "dep:bytemuck", "dep:glam", "dep:winit", "dep:cpal"]
+default = []
+# Our own drawing (render/, camera.rs, window.rs): wgpu and what it brings.
+# It drew the scene s&box kept in native, which s&box took into C# in December
+# 2026 with a renderer of its own (Borealis, MIT): this doesn't build against
+# the s&box we pin now. The last it does is 9aac470e (this repository at 7336e94).
+render = ["dep:wgpu", "dep:pollster", "dep:bytemuck", "dep:winit", "dep:cpal"]
 
 [dependencies]
 # Sign-In With Ethereum: recover a signer (secp256k1) from a keccak digest.
@@ -44,12 +46,13 @@ texture2ddecoder = "0.1.2"
 ruzstd = "0.8"
 # Sound: MP3 decoded in pure Rust (a project's sources; compiled sounds are PCM).
 puremp3 = "0.1"
+# A pose as matrices (standin.rs), and what drawing computes with.
+glam = "0.30"
 # Drawing (feature "render"): wgpu (Vulkan, Metal, DX12, GL; WebGPU in a
-# browser), and the math and byte casts it takes.
+# browser), and the byte casts it takes.
 wgpu = { version = "25", optional = true }
 pollster = { version = "0.4", optional = true }
 bytemuck = { version = "1", features = ["derive"], optional = true }
-glam = { version = "0.30", optional = true }
 # A client's window and its input (feature "render"): X11 and Wayland
 # loaded at run time, Windows, macOS; what SDL is to s&box.
 winit = { version = "0.30", optional = true }

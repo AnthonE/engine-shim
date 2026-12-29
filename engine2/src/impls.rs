@@ -117,7 +117,6 @@ fn pace_60hz() {
 
 /// The swap chain the scene system draws its main views to (SetMainSwapChain).
 static MAIN_SWAP_CHAIN: AtomicU64 = AtomicU64::new(0);
-pub unsafe fn g_pSceneSystem_SetMainSwapChain(sc: usize) { MAIN_SWAP_CHAIN.store(sc as u64, Ordering::Relaxed) }
 
 // ---- images
 
@@ -326,21 +325,6 @@ pub unsafe fn globalSdl_PresentWindowPixels(w: usize, width: i32, height: i32, p
 }
 
 // the swap chain: a window the main camera draws to (window.rs)
-pub unsafe fn g_pRenderDevice_CreateSwapChain(window: usize, _mode: usize, _name: usize) -> usize { win::create_swap_chain(window) }
-pub unsafe fn g_pRenderDevice_DestroySwapChain(_sc: usize) {}
-pub unsafe fn g_pRenderDevice_CanRenderToSwapChain(sc: usize) -> i32 { (win::window_of_swap_chain(sc) != 0) as i32 }
-pub unsafe fn g_pRenderDevice_UpdateSwapChain(sc: usize, _mode: usize) -> i32 { (win::window_of_swap_chain(sc) != 0) as i32 }
-pub unsafe fn g_pRenderDevice_GetSwapChainInfo(sc: usize) -> crate::slots::S_RenderDeviceInfo_t {
-    use crate::slots::{S_RenderDeviceInfo_t, S_RenderDisplayMode_t};
-    let (w, h) = win::size(win::window_of_swap_chain(sc));
-    S_RenderDeviceInfo_t {
-        f_m_DisplayMode: S_RenderDisplayMode_t { f_m_nWidth: w, f_m_nHeight: h, f_m_Format: 0, f_m_nRefreshRateNumerator: 60, f_m_nRefreshRateDenominator: 1 },
-        f_m_nMultisampleType: 0, f_m_nModeUsage: 0, f_m_bWaitForVSync: 1, f_m_bIsMainWindow: 1,
-    }
-}
-pub unsafe fn g_pRenderDevice_Present(sc: usize) -> i32 { win::present(sc) as i32 }
-/// The main camera's view, drawn for a swap chain (SceneCamera.Render).
-pub unsafe fn CCameraRenderer_Render(camera: usize, sc: usize) { win::draw_camera(camera, sc) }
 
 // ---- the render device's data (gpu.rs): render attributes, GPU buffers,
 // bindless indices, scene views and managed layers, render contexts
@@ -371,10 +355,6 @@ pub unsafe fn CRndrttrbts_GetBoolValue(a: usize, k: S_Sandbox_StringToken, d: i3
 pub unsafe fn CRndrttrbts_SetVector2DValue(a: usize, k: S_Sandbox_StringToken, v: usize) {
     if let Some(v) = unsafe { rd::<[f32; 2]>(v) } { gpu::set(a, k.f_Value, Val::Vec2(v)) }
 }
-pub unsafe fn CRndrttrbts_GetVector2DValue(a: usize, k: S_Sandbox_StringToken, d: usize) -> S_Vector2 {
-    let v = match gpu::get(a, k.f_Value) { Some(Val::Vec2(v)) => v, _ => unsafe { rd::<[f32; 2]>(d) }.unwrap_or_default() };
-    unsafe { std::mem::transmute(v) }
-}
 pub unsafe fn CRndrttrbts_SetVectorValue(a: usize, k: S_Sandbox_StringToken, v: usize) {
     if let Some(v) = unsafe { rd::<[f32; 3]>(v) } { gpu::set(a, k.f_Value, Val::Vec3(v)) }
 }
@@ -398,181 +378,23 @@ pub unsafe fn CRndrttrbts_GetVMatrixValue(a: usize, k: S_Sandbox_StringToken, d:
 }
 pub unsafe fn CRndrttrbts_SetIntVector4DValue(a: usize, k: S_Sandbox_StringToken, x: i32, y: i32, z: i32, w: i32) { gpu::set(a, k.f_Value, Val::IntVec4([x, y, z, w])) }
 pub unsafe fn CRndrttrbts_SetStringValue(a: usize, k: S_Sandbox_StringToken, v: usize) { gpu::set(a, k.f_Value, Val::String(unsafe { read(v) })) }
-pub unsafe fn CRndrttrbts_SetTextureValue(a: usize, k: S_Sandbox_StringToken, t: usize, _mip: i32) { gpu::set(a, k.f_Value, Val::Texture(t)) }
-pub unsafe fn CRndrttrbts_GetTextureValue(a: usize, k: S_Sandbox_StringToken, d: usize) -> usize { match gpu::get(a, k.f_Value) { Some(Val::Texture(t)) => t, _ => d } }
 pub unsafe fn CRndrttrbts_SetSamplerValue(a: usize, k: S_Sandbox_StringToken, v: usize) { gpu::set(a, k.f_Value, Val::Sampler(v)) }
-pub unsafe fn CRndrttrbts_SetBufferValue(a: usize, k: S_Sandbox_StringToken, v: usize) { gpu::set(a, k.f_Value, Val::Buffer(v)) }
 pub unsafe fn CRndrttrbts_SetPtrValue(a: usize, k: S_Sandbox_StringToken, v: usize) { gpu::set(a, k.f_Value, Val::Ptr(v)) }
 pub unsafe fn CRndrttrbts_DeleteFloatValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
 pub unsafe fn CRndrttrbts_DeleteIntValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteComboValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteBoolValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
 pub unsafe fn CRndrttrbts_DeleteVector2DValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteVectorValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
 pub unsafe fn CRndrttrbts_DeleteVector4DValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteVMatrixValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteStringValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeleteTextureValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
-pub unsafe fn CRndrttrbts_DeletePtrValue(a: usize, k: S_Sandbox_StringToken) { gpu::delete(a, k.f_Value) }
 
-/// BufferDesc_t: elements, each's size, its debug name.
-pub unsafe fn g_pRenderDevice_CreateGPUBuffer(kind: i64, desc: usize, _usage: i64, name: usize) -> usize {
-    #[repr(C)] #[derive(Clone, Copy)] struct Desc { elements: i32, size: i32, name: usize, budget: usize }
-    let Some(d) = (unsafe { rd::<Desc>(desc) }) else { return 0 };
-    gpu::new_buffer(kind, d.elements, d.size, &unsafe { read(name) })
-}
-pub unsafe fn g_pRenderDevice_DestroyGPUBuffer(b: usize) { gpu::free_buffer(b) }
-pub unsafe fn RenderTools_SetGPUBufferData(_ctx: usize, b: usize, data: usize, size: u32, offset: u32) {
-    if data == 0 || size == 0 { return; }
-    gpu::write_buffer(b, unsafe { core::slice::from_raw_parts(data as *const u8, size as usize) }, offset as usize)
-}
-pub unsafe fn g_pRenderDevice_GetTextureViewIndex(t: usize, _color_space: u8, _dim: i64) -> i32 { gpu::texture_index(t) }
-/// CSamplerStateDesc (16 bytes): one sampler object per description.
-pub unsafe fn g_pRenderDevice_FindOrCreateSamplerState(desc: usize) -> usize {
-    match unsafe { rd::<[u8; 16]>(desc) } { Some(d) => gpu::sampler(&d), None => crate::handles::object() }
-}
-/// A texture managed makes (Texture.Create's builder: an image it decoded,
-/// an SVG it drew, a thumbnail, a render target), its first pixels with it
-/// or not (TextureCreationConfig_t, 44 bytes).
-pub unsafe fn g_pRenderDevice_FindOrCreateTexture2(name: usize, anonymous: i32, config: usize, data: usize, size: i32) -> usize {
-    let Some(c) = (unsafe { rd::<[u8; 44]>(config) }) else { return 0 };
-    let pixels: &[u8] = if data != 0 && size > 0 { unsafe { core::slice::from_raw_parts(data as *const u8, size as usize) } } else { &[] };
-    gpu::create_texture(&unsafe { read(name) }, anonymous != 0, &c, pixels)
-}
-/// Rect3D: x, y, z, width, height, depth.
-pub unsafe fn g_pRenderDevice_AsyncSetTextureData2(t: usize, data: usize, size: i32, rect: usize) {
-    if data == 0 || size <= 0 { return; }
-    let r = unsafe { rd::<[i32; 6]>(rect) }.unwrap_or_default();
-    gpu::write_texture(t, unsafe { core::slice::from_raw_parts(data as *const u8, size as usize) }, r)
-}
-pub unsafe fn g_pRenderDevice_ClearTexture(t: usize, c: S_Color32) { gpu::clear_texture(t, [c.f_r, c.f_g, c.f_b, c.f_a]) }
-/// Made as a render target (TSPEC_RENDER_TARGET in its config's flags): what
-/// RenderTarget.From asks before it draws into one.
-pub unsafe fn g_pRenderDevice_IsTextureRenderTarget(t: usize) -> i32 { gpu::is_render_target(t) as i32 }
-pub unsafe fn g_pRenderDevice_GetTextureDesc(t: usize) -> usize { gpu::texture_desc(t) as usize }
-/// What managed's Texture.Width, Height and Mips read: here the same
-/// description (a file's from its header, every mip it holds).
-pub unsafe fn g_pRenderDevice_GetOnDiskTextureDesc(t: usize) -> usize { gpu::texture_desc(t) as usize }
-/// A texture is its own binding (managed caches its wrappers by it) and
-/// its own strong handle; it's loaded once made.
-pub unsafe fn CTextureBase_GetBindingPtr(t: usize) -> usize { t }
-pub unsafe fn CTextureBase_CopyStrongHandle(t: usize) -> usize { t }
-pub unsafe fn CTextureBase_IsStrongHandleLoaded(t: usize) -> i32 { (t != 0) as i32 }
-pub unsafe fn g_pRenderDevice_GetSamplerIndex(s: usize) -> i32 { gpu::sampler_index(s) }
-/// A material's mode for a layer: here, the material itself.
-pub unsafe fn IMaterial2_GetMode(m: usize, _mode: S_Sandbox_StringToken) -> usize { m }
-pub unsafe fn IMaterial2_GetMode_1(m: usize) -> usize { m }
-pub unsafe fn IMaterial2_GetMode_2(m: usize, _layer: usize) -> usize { m }
 
-/// A camera renderer, made for managed's camera (its id: the view's m_ManagedCameraId).
-pub unsafe fn CCameraRenderer_Create(_name: usize, camera_id: i32) -> usize {
-    let p = crate::handles::object();
-    CAMERA_IDS.lock().unwrap().insert(p, camera_id);
-    p
-}
 pub static CAMERA_IDS: Mutex<std::collections::BTreeMap<usize, i32>> = Mutex::new(std::collections::BTreeMap::new());
 pub fn camera_id(camera: usize) -> i32 { CAMERA_IDS.lock().unwrap().get(&camera).copied().unwrap_or(0) }
 
-pub unsafe fn ISceneView_GetRenderAttributesPtr(v: usize) -> usize { gpu::device().views.get(&v).map(|v| v.attrs).unwrap_or(0) }
-pub unsafe fn ISceneView_AddManagedProceduralLayer(v: usize, name: usize, viewport: usize, callback: usize, _before: usize, _delete: i32) -> usize {
-    let layer = gpu::add_layer(v, &unsafe { read(name) }, callback);
-    // its viewport, which managed reads back to restore the frame's after a render target (Layer.m_viewport)
-    unsafe { crate::state::set_from::<crate::slots::S_NativeEngine_RenderViewport>(layer, crate::slots::PROP__ISceneLayer_m_viewport, viewport) };
-    layer
-}
-pub unsafe fn ISceneLayer_GetRenderAttributesPtr(l: usize) -> usize { gpu::device().layers.get(&l).map(|l| l.attrs).unwrap_or(0) }
-pub unsafe fn RndrPplnTls_TargetSupportsSrgbWrite(_v: usize, _target: usize) -> i32 { 1 }
-pub unsafe fn RndrPplnTls_GetTargetWidth(v: usize, _target: usize) -> i32 { gpu::device().views.get(&v).map(|v| v.width).unwrap_or(0) }
-pub unsafe fn RndrPplnTls_GetTargetHeight(v: usize, _target: usize) -> i32 { gpu::device().views.get(&v).map(|v| v.height).unwrap_or(0) }
 
-pub unsafe fn RenderTools_SetRenderState(ctx: usize, attrs: usize, mode: usize, _layout: usize, _stats: usize) -> i32 { gpu::set_state(ctx, attrs, mode) as i32 }
-pub unsafe fn IRenderContext_GetAttributesPtrForModify(_ctx: usize) -> usize { gpu::new_attrs() }
-/// A scene object's own attributes (SceneObject.Attributes): one set per
-/// object, kept, so what a game sets on it is there when it's drawn.
-pub unsafe fn CSceneObject_GetAttributesPtrForModify(obj: usize) -> usize { gpu::object_attrs(obj) }
-pub unsafe fn CScnnmtblbjct_GetAttributesPtrForModify(obj: usize) -> usize { gpu::object_attrs(obj) }
-pub unsafe fn CDynmcScnbjct_GetAttributesPtrForModify(obj: usize) -> usize { gpu::object_attrs(obj) }
-pub unsafe fn IRenderContext_BindIndexBuffer(ctx: usize, b: usize, offset: i32) -> i32 { gpu::with_context(ctx, |c| c.index_buffer = Some((b, 2, offset))); 1 }
-pub unsafe fn IRenderContext_BindIndexBuffer_1(ctx: usize, b: usize, size: i32, offset: i32) -> i32 { gpu::with_context(ctx, |c| c.index_buffer = Some((b, size, offset))); 1 }
-pub unsafe fn IRenderContext_SetScissorRect(ctx: usize, rect: usize) {
-    let r = unsafe { rd::<[i32; 4]>(rect) };
-    gpu::with_context(ctx, |c| c.scissor = r)
-}
-/// A GPU buffer bound to draw vertices from (Graphics.Draw with a vertex
-/// buffer: a line's); slot 0 is the one kept.
-pub unsafe fn IRenderContext_BindVertexBuffer_2(ctx: usize, slot: i32, b: usize, offset: i32) -> i32 {
-    if slot == 0 { gpu::with_context(ctx, |c| c.vertex_buffer = Some((b, offset))); }
-    1
-}
-pub unsafe fn IRenderContext_Draw(ctx: usize, prim: i64, first: i32, count: i32) { gpu::record(ctx, prim, first, count, 1, 0, false) }
-/// What a render context draws into: the UI layer's, the view it was made for.
-pub unsafe fn IRenderContext_GetViewport(ctx: usize) -> crate::slots::S_NativeEngine_RenderViewport {
-    let [x, y, w, h] = gpu::device().contexts.get(&ctx).map(|c| c.viewport).unwrap_or_default();
-    crate::slots::S_NativeEngine_RenderViewport { f__m_nVersion_k__BackingField: 0, f__m_nTopLeftX_k__BackingField: x, f__m_nTopLeftY_k__BackingField: y, f__m_nWidth_k__BackingField: w, f__m_nHeight_k__BackingField: h, f__MinZ_k__BackingField: 0.0, f__MaxZ_k__BackingField: 1.0 }
-}
-/// What a render context draws into (Graphics.RenderTarget): a texture managed
-/// made, with or without a depth target (none is kept here) and the layer whose
-/// colour stands in where it gives none.
-pub unsafe fn IRenderContext_BindRenderTargets(ctx: usize, color: usize, _depth: usize, _layer: usize) { gpu::bind_target(ctx, color) }
-/// A standalone renderer's target: colour only.
-pub unsafe fn IRenderContext_BindRenderTargets_1(ctx: usize, color: usize) { gpu::bind_target(ctx, color) }
-/// A swap chain's: the frame, here.
-pub unsafe fn IRenderContext_BindRenderTargets_2(ctx: usize, _swap_chain: usize, _color: i32, _depth: i32) { gpu::bind_target(ctx, 0) }
-/// Back to the layer's own (the frame).
-pub unsafe fn IRenderContext_RestoreRenderTargets(ctx: usize, _layer: usize) { gpu::bind_target(ctx, 0) }
 /// Where a context draws in its target. One with no size (a layer whose
 /// viewport managed never set) leaves it as it was.
 fn set_viewport(ctx: usize, v: [i32; 4]) {
     if v[2] > 0 && v[3] > 0 { gpu::with_context(ctx, |c| c.viewport = v) }
 }
-pub unsafe fn IRenderContext_SetViewport(ctx: usize, rect: usize) {
-    if let Some(r) = unsafe { rd::<crate::slots::S_NativeRect>(rect) } { set_viewport(ctx, [r.f_x, r.f_y, r.f_w, r.f_h]) }
-}
-pub unsafe fn IRenderContext_SetViewport_1(ctx: usize, viewport: usize) {
-    if let Some(v) = unsafe { rd::<crate::slots::S_NativeEngine_RenderViewport>(viewport) } {
-        set_viewport(ctx, [v.f__m_nTopLeftX_k__BackingField, v.f__m_nTopLeftY_k__BackingField, v.f__m_nWidth_k__BackingField, v.f__m_nHeight_k__BackingField])
-    }
-}
-pub unsafe fn IRenderContext_SetViewport_2(ctx: usize, x: i32, y: i32, w: i32, h: i32) { set_viewport(ctx, [x, y, w, h]) }
-/// What it draws into cleared (Graphics.Clear): its colour, if asked; there's no depth or stencil to clear here.
-pub unsafe fn IRenderContext_Clear(ctx: usize, color: usize, clear_color: i32, _depth: i32, _stencil: i32) {
-    if clear_color == 0 { return; }
-    let c = unsafe { rd::<[f32; 4]>(color) }.unwrap_or_default();
-    gpu::record_clear(ctx, c)
-}
-/// A draw with its vertices given (Graphics.Draw, DrawQuad), in a vertex layout managed made.
-pub unsafe fn RenderTools_Draw(ctx: usize, prim: i64, layout: usize, vertices: usize, count: i32, indices: usize, index_count: i32, _stats: usize) {
-    let Some(l) = crate::rendermesh::layout_of(layout) else { return };
-    if vertices == 0 || count <= 0 || l.size == 0 { return; }
-    let bytes = unsafe { core::slice::from_raw_parts(vertices as *const u8, count as usize * l.size) }.to_vec();
-    let indices = if indices != 0 && index_count > 0 { unsafe { core::slice::from_raw_parts(indices as *const u16, index_count as usize) }.to_vec() } else { Vec::new() };
-    // the first few said: what drew this way, and through what
-    static SAID: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-    if SAID.fetch_add(1, std::sync::atomic::Ordering::Relaxed) < 8 {
-        let material = gpu::device().contexts.get(&ctx).map(|c| c.material);
-        crate::trace::note(&format!("RenderTools.Draw: {count} vertices, primitive {prim}, {} context, material {:?}", if material.is_some() { "a recording" } else { "an unknown" },
-            material.map(|m| crate::camera::material_shader(m).unwrap_or_else(|| format!("{m:#x}")))));
-    }
-    gpu::record_inline(ctx, prim, gpu::Inline { layout, stride: l.size, count: count as usize, bytes, indices })
-}
-/// What's been drawn so far copied into a texture (Graphics.GrabFrameTexture: a backdrop's).
-pub unsafe fn RenderTools_ResolveFrameBuffer(ctx: usize, texture: usize, _viewport: usize) {
-    static SAID: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
-    if SAID.fetch_add(1, std::sync::atomic::Ordering::Relaxed) < 8 {
-        crate::trace::note(&format!("RenderTools.ResolveFrameBuffer: into {texture:#x}, {} context", if gpu::device().contexts.contains_key(&ctx) { "a recording" } else { "an unknown" }));
-    }
-    gpu::record_grab(ctx, texture)
-}
-/// A compute shader dispatched (ComputeShader.DispatchWithAttributes): its
-/// material's mode (the material, here) names the shader; the sprite
-/// batch's run on the CPU (sprites.rs).
-pub unsafe fn RenderTools_Compute(_ctx: usize, attrs: usize, mode: usize, x: i32, y: i32, z: i32) {
-    let shader = crate::camera::material_shader(mode).unwrap_or_default();
-    crate::sprites::dispatch(&shader, attrs, [x, y, z])
-}
-/// A view's frustum is the view: what Graphics asks of it while a custom
-/// object renders is where its camera is (sprites.rs keeps it).
-pub unsafe fn ISceneView_GetFrustum(v: usize) -> usize { v }
 pub unsafe fn CFrustum_GetCameraPosition(_f: usize) -> S_Vector3 {
     let p = crate::sprites::eye().map(|e| e.position).unwrap_or_default();
     S_Vector3 { f__vec: crate::slots::S_System_Numerics_Vector3 { f_X: p[0], f_Y: p[1], f_Z: p[2] } }
@@ -581,41 +403,16 @@ pub unsafe fn CFrustum_GetCameraAngles(_f: usize) -> crate::slots::S_Angles {
     let [pitch, yaw, roll] = crate::sprites::eye().map(|e| e.angles).unwrap_or_default();
     crate::slots::S_Angles { f_pitch: pitch, f_yaw: yaw, f_roll: roll }
 }
-pub unsafe fn IRenderContext_DrawInstanced(ctx: usize, prim: i64, first: i32, count: i32, instances: i32) { gpu::record(ctx, prim, first, count, instances, 0, false) }
-pub unsafe fn IRenderContext_DrawIndexed(ctx: usize, prim: i64, first: i32, count: i32, _max: i32, base: i32) { gpu::record(ctx, prim, first, count, 1, base, true) }
-pub unsafe fn IRenderContext_DrawIndexedInstanced(ctx: usize, prim: i64, first: i32, count: i32, instances: i32, _max: i32, base: i32) { gpu::record(ctx, prim, first, count, instances, base, true) }
 
 // ---- sound: audio.rs. Managed mixes; native reads its sounds, keeps its
 // buffers, paces it and takes the mix.
 
 use crate::audio;
 
-pub unsafe fn g_pAudioDevice_Name() -> usize { cstr("engine-shim") }
-pub unsafe fn g_pAudioDevice_ChannelCount() -> u32 { audio::CHANNELS as u32 }
-pub unsafe fn g_pAudioDevice_MixChannelCount() -> u32 { audio::CHANNELS as u32 }
-pub unsafe fn g_pAudioDevice_BitsPerSample() -> u32 { 16 }
-pub unsafe fn g_pAudioDevice_BytesPerSample() -> u32 { 2 }
-pub unsafe fn g_pAudioDevice_SampleRate() -> u32 { audio::RATE }
-pub unsafe fn g_pAudioDevice_IsValid() -> i32 { 1 }
-pub unsafe fn g_pAudioDevice_IsActive() -> i32 { 1 }
-pub unsafe fn g_pAudioDevice_SendOutput(buffers: usize) {
-    if let Some(b) = unsafe { audio::device_buffers(buffers) } { audio::send(b) }
-}
 
-pub unsafe fn g_pSndSystmntrnl_PrecacheSound(name: usize) -> usize { audio::precache(&unsafe { read(name) }) }
-pub unsafe fn g_pSndSystmntrnl_CreateSound(name: usize, channels: i32, rate: i32, format: i32, frames: i32, _duration: f32, loop_start: i32, loop_end: i32, data: usize, size: i32) -> usize {
-    let bytes = if data == 0 || size <= 0 { &[][..] } else { unsafe { core::slice::from_raw_parts(data as *const u8, size as usize) } };
-    audio::create(&unsafe { read(name) }, channels, rate, format, frames, loop_start, loop_end, bytes)
-}
-pub unsafe fn g_pSndSystmntrnl_PreloadSound(_sfx: usize) {}
 
 // a sound (CSfxTable), and its resource (VSound_t): the same object here
 fn sfx<T>(p: usize, f: impl FnOnce(&audio::Sound) -> T, otherwise: T) -> T { audio::sound(p).map(|s| f(&s)).unwrap_or(otherwise) }
-pub unsafe fn CSfxTable_GetCacheStatus(p: usize) -> i32 { sfx(p, |s| if s.failed { 0 } else { 2 }, 0) }
-pub unsafe fn CSfxTable_GetSampleCount(p: usize) -> i32 { sfx(p, |s| s.frames() as i32, 0) }
-pub unsafe fn CSfxTable_IsValidForPlayback(p: usize) -> i32 { sfx(p, |s| !s.failed && s.frames() > 0, false) as i32 }
-pub unsafe fn CSfxTable_FailedResourceLoad(p: usize) -> i32 { sfx(p, |s| s.failed, true) as i32 }
-pub unsafe fn CSfxTable_GetSound(p: usize) -> usize { p }
 /// Its samples as 16-bit: mono (channels averaged), or as recorded, interleaved.
 unsafe fn samples16(p: usize, out: usize, n: u32, interleaved: bool) -> i32 {
     let Some(s) = audio::sound(p).filter(|s| !s.failed) else { return 0 };
@@ -627,92 +424,38 @@ unsafe fn samples16(p: usize, out: usize, n: u32, interleaved: bool) -> i32 {
     for (o, x) in out.iter_mut().zip(it) { *o = (x.clamp(-1.0, 1.0) * 32767.0) as i16; }
     1
 }
-pub unsafe fn CSfxTable_GetSamples(p: usize, out: usize, n: u32) -> i32 { unsafe { samples16(p, out, n, false) } }
-pub unsafe fn CSfxTable_GetSamplesInterleaved(p: usize, out: usize, n: u32) -> i32 { unsafe { samples16(p, out, n, true) } }
-pub unsafe fn CSfxTable_CreateMixer(p: usize) -> usize {
-    let m = audio::new_mixer(p);
-    // a player mixes what it plays; a dedicated server has nobody to hear it
-    if m != 0 && DEDICATED.load(Ordering::Relaxed) == 0 { audio::start() }
-    m
-}
-pub unsafe fn VSound_t_IsStrongHandleValid(p: usize) -> i32 { audio::sound(p).is_some() as i32 }
-pub unsafe fn VSound_t_IsStrongHandleLoaded(p: usize) -> i32 { sfx(p, |s| !s.failed, false) as i32 }
-pub unsafe fn VSound_t_IsError(p: usize) -> i32 { sfx(p, |s| s.failed, true) as i32 }
-pub unsafe fn VSound_t_CopyStrongHandle(p: usize) -> usize { p }
-pub unsafe fn VSound_t_DestroyStrongHandle(_p: usize) {}
-pub unsafe fn VSound_t_GetBindingPtr(p: usize) -> usize { p }
-pub unsafe fn VSound_t_format(p: usize) -> i64 { sfx(p, |s| s.format as i64, 0) }
-pub unsafe fn VSound_t_BitsPerSample(p: usize) -> i32 { sfx(p, |s| if s.format == audio::PCM8 { 8 } else { 16 }, 16) }
-pub unsafe fn VSound_t_BytesPerSample(p: usize) -> i32 { sfx(p, |s| if s.format == audio::PCM8 { 1 } else { 2 }, 2) }
-pub unsafe fn VSound_t_channels(p: usize) -> i32 { sfx(p, |s| s.channels as i32, 1) }
-pub unsafe fn VSound_t_m_sampleFrameSize(p: usize) -> i32 { unsafe { VSound_t_BytesPerSample(p) * VSound_t_channels(p) } }
-pub unsafe fn VSound_t_m_rate(p: usize) -> i32 { sfx(p, |s| s.rate as i32, audio::RATE as i32) }
-pub unsafe fn VSound_t_Duration(p: usize) -> f32 { sfx(p, |s| s.duration(), 0.0) }
 
 // a voice's place in its sound (CAudioMixer)
 fn mixer<T>(p: usize, f: impl FnOnce(&mut audio::Mixer) -> T, otherwise: T) -> T { audio::with_mixer(p, f).unwrap_or(otherwise) }
-pub unsafe fn CAudioMixer_Dispose(p: usize) { audio::drop_mixer(p) }
-pub unsafe fn CAudioMixer_GetSamplePosition(p: usize) -> i32 { mixer(p, |m| m.position as i32, 0) }
-pub unsafe fn CAudioMixer_SetSamplePosition(p: usize, at: i32) { mixer(p, |m| m.position = at.max(0) as f64, ()) }
-pub unsafe fn CAudioMixer_GetPositionForSave(p: usize) -> i32 { unsafe { CAudioMixer_GetSamplePosition(p) } }
-pub unsafe fn CAudioMixer_SetPositionFromSaved(p: usize, at: i32) { unsafe { CAudioMixer_SetSamplePosition(p, at) } }
-pub unsafe fn CAudioMixer_ShouldContinueMixing(p: usize) -> i32 { mixer(p, |m| !m.finished(), false) as i32 }
-pub unsafe fn CAudioMixer_IsReadyToMix(p: usize) -> i32 { audio::with_mixer(p, |_| ()).is_some() as i32 }
-pub unsafe fn CAudioMixer_SetSampleEnd(p: usize, end: u32) { mixer(p, |m| m.end = Some(end), ()) }
-/// Positive: wait that many samples first; negative: skip ahead.
-pub unsafe fn CAudioMixer_DelayOrSkipSamples(p: usize, n: i32) {
-    mixer(p, |m| if n >= 0 { m.delay += n as i64 } else { m.position += (-n) as f64 }, ())
-}
-pub unsafe fn CAudioMixer_GetSfxTable(p: usize) -> usize { mixer(p, |m| m.sfx, 0) }
-pub unsafe fn CAudioMixer_GetSampleCount(p: usize) -> i32 { mixer(p, |m| m.sound.frames() as i32, 0) }
-pub unsafe fn CAudioMixer_GetChannelCount(p: usize) -> i32 { mixer(p, |m| m.sound.channels as i32, 1) }
-pub unsafe fn CAudioMixer_SetTimeScale(p: usize, scale: f32) -> i32 { mixer(p, |m| { m.time_scale = scale; true }, false) as i32 }
-pub unsafe fn CAudioMixer_EnableLooping(p: usize, on: i32) { mixer(p, |m| m.looping = on != 0, ()) }
-pub unsafe fn CAudioMixer_ReadToBuffer(p: usize, pitch: f32, buffers: usize) {
-    let Some(b) = (unsafe { audio::device_buffers(buffers) }) else { return };
-    let mut out: Vec<&mut [f32; audio::SAMPLES]> = b.bufs.iter_mut().map(|x| &mut x.0).collect();
-    if audio::with_mixer(p, |m| m.read(pitch, &mut out)).is_none() { for o in out.iter_mut() { o.fill(0.0) } }
-    audio::debug("read", &out[0][..]);
-}
 
 // mix buffers: 512 floats, managed's to fill through their pointer
-pub unsafe fn CAudioMixBuffer_Create() -> usize { audio::new_buffer() }
-pub unsafe fn CAudioMixBuffer_Dispose(p: usize) { unsafe { audio::free_buffer(p) } }
-pub unsafe fn CAudioMixBuffer_GetDataPointer(p: usize) -> usize { p }
-pub unsafe fn CAudioMixBuffer_Silence(p: usize) { if let Some(b) = unsafe { audio::buffer(p) } { b.fill(0.0) } }
-pub unsafe fn CAudioMixBuffer_AbsLevel(p: usize) -> f32 { unsafe { audio::buffer(p) }.map(|b| audio::levels(b).0).unwrap_or(0.0) }
-pub unsafe fn CAudioMixBuffer_AvergeLevel(p: usize) -> f32 { unsafe { audio::buffer(p) }.map(|b| audio::levels(b).1).unwrap_or(0.0) }
-pub unsafe fn CAudioMixBuffer_Ramp(p: usize, a: f32, b: f32) { if let Some(x) = unsafe { audio::buffer(p) } { audio::ramp(x, a, b) } }
-pub unsafe fn CAudioMixBuffer_CopyFrom(p: usize, from: usize) {
-    if p == from { return; }
-    if let (Some(x), Some(y)) = unsafe { (audio::buffer(p), audio::buffer(from)) } { x.copy_from_slice(y) }
-}
-pub unsafe fn CAudioMixBuffer_Mix(p: usize, from: usize, scale: f32) { unsafe { CAudioMixBuffer_MixRamp(p, from, scale, scale) } }
-pub unsafe fn CAudioMixBuffer_MixRamp(p: usize, from: usize, a: f32, b: f32) {
-    let Some(y) = (unsafe { audio::buffer(from) }).map(|y| *y) else { return };
-    if let Some(x) = unsafe { audio::buffer(p) } { audio::mix_ramp(x, &y, a, b) }
-}
 // Steam Audio's effects (audio.rs): the direct path and where a sound comes
 // from; reverb and pathing add nothing yet
 pub unsafe fn CDirectEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CDirectEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CDirectEffect_Apply(p: usize, distance: f32, air0: f32, air1: f32, air2: f32, occlusion: f32, t0: f32, t1: f32, t2: f32, input: usize, output: usize) {
-    let (Some(e), Some(i), Some(o)) = (unsafe { audio::effect(p) }, unsafe { audio::device_buffers(input) }, unsafe { audio::device_buffers(output) }) else { return };
-    audio::direct(e, distance, [air0, air1, air2], occlusion, [t0, t1, t2], i, o)
+    let (Some(e), Some(i), Some(mut o)) = (unsafe { audio::effect(p) }, unsafe { audio::view(input) }, unsafe { audio::view(output) }) else { return };
+    audio::direct(e, distance, [air0, air1, air2], occlusion, [t0, t1, t2], &i, &mut o);
+    unsafe { audio::give_back(output, &o) }
 }
 pub unsafe fn CBinauralEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CBinauralEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CBinauralEffect_Apply(p: usize, direction: usize, blend: f32, _nearest: i32, input: usize, output: usize) {
-    let (Some(e), Some(i), Some(o)) = (unsafe { audio::effect(p) }, unsafe { audio::device_buffers(input) }, unsafe { audio::device_buffers(output) }) else { return };
+    let (Some(e), Some(i), Some(mut o)) = (unsafe { audio::effect(p) }, unsafe { audio::view(input) }, unsafe { audio::view(output) }) else { return };
     let d = if direction == 0 { [1.0, 0.0, 0.0] } else { let v = phys::vec(unsafe { *(direction as *const S_Vector3) }); [v.x, v.y, v.z] };
-    audio::binaural(e, d, blend, i, o)
+    audio::binaural(e, d, blend, &i, &mut o);
+    unsafe { audio::give_back(output, &o) }
 }
 pub unsafe fn CReverbEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CReverbEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CPathEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CPathEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 /// Reverb and pathing: nothing added (their output silent, never stale).
-unsafe fn silent(output: usize) { if let Some(o) = unsafe { audio::device_buffers(output) } { for b in o.bufs.iter_mut() { b.0.fill(0.0) } } }
+unsafe fn silent(output: usize) {
+    let Some(mut o) = (unsafe { audio::view(output) }) else { return };
+    for b in o.bufs.iter_mut() { b.0.fill(0.0) }
+    unsafe { audio::give_back(output, &o) }
+}
 pub unsafe fn CReverbEffect_Apply(_p: usize, _low: f32, _mid: f32, _high: f32, _input: usize, output: usize) { unsafe { silent(output) } }
 pub unsafe fn CPathEffect_Apply(_p: usize, _a: f32, _b: f32, _c: f32, _d: f32, _e: f32, _f: f32, _g: f32, _input: usize, output: usize) { unsafe { silent(output) } }
 
@@ -722,11 +465,6 @@ pub unsafe fn NativeLowLevel_Copy(dest: usize, src: usize, count: i64) {
     unsafe { core::ptr::copy(src as *const u8, dest as *mut u8, count as usize) }
 }
 
-pub unsafe fn CdMxDvcBffrs_Create(channels: i32) -> usize { audio::new_device_buffers(channels) }
-pub unsafe fn CdMxDvcBffrs_Destroy(p: usize) { unsafe { audio::free_device_buffers(p) } }
-pub unsafe fn CdMxDvcBffrs_GetBuffer(p: usize, i: i32) -> usize {
-    unsafe { audio::device_buffers(p) }.and_then(|d| d.bufs.get_mut(i.max(0) as usize)).map(|b| b as *mut audio::MixBuf as usize).unwrap_or(0)
-}
 
 /// What the engine would show in a box: on a server, a line on stderr.
 pub unsafe fn global_Plat_MessageBox(title: usize, text: usize) {
@@ -747,13 +485,6 @@ pub unsafe fn global_Plat_ExitProcess(code: i32) {
 
 const RENDER_DEVICE_API_EMPTY: i64 = 2;
 const RENDER_DEVICE_API_VULKAN: i64 = 1;
-/// A client with a window draws (Vulkan, as far as managed need know), and
-/// managed's GPU paths wake with it, the UI among them; a server or a
-/// headless player has the empty device (and `ENGINE2_GRAPHICS=0` gives a
-/// windowed client the empty one too).
-pub unsafe fn g_pRenderDevice_GetRenderDeviceAPI() -> i64 {
-    if win::graphics() { RENDER_DEVICE_API_VULKAN } else { RENDER_DEVICE_API_EMPTY }
-}
 
 // ---- compiled resources: a game's JSON resources (scenes, prefabs, its own
 // GameResource types) are read as `<name>_c`. Ours is the JSON itself, as
@@ -799,9 +530,9 @@ fn json_returned(json: &[u8]) -> usize {
     })
 }
 
-pub unsafe fn EngineGlue_ReadCompiledResourceFileJson(data: usize, len: i32) -> usize {
-    if data == 0 || len <= 0 { return 0; }
-    let bytes = unsafe { core::slice::from_raw_parts(data as *const u8, len as usize) };
+pub unsafe fn EngineGlue_ReadCompiledResourceFileJson(data: Data) -> usize {
+    if data.f_data == 0 || data.f_byteLength <= 0 { return 0; }
+    let bytes = unsafe { core::slice::from_raw_parts(data.f_data as *const u8, data.f_byteLength as usize) };
     resource_json(bytes).map(json_returned).unwrap_or(0)
 }
 
@@ -908,12 +639,12 @@ pub unsafe fn LZ4Glue_DecompressFrame(src: usize, dst: usize, n: i32, cap: i32) 
     }
 }
 
-// ---- connections (Glue.Networking): net.rs, over our own transport
+// ---- connections (Steam.Networking): net.rs, over our own transport
 
 use crate::net::{self, Net};
 use crate::slots::{
-    S_Sandbox_Network_HSteamListenSocket as Socket, S_Sandbox_Network_HSteamNetConnection as Conn,
-    S_Sandbox_Network_HSteamNetPollGroup as Group, S_Steamworks_Data_HAuthTicket as Ticket,
+    S_Sandbox_InteropData as Data, S_Sandbox_Network_HSteamListenSocket as Socket, S_Sandbox_Network_HSteamNetConnection as Conn,
+    S_Sandbox_Network_HSteamNetPollGroup as Group, S_Sandbox_Network_SteamConnectionStats as Stats,
 };
 
 fn net() -> &'static Net {
@@ -921,30 +652,31 @@ fn net() -> &'static Net {
     NET.get_or_init(|| Net::new(crate::steam::identity()))
 }
 
-/// SandboxNetwork.SteamNetwork's callbacks, as net.rs tells them.
-struct SteamNetwork;
+/// Sandbox.SteamApi.Callbacks' connection callbacks, as net.rs tells them.
+struct SteamCallbacks;
 
-impl net::Managed for SteamNetwork {
+impl net::Managed for SteamCallbacks {
     fn should_accept(&self, socket: u32, conn: u32) -> bool {
-        let f = crate::managed(crate::slots::M_SandboxNetwork_SteamNetwork_ShouldAcceptConnection);
+        let f = crate::managed(crate::slots::M_SndbxStmp_Callbacks_ShouldAcceptConnection);
         if f == 0 { return false; }
         let f: extern "C" fn(Socket, Conn) -> i32 = unsafe { std::mem::transmute(f) };
         f(Socket { f_Id: socket }, Conn { f_Id: conn }) != 0
     }
     fn on_socket_connection(&self, socket: u32, conn: u32) {
-        let f = crate::managed(crate::slots::M_SandboxNetwork_SteamNetwork_OnSocketConnection);
+        let f = crate::managed(crate::slots::M_SndbxStmp_Callbacks_SocketConnected);
         if f == 0 { return; }
         let f: extern "C" fn(Socket, Conn) = unsafe { std::mem::transmute(f) };
         f(Socket { f_Id: socket }, Conn { f_Id: conn })
     }
-    fn on_socket_disconnection(&self, socket: u32, conn: u32) {
-        let f = crate::managed(crate::slots::M_SandboxNetwork_SteamNetwork_OnSocketDisconnection);
+    fn on_socket_disconnection(&self, socket: u32, conn: u32, reason: i32, text: &str) {
+        let f = crate::managed(crate::slots::M_SndbxStmp_Callbacks_SocketDisconnected);
         if f == 0 { return; }
-        let f: extern "C" fn(Socket, Conn) = unsafe { std::mem::transmute(f) };
-        f(Socket { f_Id: socket }, Conn { f_Id: conn })
+        let f: extern "C" fn(Socket, Conn, i32, i32, *const core::ffi::c_char) = unsafe { std::mem::transmute(f) };
+        let text = CString::new(text.replace('\0', "")).unwrap_or_default();
+        f(Socket { f_Id: socket }, Conn { f_Id: conn }, net().state(conn), reason, text.as_ptr())
     }
     fn on_disconnection(&self, conn: u32, reason: i32, text: &str) {
-        let f = crate::managed(crate::slots::M_SandboxNetwork_SteamNetwork_OnDisconnection);
+        let f = crate::managed(crate::slots::M_SndbxStmp_Callbacks_Disconnected);
         if f == 0 { return; }
         let f: extern "C" fn(Conn, i32, *const core::ffi::c_char) = unsafe { std::mem::transmute(f) };
         let text = CString::new(text.replace('\0', "")).unwrap_or_default();
@@ -955,13 +687,20 @@ impl net::Managed for SteamNetwork {
 /// k_ESteamNetworkingAvailability_Current: nothing to wait for.
 const AVAILABLE: i64 = 100;
 
-pub unsafe fn Glue_Networking_RunCallbacks() { net().run_callbacks(&SteamNetwork) }
-pub unsafe fn Glue_Networking_GetAuthenticationStatus(_debug: usize) -> i64 { AVAILABLE }
-pub unsafe fn Glue_Networking_GetRelayNetworkStatus(_debug: usize) -> i64 { AVAILABLE }
+pub unsafe fn StmNtwrkng_Sockets_IsAvailable() -> i32 { 1 }
+pub unsafe fn StmNtwrkng_Sockets_Initialize(_timeout_seconds: i32, _dedicated: i32) -> i32 { 1 }
+pub unsafe fn StmNtwrkng_Utils_GetRelayNetworkStatus(detail: usize) -> i64 {
+    unsafe { put(detail, crate::trace::text(0)) };
+    AVAILABLE
+}
+/// Our transport paces itself (QUIC's congestion control): taken, unused.
+pub unsafe fn StmNtwrkng_Utils_SetSendRate(_bytes_per_second: i32) -> i32 { 1 }
+pub unsafe fn StmNtwrkng_Sockets_UpdateSendRate(_conn: Conn, direct: i32, _sdr: i32, _applied: i32) -> i32 { direct }
+
 /// A socket players reach by our identity: through the relay at
 /// `ENGINE2_RELAY`, proven with our host key (`ENGINE2_HOST_KEY`). Without
 /// both, it waits for connections nothing can bring.
-pub unsafe fn Glue_Networking_CreateSocket(vport: i32) -> Socket {
+pub unsafe fn StmNtwrkng_Sockets_CreateListenSocketP2P(vport: i32) -> Socket {
     let relay = std::env::var("ENGINE2_RELAY").ok().filter(|r| !r.is_empty());
     let f_Id = match (relay, crate::steam::host_key()) {
         (Some(relay), Some(key)) if crate::siwe::id_of(&crate::siwe::address_of_key(key)) == net().identity() => net().listen_relay(vport, &relay, key.clone()),
@@ -973,16 +712,25 @@ pub unsafe fn Glue_Networking_CreateSocket(vport: i32) -> Socket {
     };
     Socket { f_Id }
 }
-pub unsafe fn Glue_Networking_CreateIpBasedSocket(port: i32, _hide_address: i32) -> Socket {
+pub unsafe fn StmNtwrkng_Sockets_CreateListenSocketIP(port: i32) -> Socket {
     Socket { f_Id: net().listen_ip(port.clamp(0, 65535) as u16) }
 }
-pub unsafe fn Glue_Networking_CloseSocket(socket: Socket) { net().close_socket(socket.f_Id) }
-pub unsafe fn Glue_Networking_GetSocketAddress(socket: Socket) -> usize { returned(net().socket_address(socket.f_Id)) }
-pub unsafe fn Glue_Networking_GetIdentity() -> usize { returned(net().identity().to_string()) }
+/// What a server that hides its address (net_hide_address, on by default)
+/// listens on: Steam's relays stand in front of one. Nothing stands in front
+/// of ours, so it is its own address, at the port the game server was given.
+pub unsafe fn StmNtwrkng_Sockets_CreateListenSocketP2PFakeIP() -> Socket {
+    Socket { f_Id: net().listen_ip(GAME_PORT.load(Ordering::Relaxed) as u16) }
+}
+pub unsafe fn StmNtwrkng_Sockets_CloseListenSocket(socket: Socket) { net().close_socket(socket.f_Id) }
+pub unsafe fn StmNtwrkng_Sockets_GetListenSocketAddress(socket: Socket) -> usize { returned(net().socket_address(socket.f_Id)) }
+/// Who a connection is from: the address without its port, what managed
+/// counts their tries by (ConnectLimit).
+pub unsafe fn StmNtwrkng_Sockets_GetRemoteAddress(conn: Conn) -> usize { returned(net().remote_ip(conn.f_Id)) }
+pub unsafe fn StmNtwrkng_Sockets_GetIdentity() -> usize { returned(net().identity().to_string()) }
 
-pub unsafe fn Glue_Networking_CreatePollGroup() -> Group { Group { f_Id: net().create_group() } }
-pub unsafe fn Glue_Networking_DestroyPollGroup(group: Group) { net().destroy_group(group.f_Id) }
-pub unsafe fn Glue_Networking_SetPollGroup(conn: Conn, group: Group) { net().set_group(conn.f_Id, group.f_Id) }
+pub unsafe fn StmNtwrkng_Sockets_CreatePollGroup() -> Group { Group { f_Id: net().create_group() } }
+pub unsafe fn StmNtwrkng_Sockets_DestroyPollGroup(group: Group) { net().destroy_group(group.f_Id) }
+pub unsafe fn StmNtwrkng_Sockets_SetConnectionPollGroup(conn: Conn, group: Group) { net().set_group(conn.f_Id, group.f_Id) }
 
 /// Messages into managed's array of pointers: how many.
 unsafe fn hand_over(got: Vec<*mut net::Message>, out: usize) -> i32 {
@@ -992,18 +740,18 @@ unsafe fn hand_over(got: Vec<*mut net::Message>, out: usize) -> i32 {
     got.len() as i32
 }
 
-pub unsafe fn Glue_Networking_GetPollGroupMessages(group: Group, out: usize, max: i32) -> i32 {
+pub unsafe fn StmNtwrkng_Sockets_ReceiveMessagesOnPollGroup(group: Group, out: usize, max: i32) -> i32 {
     if out == 0 || max <= 0 { return 0; }
     unsafe { hand_over(net().receive_group(group.f_Id, max as usize), out) }
 }
-pub unsafe fn Glue_Networking_GetConnectionMessages(conn: Conn, out: usize, max: i32) -> i32 {
+pub unsafe fn StmNtwrkng_Sockets_ReceiveMessagesOnConnection(conn: Conn, out: usize, max: i32) -> i32 {
     if out == 0 || max <= 0 { return 0; }
     unsafe { hand_over(net().receive(conn.f_Id, max as usize), out) }
 }
 
 /// A peer by identity alone: straight to its address if a server list
 /// names it (serverlist.rs), else through the relay at `ENGINE2_RELAY`.
-pub unsafe fn Glue_Networking_ConnectToSteamId(id: u64, vport: i32) -> Conn {
+pub unsafe fn StmNtwrkng_Sockets_ConnectP2P(id: u64, vport: i32) -> Conn {
     if let Some(addr) = crate::serverlist::address_of(id) {
         crate::trace::note(&format!("net: {id} is at {addr}, as its server list says"));
         return Conn { f_Id: net().connect(&addr, vport) };
@@ -1016,63 +764,87 @@ pub unsafe fn Glue_Networking_ConnectToSteamId(id: u64, vport: i32) -> Conn {
         }
     }
 }
-pub unsafe fn Glue_Networking_ConnectToIpAddress(address: usize) -> Conn {
+pub unsafe fn StmNtwrkng_Sockets_ConnectByIPAddress(address: usize) -> Conn {
     Conn { f_Id: net().connect(&unsafe { read(address) }, 0) }
 }
-pub unsafe fn Glue_Networking_CloseConnection(conn: Conn, reason: i32, text: usize) {
+pub unsafe fn StmNtwrkng_Sockets_CloseConnection(conn: Conn, reason: i32, text: usize) {
+    net().close_connection(conn.f_Id, reason, &unsafe { read(text) })
+}
+/// Closed without waiting for what's unsent: ours never waits on it.
+pub unsafe fn StmNtwrkng_Sockets_DropConnection(conn: Conn, reason: i32, text: usize) {
     net().close_connection(conn.f_Id, reason, &unsafe { read(text) })
 }
 
-pub unsafe fn Glue_Networking_AllocateMessage(conn: Conn, size: i32, flags: i32) -> usize {
-    net::message(conn.f_Id, flags, 0, vec![0; size.max(0) as usize]) as usize
+/// A message to send, managed's bytes copied into it.
+pub unsafe fn StmNtwrkng_Utils_AllocateMessage(conn: Conn, payload: Data, flags: i64) -> usize {
+    let bytes = if payload.f_data == 0 || payload.f_byteLength <= 0 { Vec::new() } else { unsafe { core::slice::from_raw_parts(payload.f_data as *const u8, payload.f_byteLength as usize) }.to_vec() };
+    net::message(conn.f_Id, flags as i32, 0, bytes) as usize
 }
-pub unsafe fn Glue_Networking_GetMessageDataBuffer(message: usize) -> usize {
-    if message == 0 { return 0; }
-    unsafe { (*(message as *const net::Message)).data as usize }
+/// A message's bytes, their number, its connection and who it is from.
+pub unsafe fn StmNtwrkng_Messages_GetMessageData(message: usize, size: usize, conn: usize, from: usize) -> usize {
+    if message == 0 {
+        unsafe { put(size, 0i32); put(conn, 0u32); put(from, 0u64) };
+        return 0;
+    }
+    let m = unsafe { &*(message as *const net::Message) };
+    unsafe { put(size, m.size); put(conn, m.conn); put(from, m.identity) };
+    m.data as usize
 }
-pub unsafe fn Glue_Networking_SendMessage(conn: Conn, data: usize, len: i32, flags: i32) -> i64 {
-    let bytes = if data == 0 || len <= 0 { &[][..] } else { unsafe { core::slice::from_raw_parts(data as *const u8, len as usize) } };
-    net().send(conn.f_Id, flags, bytes)
+pub unsafe fn StmNtwrkng_Messages_ReleaseMessages(messages: usize, count: i32) {
+    if messages == 0 { return; }
+    for i in 0..count.max(0) as usize { unsafe { net::release(*(messages as *const *mut net::Message).add(i)) } }
 }
 /// Messages from AllocateMessage, sent and released: the send takes them.
-pub unsafe fn Glue_Networking_SendMessages(messages: usize, count: i32) {
+/// Each one's result, where asked for: 1, or a refusal's EResult, negated.
+pub unsafe fn StmNtwrkng_Sockets_SendMessages(messages: usize, count: i32, results: usize) {
     if messages == 0 { return; }
     for i in 0..count.max(0) as usize {
         let m = unsafe { *(messages as *const *mut net::Message).add(i) };
         if m.is_null() { continue; }
         let (conn, flags) = unsafe { ((*m).conn, (*m).flags) };
-        net().send(conn, flags, unsafe { net::message_bytes(m) });
+        let r = net().send(conn, flags, unsafe { net::message_bytes(m) });
+        if results != 0 { unsafe { *(results as *mut i64).add(i) = if r == 1 { 1 } else { -r } } }
         unsafe { net::release(m) };
     }
 }
-
-pub unsafe fn Glue_Networking_GetConnectionState(conn: Conn) -> i32 { net().state(conn.f_Id) }
-pub unsafe fn Glue_Networking_GetConnectionDescription(conn: Conn) -> usize { returned(net().description(conn.f_Id)) }
-pub unsafe fn Glue_Networking_GetConnectionSteamId(conn: Conn) -> u64 { net().peer(conn.f_Id) }
-
-/// ISteamNetworkingSockets::ReleaseMessage: a received message, done with.
-pub unsafe fn StmNtwrkngSckts_ReleaseMessage(_self: usize, message: usize) {
-    unsafe { net::release(message as *mut net::Message) }
+/// What we know of a connection: that it's up. Its quality reads as unknown
+/// (negative), as Steam's does until it has measured some.
+pub unsafe fn StmNtwrkng_Sockets_GetConnectionStats(_conn: Conn) -> Stats {
+    Stats { f_ConnectionQuality: -1.0, f_ConnectionQualityRemote: -1.0, ..unsafe { core::mem::zeroed() } }
 }
 
 // ---- Steam's game server and user, and their callbacks: steam.rs
 
-/// Steamworks.Dispatch.OnClientCallback, for each callback queued.
-fn dispatch(server: bool) {
-    let f = crate::managed(crate::slots::M_Steamworks_Dispatch_OnClientCallback);
-    if f == 0 { return; }
-    let f: extern "C" fn(i32, *const u8, i32, i32) = unsafe { std::mem::transmute(f) };
-    crate::steam::run_callbacks(server, |kind, data, size, server| f(kind, data, size, server as i32));
+/// Sandbox.SteamApi.Callbacks, for each answer queued.
+fn dispatch() {
+    use crate::slots::*;
+    crate::steam::run_callbacks(|e| match e {
+        crate::steam::Event::ServersConnected => {
+            let f = crate::managed(M_SndbxStmp_Callbacks_SteamServersConnected);
+            if f == 0 { return; }
+            let f: extern "C" fn() = unsafe { std::mem::transmute(f) };
+            f()
+        }
+        crate::steam::Event::Auth { player, response, owner, server } => {
+            let f = crate::managed(M_SndbxStmp_Callbacks_ValidateAuthTicket);
+            if f == 0 { return; }
+            let f: extern "C" fn(u64, i64, u64, i32) = unsafe { std::mem::transmute(f) };
+            f(player, response as i64, owner, server as i32)
+        }
+        crate::steam::Event::Rules(request) => {
+            let f = crate::managed(M_SndbxStmp_Callbacks_ServerRulesReceived);
+            if f == 0 { return; }
+            let f: extern "C" fn(u64, *const core::ffi::c_char) = unsafe { std::mem::transmute(f) };
+            f(request, c"".as_ptr())
+        }
+    });
 }
 
-/// The engine loop's: the server's callbacks, then connections'.
-pub unsafe fn globalSteam_SteamGameServer_RunCallbacks() {
-    dispatch(true);
-    net().run_callbacks(&SteamNetwork);
-}
-pub unsafe fn globalSteam_SteamAPI_RunCallbacks() {
-    dispatch(false);
-    net().run_callbacks(&SteamNetwork);
+/// The engine loop's, on the main thread: Steam's answers, then
+/// connections', then the server lists'.
+pub unsafe fn Steam_Runtime_RunCallbacks() {
+    dispatch();
+    net().run_callbacks(&SteamCallbacks);
     if let Some(m) = server_list_managed() { crate::serverlist::pump(&m) }
 }
 
@@ -1081,22 +853,23 @@ pub unsafe fn globalSteam_SteamAPI_RunCallbacks() {
 /// Sandbox.Services.ServerList's callbacks, if managed gave them.
 fn server_list_managed() -> Option<crate::serverlist::Managed> {
     use crate::slots::*;
-    let (a, b, c) = (crate::managed(M_SndbxSrvcs_ServerList_OnStarted), crate::managed(M_SndbxSrvcs_ServerList_OnServerResponded), crate::managed(M_SndbxSrvcs_ServerList_OnFinished));
-    if a == 0 || b == 0 || c == 0 { return None; }
-    unsafe { Some(crate::serverlist::Managed { started: std::mem::transmute(a), responded: std::mem::transmute(b), finished: std::mem::transmute(c) }) }
+    let (b, c) = (crate::managed(M_SndbxSrvcs_ServerList_OnServerResponded), crate::managed(M_SndbxSrvcs_ServerList_OnFinished));
+    if b == 0 || c == 0 { return None; }
+    unsafe { Some(crate::serverlist::Managed { responded: std::mem::transmute::<usize, extern "C" fn(u32, *const core::ffi::c_char)>(b), finished: std::mem::transmute::<usize, extern "C" fn(u32)>(c) }) }
 }
-pub unsafe fn CServerList_Create(owner: u32) -> usize { crate::serverlist::create(owner) }
-pub unsafe fn CServerList_Destroy(list: usize) { crate::serverlist::destroy(list) }
-pub unsafe fn CServerList_AddFilter(list: usize, key: usize, value: usize) {
+pub unsafe fn StmMtchmkng_ServerList_Create(owner: u32) -> usize { crate::serverlist::create(owner) }
+pub unsafe fn StmMtchmkng_ServerList_Destroy(list: usize) { crate::serverlist::destroy(list) }
+pub unsafe fn StmMtchmkng_ServerList_AddFilter(list: usize, key: usize, value: usize) {
     crate::serverlist::add_filter(list, &unsafe { read(key) }, &unsafe { read(value) })
 }
-pub unsafe fn CServerList_StartQuery(list: usize) {
-    match server_list_managed() {
-        Some(m) => crate::serverlist::start(list, &m),
-        None => crate::trace::note("serverlist: managed gave no ServerList callbacks"),
-    }
+/// The internet's servers are the lists' (ENGINE2_SERVER_LIST); nobody looks
+/// on the local network, so that query finishes with none.
+pub unsafe fn StmMtchmkng_ServerList_StartQuery(list: usize, lan: i32) { crate::serverlist::start(list, lan != 0) }
+/// A server's rules (its addons): ours give none, and managed waits for an
+/// answer, so it gets an empty one.
+pub unsafe fn StmMtchmkng_ServerList_RequestRules(_address: u32, _port: i32, request: u64) {
+    crate::steam::queue(crate::steam::Event::Rules(request))
 }
-pub unsafe fn globalSteam_SteamGameServer_GetSteamID() -> u64 { crate::steam::identity() }
 
 /// Logged on, a server is open for business: its status answers, and on a
 /// title that sells copies, the roster is swept (elo.rs).
@@ -1110,63 +883,84 @@ fn open_for_business() {
 /// k_ESteamNetConnectionEnd_App_Min: an end the application names.
 const KICK_NO_COPY: i32 = 1000;
 
-pub unsafe fn ISteamGameServer_LogOnAnonymous(_self: usize) { open_for_business() }
-pub unsafe fn ISteamGameServer_LogOn(_self: usize, _token: usize) { open_for_business() }
+/// Whether managed has brought a game server up: until it has, it isn't
+/// there to be named or logged on.
+static GAME_SERVER: AtomicBool = AtomicBool::new(false);
+pub unsafe fn Steam_GameServer_IsAvailable() -> i32 { GAME_SERVER.load(Ordering::Relaxed) as i32 }
+static GAME_PORT: AtomicU32 = AtomicU32::new(27015);
+pub unsafe fn Steam_GameServer_Initialize(port: i32, _query_port: i32, _version: usize) {
+    GAME_PORT.store(port.clamp(0, 65535) as u32, Ordering::Relaxed);
+    GAME_SERVER.store(true, Ordering::Relaxed)
+}
+pub unsafe fn Steam_GameServer_Shutdown() {
+    crate::steam::log_off();
+    GAME_SERVER.store(false, Ordering::Relaxed)
+}
+pub unsafe fn Steam_GameServer_LogOn(_token: usize) { open_for_business() }
+pub unsafe fn Steam_GameServer_LogOff() { crate::steam::log_off() }
+pub unsafe fn Steam_GameServer_IsLoggedOn() -> i32 { crate::steam::logged_on() as i32 }
+pub unsafe fn Steam_GameServer_GetSteamId() -> u64 { crate::steam::identity() }
+/// Where Workshop items would install: there's no Workshop here, and
+/// nothing to set up for it.
+pub unsafe fn Steam_Workshop_InitWorkshopForGameServer(_folder: usize) -> i32 { 1 }
 
 // what the server list shows: the Elo Pros shard row (elo.rs)
-pub unsafe fn ISteamGameServer_SetServerName(_self: usize, name: usize) {
+pub unsafe fn Steam_GameServer_SetServerName(name: usize) {
     let name = unsafe { read(name) };
     crate::elo::describe(|s| s.name = name)
 }
-pub unsafe fn ISteamGameServer_SetMapName(_self: usize, map: usize) {
+pub unsafe fn Steam_GameServer_SetMapName(map: usize) {
     let map = unsafe { read(map) };
     crate::elo::describe(|s| s.map = map)
 }
-pub unsafe fn ISteamGameServer_SetMaxPlayerCount(_self: usize, max: i32) { crate::elo::describe(|s| s.max_players = max) }
-pub unsafe fn ISteamGameServer_SetGameDescription(_self: usize, game: usize) {
-    let game = unsafe { read(game) };
-    crate::elo::describe(|s| s.game = game)
-}
-pub unsafe fn ISteamGameServer_SetGameTags(_self: usize, tags: usize) {
+pub unsafe fn Steam_GameServer_SetGameTags(tags: usize) {
     let tags = unsafe { read(tags) };
     crate::elo::describe(|s| s.tags = tags)
 }
-pub unsafe fn ISteamGameServer_SetPasswordProtected(_self: usize, on: i32) { crate::elo::describe(|s| s.password = on != 0) }
-pub unsafe fn ISteamGameServer_LogOff(_self: usize) { crate::steam::log_off() }
-pub unsafe fn ISteamGameServer_BLoggedOn(_self: usize) -> i32 { crate::steam::logged_on() as i32 }
+pub unsafe fn Steam_GameServer_SetPasswordProtected(on: i32) { crate::elo::describe(|s| s.password = on != 0) }
+/// All of it at once, before the server logs on.
+pub unsafe fn Steam_GameServer_SetAdvertisement(game: usize, name: usize, map: usize, max: i32, password: i32, tags: usize) {
+    let (game, name, map, tags) = unsafe { (read(game), read(name), read(map), read(tags)) };
+    crate::elo::describe(|s| *s = crate::elo::Server { name, map, max_players: max, game, tags, password: password != 0 })
+}
 
-/// A ticket for us into managed's buffer (1024 bytes, as the .def asks for):
-/// a sign-in for the server we joined, over the nonce it sent.
-unsafe fn auth_ticket(buffer: usize, length: usize) -> Ticket {
+/// A ticket for us: a sign-in for the server we joined, over the nonce it
+/// sent. (`target` is the identity we dialled; the sign-in names its address.)
+pub unsafe fn Steam_Auth_GetTicket(_target: u64, handle: usize) -> Data {
+    thread_local! {
+        static LAST: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+    }
+    unsafe { put(handle, crate::steam::next_ticket_handle()) };
     let t = crate::steam::ticket(net().challenge());
-    let n = t.len().min(1024);
-    if buffer != 0 { unsafe { core::ptr::copy_nonoverlapping(t.as_ptr(), buffer as *mut u8, n) }; }
-    if length != 0 { unsafe { *(length as *mut u32) = n as u32 }; }
-    Ticket { f_Value: crate::steam::next_ticket_handle() }
+    LAST.with(|l| {
+        *l.borrow_mut() = t;
+        let b = l.borrow();
+        crate::trace::data(b.as_ptr() as usize, b.len())
+    })
 }
-
-unsafe fn begin_auth(player: u64, ticket: usize, len: i32, server: bool) -> i64 {
+pub unsafe fn Steam_Auth_BeginSession(player: u64, ticket: usize, len: i32) -> i64 {
     let t = if ticket == 0 || len <= 0 { &[][..] } else { unsafe { core::slice::from_raw_parts(ticket as *const u8, len as usize) } };
-    crate::steam::begin_auth(player, t, server)
+    crate::steam::begin_auth(player, t, unsafe { Steam_GameServer_IsAvailable() } != 0)
 }
+pub unsafe fn Steam_Auth_EndSession(player: u64) { crate::steam::end_auth(player) }
 
-pub unsafe fn ISteamGameServer_GetAuthSessionTicket(_self: usize, _target: u64, buffer: usize, length: usize) -> Ticket {
-    unsafe { auth_ticket(buffer, length) }
-}
-pub unsafe fn ISteamGameServer_BeginAuthSession(_self: usize, player: u64, ticket: usize, len: i32) -> i64 {
-    unsafe { begin_auth(player, ticket, len, true) }
-}
-pub unsafe fn ISteamGameServer_EndAuthSession(_self: usize, player: u64) { crate::steam::end_auth(player) }
+/// Steam's word filter: there's none here, so what was said is what's shown.
+pub unsafe fn Steam_Utils_FilterText(_context: i64, _from: u64, text: usize) -> usize { returned(unsafe { read(text) }) }
 
-pub unsafe fn ISteamUser_BLoggedOn(_self: usize) -> i32 { 1 }
-pub unsafe fn ISteamUser_GetSteamID(_self: usize) -> u64 { crate::steam::identity() }
-pub unsafe fn ISteamUser_GetAuthSessionTicket(_self: usize, _target: u64, buffer: usize, length: usize) -> Ticket {
-    unsafe { auth_ticket(buffer, length) }
+pub unsafe fn Steam_User_IsAvailable() -> i32 { 1 }
+pub unsafe fn Steam_User_IsLoggedOn() -> i32 { 1 }
+pub unsafe fn Steam_User_GetSteamId() -> u64 { crate::steam::identity() }
+/// There, with nobody in it: managed asks our name of it.
+pub unsafe fn Steam_Friends_IsAvailable() -> i32 { 1 }
+
+// ---- memory the two sides pass each other (InteropData): the C heap's
+
+extern "C" {
+    fn malloc(n: usize) -> *mut core::ffi::c_void;
+    fn free(p: *mut core::ffi::c_void);
 }
-pub unsafe fn ISteamUser_BeginAuthSession(_self: usize, player: u64, ticket: usize, len: i32) -> i64 {
-    unsafe { begin_auth(player, ticket, len, false) }
-}
-pub unsafe fn ISteamUser_EndAuthSession(_self: usize, player: u64) { crate::steam::end_auth(player) }
+pub unsafe fn glblntrpMmry_Alloc(n: u64) -> usize { unsafe { malloc((n as usize).max(1)) as usize } }
+pub unsafe fn glblntrpMmry_Free(p: usize) { unsafe { free(p as *mut core::ffi::c_void) } }
 
 // ---- physics: physics.rs, Rapier where s&box's native engine has Box3D.
 // Worlds, bodies and shapes are handle objects of their own (made here,
@@ -1183,7 +977,9 @@ fn b(v: i32) -> bool { v != 0 }
 
 pub unsafe fn g_pPhysicsSystem_NumWorlds() -> i32 { phys::world_count() }
 
-pub unsafe fn g_pPhysicsSystem_CreateWorld() -> i32 {
+
+/// (Ours steps on the thread that asks it to, pool or none.)
+pub unsafe fn g_pPhysicsSystem_CreateWorldWithThreading(_use_thread_pool: i32) -> i32 {
     let w = crate::handles::object();
     phys::create_world(w);
     crate::handles::register(w, "PhysicsWorld", &[])
@@ -1549,10 +1345,20 @@ pub unsafe fn IPhysicsShape_UpdateBoxShape(shape: usize, center: usize, rotation
 pub unsafe fn IPhysicsShape_ManagedObject(shape: usize) -> i32 { crate::handles::of(shape) }
 pub unsafe fn IPhysicsShape_SetTrigger(shape: usize, on: i32) { phys::set_trigger(shape, b(on)) }
 pub unsafe fn IPhysicsShape_IsTrigger(shape: usize) -> i32 { phys::with_shape(shape, |s, _| s.trigger).unwrap_or(false) as i32 }
+/// Lent to managed until the next one asked for on this thread: it copies them.
 pub unsafe fn IPhysicsShape_GetTriangulation(shape: usize, vertices: usize, indices: usize) {
+    thread_local! {
+        static LAST: std::cell::RefCell<(Vec<S_Vector3>, Vec<u32>)> = const { std::cell::RefCell::new((Vec::new(), Vec::new())) };
+    }
     let (v, i) = phys::triangulation(shape);
-    vectors_set(vertices, v);
-    indices_set(indices, i);
+    LAST.with(|l| {
+        *l.borrow_mut() = (v.into_iter().map(phys::v3).collect(), i);
+        let b = l.borrow();
+        unsafe {
+            put(vertices, crate::trace::data(b.0.as_ptr() as usize, std::mem::size_of_val(&b.0[..])));
+            put(indices, crate::trace::data(b.1.as_ptr() as usize, std::mem::size_of_val(&b.1[..])));
+        }
+    })
 }
 pub unsafe fn IPhysicsShape_AsSphere(shape: usize) -> S_Sandbox_Sphere { phys::as_sphere(shape) }
 pub unsafe fn IPhysicsShape_AsCapsule(shape: usize) -> S_Capsule { phys::as_capsule(shape) }
@@ -1832,7 +1638,9 @@ pub unsafe fn CModelBuilder_AddRunTimeBone(builder: usize, name: usize, parent: 
     let (pos, rot) = unsafe { (phys::vec(*(pos as *const S_Vector3)), phys::quat(*(rot as *const S_Rotation))) };
     models::draft(builder, |d| d.bones.push((name, parent, pos, rot)))
 }
-pub unsafe fn CModelBuilder_AddRunTimeAttachment(builder: usize, name: usize, parent: usize, pos: usize, rot: usize) {
+/// (Its influence is whole and it turns with its bone: the weight and
+/// `ignore_rotation` are not kept yet.)
+pub unsafe fn CModelBuilder_AddRunTimeAttachment(builder: usize, name: usize, parent: usize, pos: usize, rot: usize, _weight: f32, _ignore_rotation: i32) {
     let (name, parent) = unsafe { (read(name), read(parent)) };
     let (pos, rot) = unsafe { (phys::vec(*(pos as *const S_Vector3)), phys::quat(*(rot as *const S_Rotation))) };
     models::draft(builder, |d| d.attachments.push((name, parent, pos, rot)))
@@ -1868,13 +1676,6 @@ pub unsafe fn CBuilderHitBox_SetCapsule(h: usize, a: usize, b: usize, radius: f3
 
 use crate::rendermesh as rmesh;
 
-pub unsafe fn VertexLayout_Create(_name: usize, size: i32) -> usize { rmesh::new_layout(size) }
-pub unsafe fn VertexLayout_Add(layout: usize, semantic: usize, index: i32, format: u32, offset: i32) {
-    rmesh::add_field(layout, &unsafe { read(semantic) }, index, format, offset)
-}
-pub unsafe fn VertexLayout_Build(_layout: usize) {}
-pub unsafe fn VertexLayout_Free(_layout: usize) {}
-pub unsafe fn VertexLayout_Destroy(layout: usize) { rmesh::free(layout) }
 
 pub unsafe fn MeshGlue_CreateRenderMesh(material: usize, primitive: i32, name: usize) -> usize {
     rmesh::new_mesh(material, primitive, &unsafe { read(name) })
@@ -1896,24 +1697,6 @@ pub unsafe fn MeshGlue_AddMeshDrawCall(mesh: usize, material: usize, primitive: 
     });
     n
 }
-pub unsafe fn MeshGlue_SetMeshVertexBuffer(mesh: usize, vb: usize, data: usize, count: i32) { unsafe { rmesh::give(mesh, vb, data, count) } }
-pub unsafe fn MeshGlue_SetMeshIndexBuffer(mesh: usize, ib: usize, data: usize, count: i32) { unsafe { rmesh::give(mesh, ib, data, count) } }
-pub unsafe fn MeshGlue_CreateVertexBuffer(stride: i32, count: i32, names: usize, fields: usize, n: i32, data: usize, given: i32) -> usize {
-    unsafe { rmesh::new_vertices_of(stride, count, &read(names), fields, n, data, given) }
-}
-pub unsafe fn MeshGlue_CreateVertexBuffer_1(count: i32, layout: usize, data: usize) -> usize {
-    let Some(l) = rmesh::layout_of(layout) else { return 0 };
-    unsafe { rmesh::new_vertices(count, &l, data) }
-}
-pub unsafe fn MeshGlue_CreateIndexBuffer(count: i32, wide: i32, data: usize, given: i32) -> usize { unsafe { rmesh::new_indices(count, wide != 0, data, given) } }
-pub unsafe fn MeshGlue_LockVertexBuffer(vb: usize, size: i32, offset: i32) -> usize { rmesh::lock(vb, size, offset) }
-pub unsafe fn MeshGlue_UnlockVertexBuffer(vb: usize, _data: usize, _size: i32, _offset: i32) { rmesh::unlock(vb) }
-pub unsafe fn MeshGlue_LockIndexBuffer(ib: usize, size: i32, offset: i32) -> usize { rmesh::lock(ib, size, offset) }
-pub unsafe fn MeshGlue_UnlockIndexBuffer(ib: usize, _data: usize, _size: i32, _offset: i32) { rmesh::unlock(ib) }
-pub unsafe fn MeshGlue_SetVertexBufferData(vb: usize, data: usize, size: i32, offset: i32) { unsafe { rmesh::set_data(vb, data, size, offset) } }
-pub unsafe fn MeshGlue_SetIndexBufferData(ib: usize, data: usize, size: i32, offset: i32) { unsafe { rmesh::set_data(ib, data, size, offset) } }
-pub unsafe fn MeshGlue_SetVertexBufferSize(vb: usize, count: i32) -> usize { rmesh::resize(vb, count) }
-pub unsafe fn MeshGlue_SetIndexBufferSize(ib: usize, count: i32) -> usize { rmesh::resize(ib, count) }
 
 /// A model by name, from its compiled file (models.rs).
 pub unsafe fn Glue_Resources_GetModel(name: usize, _guid: S_System_Guid) -> usize { models::load(&unsafe { read(name) }) }
@@ -2756,93 +2539,13 @@ pub unsafe fn CAttachment_GetInfluenceRotation(a: usize, i: i32) -> S_Rotation {
 // ---- models in the scene (SceneModel, CSceneAnimatableObject): their
 // bones, animation.rs. Every model scene object is one.
 
-/// A scene object showing `model`, at the transform managed passes, in the
-/// world it names.
-pub unsafe fn g_pMeshSystem_CreateSceneObject(model: usize, transform: usize, _desc: usize, _flags: i64, _type_flags: i64, world: usize, _x: i32) -> i32 {
-    let obj = crate::handles::object();
-    unsafe { crate::state::set_from::<S_Transform>(obj, crate::slots::PROP_Transform, transform) };
-    animation::create(obj, model);
-    crate::handles::register(obj, "SceneObject", &[model, world])
-}
-pub unsafe fn g_pMeshSystem_ChangeModel(obj: usize, model: usize) { animation::change_model(obj, model) }
 
-/// A scene object deleted (a model's, a light's...): gone, and managed lets
-/// go of its handle.
-pub unsafe fn g_pSceneSystem_DeleteSceneObject(obj: usize) {
-    animation::remove(obj);
-    crate::camera::forget(obj);
-    crate::handles::free(obj);
-}
-pub unsafe fn g_pSceneSystem_DeleteSceneObjectAtFrameEnd(obj: usize) { unsafe { g_pSceneSystem_DeleteSceneObject(obj) } }
 // ---- tags: each scene object's (StringToken values), which a camera's
 // render and exclude tags choose by (camera.rs). Each class has its own copy of the slots.
 
-pub unsafe fn CSceneObject_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CSceneObject_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CSceneObject_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CSceneObject_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CSceneObject_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CSceneObject_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CScnnmtblbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CScnnmtblbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CScnnmtblbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CScnnmtblbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CScnnmtblbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CScnnmtblbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CMngdScnbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CMngdScnbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CMngdScnbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CMngdScnbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CMngdScnbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CMngdScnbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CDynmcScnbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CDynmcScnbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CDynmcScnbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CDynmcScnbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CDynmcScnbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CDynmcScnbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CDclScnbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CDclScnbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CDclScnbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CDclScnbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CDclScnbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CDclScnbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CScnLghtbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CScnLghtbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CScnLghtbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CScnLghtbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CScnLghtbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CScnLghtbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CScnLghtPrbVlmbj_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CScnLghtPrbVlmbj_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CScnLghtPrbVlmbj_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CScnLghtPrbVlmbj_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CScnLghtPrbVlmbj_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CScnLghtPrbVlmbj_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CScnSkyBxbjct_AddTag(obj: usize, tag: u32) { crate::camera::add_tag(obj, tag) }
-pub unsafe fn CScnSkyBxbjct_RemoveTag(obj: usize, tag: u32) { crate::camera::remove_tag(obj, tag) }
-pub unsafe fn CScnSkyBxbjct_RemoveAllTags(obj: usize) { crate::camera::with_tags(obj, |t| t.clear()) }
-pub unsafe fn CScnSkyBxbjct_HasTag(obj: usize, tag: u32) -> i32 { crate::camera::with_tags(obj, |t| t.contains(&tag)) as i32 }
-pub unsafe fn CScnSkyBxbjct_GetTagCount(obj: usize) -> i32 { crate::camera::with_tags(obj, |t| t.len() as i32) }
-pub unsafe fn CScnSkyBxbjct_GetTagAt(obj: usize, i: i32) -> u32 { crate::camera::with_tags(obj, |t| t.get(i.max(0) as usize).copied().unwrap_or(0)) }
-pub unsafe fn CCameraRenderer_AddRenderTag(camera: usize, tag: u32) { crate::camera::camera_tag(camera, false, Some(tag)) }
-pub unsafe fn CCameraRenderer_AddExcludeTag(camera: usize, tag: u32) { crate::camera::camera_tag(camera, true, Some(tag)) }
-pub unsafe fn CCameraRenderer_ClearRenderTags(camera: usize) { crate::camera::camera_tag(camera, false, None) }
-pub unsafe fn CCameraRenderer_ClearExcludeTags(camera: usize) { crate::camera::camera_tag(camera, true, None) }
 
-pub unsafe fn CSceneObject_SetRenderingEnabled(obj: usize, on: i32) { crate::camera::set_shown(obj, on != 0) }
-pub unsafe fn CSceneObject_EnableRendering(obj: usize) { crate::camera::set_shown(obj, true) }
-pub unsafe fn CSceneObject_DisableRendering(obj: usize) { crate::camera::set_shown(obj, false) }
-pub unsafe fn CSceneObject_IsRenderingEnabled(obj: usize) -> i32 { crate::camera::shown(obj) as i32 }
 
 // what an object shows of its model: body groups (as mesh groups) and its skin
-pub unsafe fn CSceneObject_ResetMeshGroups(obj: usize, mask: u64) { crate::camera::set_mesh_groups(obj, mask) }
-pub unsafe fn CSceneObject_EnableMeshGroups(obj: usize, mask: u64) { crate::camera::set_mesh_groups(obj, crate::camera::mesh_groups(obj) | mask) }
-pub unsafe fn CSceneObject_DisableMeshGroups(obj: usize, mask: u64) { crate::camera::set_mesh_groups(obj, crate::camera::mesh_groups(obj) & !mask) }
-pub unsafe fn CSceneObject_GetCurrentMeshGroupMask(obj: usize) -> u64 { crate::camera::mesh_groups(obj) }
-pub unsafe fn CSceneObject_SetBodyGroup(obj: usize, part: S_Sandbox_StringToken, choice: i32) { crate::camera::set_body_group(obj, part.f_Value, choice) }
-pub unsafe fn CScnnmtblbjct_SetBodyGroup(obj: usize, part: S_Sandbox_StringToken, choice: i32) { crate::camera::set_body_group(obj, part.f_Value, choice) }
-pub unsafe fn CSceneObject_SetMaterialGroup(obj: usize, group: S_Sandbox_StringToken) { crate::camera::set_skin(obj, group.f_Value) }
 
 // ---- materials: one object per name, which remembers it (a client's
 // renderer reads the file by it: camera.rs)
@@ -2871,19 +2574,6 @@ pub unsafe fn IMaterial2_GetVector4(m: usize, name: usize) -> S_Vector4 {
     let [x, y, z, w] = crate::camera::material_value(m, &unsafe { read(name) }).unwrap_or_default();
     S_Vector4 { f__vec: crate::slots::S_System_Numerics_Vector4 { f_X: x, f_Y: y, f_Z: z, f_W: w } }
 }
-/// A texture set on a material by its parameter's name (Material.Set).
-pub unsafe fn IMaterial2_Set_2(m: usize, name: usize, t: usize) { crate::camera::set_material_texture(m, &unsafe { read(name) }, t) }
-/// A texture a material was given by name; one it wasn't is still a texture
-/// (managed's SkyBox2D asks its material for one and throws on none), an
-/// object of its own as the stub's answer was.
-pub unsafe fn IMaterial2_GetTexture(m: usize, name: usize) -> usize {
-    crate::camera::material_texture(m, &unsafe { read(name) }).unwrap_or_else(|| crate::trace::object(1712))
-}
-/// A shader by name (CVfx): one object per name, which answers it.
-pub unsafe fn Glue_Resources_GetShader(name: usize, _guid: crate::slots::S_System_Guid) -> usize { crate::camera::shader(&unsafe { read(name) }) }
-pub unsafe fn CVfx_GetFilename(v: usize) -> usize { crate::camera::shader_name_ptr(v) }
-pub unsafe fn CVfx_IsError(_v: usize) -> i32 { 0 }
-pub unsafe fn CVfx_IsStrongHandleValid(_v: usize) -> i32 { 1 }
 /// A texture: one object per name, which remembers it (a light probe
 /// volume's are read by it).
 pub unsafe fn Glue_Resources_GetTexture(path: usize, _guid: crate::slots::S_System_Guid) -> usize {
@@ -2903,59 +2593,85 @@ pub unsafe fn IMaterial2_GetString(m: usize, name: usize, default: usize) -> usi
 
 // ---- the sky and the sun (camera.rs draws them)
 
-pub unsafe fn CScnSkyBxbjct_SetMaterial(sky: usize, m: usize) { crate::camera::set_sky_material(sky, m) }
 /// A directional light (a map's sun): which way it shines from, remembered.
 pub unsafe fn g_pSceneSystem_CreateDirectionalLight(world: usize, direction: usize) -> i32 {
     let obj = crate::handles::object();
     crate::camera::add_sun(obj, unsafe { std::ptr::read_unaligned(direction as *const S_Vector3) });
     crate::handles::register(obj, "SceneLightObject", &[world])
 }
-/// A light turned (managed passes its rotation): it shines along its
-/// forward, so towards it is backward.
-pub unsafe fn CScnLghtbjct_SetWorldDirection(light: usize, rotation: usize) {
-    let r = unsafe { std::ptr::read_unaligned(rotation as *const crate::slots::S_Rotation) }.f__quat;
-    let back = rapier3d::math::Rotation::from_xyzw(r.f_X, r.f_Y, r.f_Z, r.f_W) * -rapier3d::math::Vector::X;
-    crate::camera::turn_light(light, phys::v3(back))
-}
 
 /// Which of the lights a map's lightmaps name this one is, and how its
 /// colour scales there (managed's map loader gives a map's lights theirs).
 pub unsafe fn CScnLghtbjct_SetBakeLightIndex(light: usize, index: i32) { crate::camera::set_bake_index(light, index) }
-pub unsafe fn CScnLghtbjct_SetBakeLightIndexScale(light: usize, scale: f32) { crate::camera::set_bake_scale(light, scale) }
 
 /// A light probe volume's textures (managed's SceneLightProbe sets them
 /// from the map's entity): its probes, the lights they name and how much
 /// of each reaches them.
 pub unsafe fn Set__CScnLghtPrbVlmbj_m_hLightProbeTexture(v: usize, t: usize) { crate::camera::set_probe_texture(v, 0, t) }
-pub unsafe fn Get__CScnLghtPrbVlmbj_m_hLightProbeTexture(v: usize) -> usize { crate::camera::probe_texture(v, 0) }
 pub unsafe fn Set__CScnLghtPrbVlmbj_m_hLightProbeDirectLightIndicesTexture(v: usize, t: usize) { crate::camera::set_probe_texture(v, 1, t) }
-pub unsafe fn Get__CScnLghtPrbVlmbj_m_hLightProbeDirectLightIndicesTexture(v: usize) -> usize { crate::camera::probe_texture(v, 1) }
 pub unsafe fn Set__CScnLghtPrbVlmbj_m_hLightProbeDirectLightScalarsTexture(v: usize, t: usize) { crate::camera::set_probe_texture(v, 2, t) }
-pub unsafe fn Get__CScnLghtPrbVlmbj_m_hLightProbeDirectLightScalarsTexture(v: usize) -> usize { crate::camera::probe_texture(v, 2) }
 
 // ---- cameras: what managed asks to see (camera.rs)
 
-pub unsafe fn CCameraRenderer_AddSceneWorld(camera: usize, world: usize) { crate::camera::add_world(camera, world) }
-pub unsafe fn CCameraRenderer_ClearSceneWorlds(camera: usize) { crate::camera::clear_worlds(camera) }
-/// The attributes managed configured the camera's view with (its clear colour among them).
-pub unsafe fn CCameraRenderer_SetRenderAttributes(camera: usize, attrs: usize) { crate::camera::set_view_attributes(camera, attrs) }
 /// The camera's view drawn into managed's bitmap (RGBA, four bytes a pixel).
 pub unsafe fn CCameraRenderer_RenderToBitmap(camera: usize, pixels: usize, width: i32, height: i32, bpp: i32) {
     crate::camera::to_bitmap(camera, pixels, width, height, bpp)
 }
-/// The camera's view drawn into a texture managed made (a ScenePanel's,
-/// a camera's RenderTarget): until it is, a render target stays the
-/// magenta managed made it with. Non-zero when it was drawn.
-pub unsafe fn CCameraRenderer_RenderToTexture(camera: usize, texture: usize, _parent_view: usize, _depth: usize) -> i32 {
-    crate::camera::to_texture(camera, texture) as i32
+
+
+
+// ---- a model's animation (ModelAnimationInstance): animation.rs. Managed's
+// SceneModel holds one, tells it where the model is, and reads its pose in place
+
+pub unsafe fn CMdlnmtnnstnc_Create() -> usize {
+    let obj = crate::handles::object();
+    animation::create(obj, 0, Xf::IDENTITY);
+    obj
 }
-pub unsafe fn CSceneObject_GetModelHandle(obj: usize) -> usize { animation::model_of(obj) }
-pub unsafe fn CScnnmtblbjct_GetModelHandle(obj: usize) -> usize { animation::model_of(obj) }
+pub unsafe fn CMdlnmtnnstnc_Destroy(obj: usize) { animation::remove(obj) }
+pub unsafe fn CMdlnmtnnstnc_SetModel(obj: usize, model: usize, at: usize) { animation::set_model(obj, model, unsafe { instance_at(at) }) }
+pub unsafe fn CMdlnmtnnstnc_SetTransform(obj: usize, at: usize) {
+    let at = unsafe { instance_at(at) };
+    animation::with(obj, |p| p.at = at);
+}
+unsafe fn instance_at(at: usize) -> Xf {
+    if at == 0 { Xf::IDENTITY } else { Xf::from_managed(&unsafe { core::ptr::read_unaligned(at as *const S_Transform) }) }
+}
+/// From its start: the bind pose, and managed told which graph it runs.
+pub unsafe fn CMdlnmtnnstnc_InitAnimation(obj: usize) {
+    animation::set_bind_pose(obj);
+    animation::graph_changed(obj)
+}
+pub unsafe fn CMdlnmtnnstnc_SetAnimGraphChangedCallback(obj: usize, callback: usize) { animation::with(obj, |p| p.on_graph_changed = callback); }
+pub unsafe fn CMdlnmtnnstnc_GetDeltaTime(obj: usize) -> f32 { animation::with(obj, |p| p.delta).unwrap_or(0.0) }
+/// AnimationPose_t, at one address for as long as the instance is.
+pub unsafe fn CMdlnmtnnstnc_GetPose(obj: usize) -> usize { animation::with(obj, |p| p.pose()).unwrap_or(0) }
+/// AnimationBoneBox_t: the boxes a model's bounds are made from. Ours is one,
+/// the whole model's as it was made, placed with the model (bone -1): right
+/// for a model at rest, not one that reaches out of it.
+pub unsafe fn CMdlnmtnnstnc_GetRenderBoneBoxes(model: usize, dest: usize, max: i32) -> i32 {
+    let Some((mins, maxs)) = file(model).and_then(ModelFile::render_bounds) else { return 0 };
+    if dest != 0 && max > 0 {
+        unsafe { core::ptr::write_unaligned(dest as *mut (i32, [f32; 6]), (-1, [mins.x, mins.y, mins.z, maxs.x, maxs.y, maxs.z])) };
+    }
+    1
+}
+/// A bone by its name's token, into managed's transform: whether there is one.
+unsafe fn named_bone(obj: usize, name: u32, dest: usize, which: impl FnOnce(&animation::Posed) -> &Vec<Xf>) -> i32 {
+    let i = file(animation::model_of(obj)).and_then(|f| f.bones.iter().position(|b| crate::handles::murmur2(&b.name.to_string_lossy()) == name));
+    let Some(x) = i.and_then(|i| animation::with(obj, |p| which(p).get(i).copied()).flatten()) else { return 0 };
+    unsafe { out(dest, x.managed()) };
+    1
+}
+pub unsafe fn CMdlnmtnnstnc_TryGetWorldSpaceRenderBoneTransform(obj: usize, name: S_Sandbox_StringToken, tx: usize) -> i32 { unsafe { named_bone(obj, name.f_Value, tx, |p| &p.world) } }
+pub unsafe fn CMdlnmtnnstnc_TryGetLocalSpaceRenderBoneTransform(obj: usize, name: S_Sandbox_StringToken, tx: usize) -> i32 { unsafe { named_bone(obj, name.f_Value, tx, |p| &p.model_space) } }
+pub unsafe fn CMdlnmtnnstnc_TryGetWorldSpaceAnimationTransform(obj: usize, name: S_Sandbox_StringToken, tx: usize) -> i32 { unsafe { named_bone(obj, name.f_Value, tx, |p| &p.world) } }
+
 /// How many animation events the object's sequences passed since managed last heard.
-pub unsafe fn CScnnmtblbjct_PendingAnimationEvents(obj: usize) -> i32 { animation::with(obj, |p| p.events.len() as i32).unwrap_or(0) }
+pub unsafe fn CMdlnmtnnstnc_PendingAnimationEvents(obj: usize) -> i32 { animation::with(obj, |p| p.events.len() as i32).unwrap_or(0) }
 /// Each event passed, to managed's callback: its kind, where in its clip
 /// (cycle and seconds), and what it carries, a KeyValues3 of the model's.
-pub unsafe fn CScnnmtblbjct_RunAnimationEvents(obj: usize, callback: usize) {
+pub unsafe fn CMdlnmtnnstnc_RunAnimationEvents(obj: usize, callback: usize) {
     let Some((model, events)) = animation::with(obj, |p| (p.model, std::mem::take(&mut p.events))) else { return };
     let (Some(f), true) = (models::file(model), callback != 0) else { return };
     let callback: extern "C" fn(usize, f32, f32, usize) = unsafe { std::mem::transmute(callback) };
@@ -2965,14 +2681,12 @@ pub unsafe fn CScnnmtblbjct_RunAnimationEvents(obj: usize, callback: usize) {
     }
 }
 /// Each tag of the graph's that came on, went off, or both since managed last heard.
-pub unsafe fn CScnnmtblbjct_DispatchTagEvents(obj: usize, callback: usize) {
+pub unsafe fn CMdlnmtnnstnc_DispatchTagEvents(obj: usize, callback: usize) {
     let Some(tags) = animation::with(obj, |p| std::mem::take(&mut p.tag_events)) else { return };
     if callback == 0 { return; }
     let callback: extern "C" fn(usize, i32) = unsafe { std::mem::transmute(callback) };
     for (name, status) in tags { callback(name, status); }
 }
-pub unsafe fn CSceneObject_GetCTransform(obj: usize) -> S_Transform { crate::state::get::<S_Transform>(obj, crate::slots::PROP_Transform) }
-pub unsafe fn CScnnmtblbjct_GetCTransform(obj: usize) -> S_Transform { crate::state::get::<S_Transform>(obj, crate::slots::PROP_Transform) }
 
 fn bone_of(obj: usize, name: usize) -> i32 {
     file(animation::model_of(obj)).map(|f| f.bone(&unsafe { read(name) })).unwrap_or(-1)
@@ -2991,46 +2705,107 @@ unsafe fn bones_into(obj: usize, n: i32, dest: usize, which: impl FnOnce(&animat
     });
 }
 
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.world) }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBoneTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.world) }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBonePreviousTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.previous) }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBonePreviousTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.previous) }
-pub unsafe fn CScnnmtblbjct_GetLocalSpaceRenderBoneTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.model_space) }
-pub unsafe fn CScnnmtblbjct_GetLocalSpaceRenderBoneTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.model_space) }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceAnimationTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.world) }
-pub unsafe fn CScnnmtblbjct_GetParentSpaceBone(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.local) }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBoneTransforms(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.world) } }
-pub unsafe fn CScnnmtblbjct_GetWorldSpaceRenderBonePreviousTransforms(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.previous) } }
-pub unsafe fn CScnnmtblbjct_GetParentSpaceBones(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.local) } }
-pub unsafe fn CScnnmtblbjct_SetWorldSpaceRenderBoneTransform(obj: usize, i: i32, tx: usize) {
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.world) }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.world) }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBonePreviousTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.previous) }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBonePreviousTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.previous) }
+pub unsafe fn CMdlnmtnnstnc_GetLocalSpaceRenderBoneTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.model_space) }
+pub unsafe fn CMdlnmtnnstnc_GetLocalSpaceRenderBoneTransform_1(obj: usize, name: usize) -> S_Transform { bone(obj, bone_of(obj, name), |p| &p.model_space) }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceAnimationTransform(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.world) }
+pub unsafe fn CMdlnmtnnstnc_GetParentSpaceBone(obj: usize, i: i32) -> S_Transform { bone(obj, i, |p| &p.local) }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransforms(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.world) } }
+pub unsafe fn CMdlnmtnnstnc_GetWorldSpaceRenderBonePreviousTransforms(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.previous) } }
+pub unsafe fn CMdlnmtnnstnc_GetParentSpaceBones(obj: usize, n: i32, dest: usize) { unsafe { bones_into(obj, n, dest, |p| &p.local) } }
+pub unsafe fn CMdlnmtnnstnc_SetWorldSpaceRenderBoneTransform(obj: usize, i: i32, tx: usize) {
     if tx == 0 { return; }
     let x = Xf::from_managed(&unsafe { core::ptr::read_unaligned(tx as *const S_Transform) });
     animation::with(obj, |p| if let Some(w) = usize::try_from(i).ok().and_then(|i| p.world.get_mut(i)) { *w = x; });
+    animation::with(obj, animation::Posed::publish);
 }
-pub unsafe fn CScnnmtblbjct_SetParentSpaceBone(obj: usize, i: i32, tx: usize) {
+pub unsafe fn CMdlnmtnnstnc_SetParentSpaceBone(obj: usize, i: i32, tx: usize) {
     if tx == 0 { return; }
     let x = Xf::from_managed(&unsafe { core::ptr::read_unaligned(tx as *const S_Transform) });
     animation::with(obj, |p| if let Some(l) = usize::try_from(i).ok().and_then(|i| p.local.get_mut(i)) { *l = x; });
 }
-pub unsafe fn CScnnmtblbjct_GetClosestBoneIndex(obj: usize, point: usize) -> i32 {
+pub unsafe fn CMdlnmtnnstnc_GetClosestBoneIndex(obj: usize, point: usize) -> i32 {
     let at = unsafe { phys::read_vec(point) };
     animation::with(obj, |p| p.world.iter().enumerate().min_by(|a, b| (a.1.pos - at).length_squared().total_cmp(&(b.1.pos - at).length_squared())).map(|(i, _)| i as i32)).flatten().unwrap_or(-1)
 }
-pub unsafe fn CScnnmtblbjct_Update(obj: usize, delta: f32) { animation::update(obj, delta) }
-pub unsafe fn Get__CScnnmtblbjct_m_flDeltaTime(obj: usize) -> f32 { animation::with(obj, |p| p.delta).unwrap_or(0.0) }
-pub unsafe fn CScnnmtblbjct_SetBindPose(obj: usize) { animation::set_bind_pose(obj) }
-pub unsafe fn CScnnmtblbjct_CalculateWorldSpaceBones(obj: usize) { animation::calculate(obj) }
-pub unsafe fn CScnnmtblbjct_FinishUpdate(_obj: usize) {}
-pub unsafe fn CScnnmtblbjct_MergeFrom(obj: usize, from: usize) { animation::merge_from(obj, from) }
-pub unsafe fn CScnnmtblbjct_GetAnimGraph(obj: usize) -> usize { animation::graph_of(obj) }
-pub unsafe fn CScnnmtblbjct_InitAnimGraph(obj: usize, callback: usize) { animation::init_graph(obj, callback) }
-pub unsafe fn CScnnmtblbjct_SetAnimGraph(obj: usize, name: usize) { animation::set_graph(obj, crate::animgraph::load(&unsafe { read(name) })) }
-pub unsafe fn CScnnmtblbjct_SetAnimGraph_1(obj: usize, graph: usize) {
+pub unsafe fn CMdlnmtnnstnc_Update(obj: usize, delta: f32) { animation::update(obj, delta) }
+pub unsafe fn CMdlnmtnnstnc_SetBindPose(obj: usize) { animation::set_bind_pose(obj) }
+pub unsafe fn CMdlnmtnnstnc_CalculateWorldSpaceBones(obj: usize) { animation::calculate(obj) }
+/// The pose as it stands, where managed reads it.
+pub unsafe fn CMdlnmtnnstnc_FinishUpdate(obj: usize) { animation::with(obj, animation::Posed::publish); }
+/// (`advance`, whether the merged-to one's own animation runs on: managed updates it itself.)
+pub unsafe fn CMdlnmtnnstnc_MergeFrom(obj: usize, from: usize, _advance: i32) { animation::merge_from(obj, from) }
+pub unsafe fn CMdlnmtnnstnc_GetAnimGraph(obj: usize) -> usize { animation::graph_of(obj) }
+pub unsafe fn CMdlnmtnnstnc_SetAnimGraph(obj: usize, name: usize) { animation::set_graph(obj, crate::animgraph::load(&unsafe { read(name) })) }
+pub unsafe fn CMdlnmtnnstnc_SetAnimGraph_1(obj: usize, graph: usize) {
     animation::set_graph(obj, if crate::animgraph::graph(graph).is_some() { graph } else { 0 })
 }
-pub unsafe fn CScnnmtblbjct_ResetGraphParameters(obj: usize) { animation::reset_parameters(obj) }
-pub unsafe fn CScnnmtblbjct_GetAnimParameter(obj: usize, name: usize) -> usize { animation::parameter_named(obj, &unsafe { read(name) }) }
-pub unsafe fn CScnnmtblbjct_GetAnimParameter_1(obj: usize, i: i32) -> usize { usize::try_from(i).map(|i| animation::parameter(obj, i)).unwrap_or(0) }
+pub unsafe fn CMdlnmtnnstnc_ResetGraphParameters(obj: usize) { animation::reset_parameters(obj) }
+pub unsafe fn CMdlnmtnnstnc_GetAnimParameter(obj: usize, name: usize) -> usize { animation::parameter_named(obj, &unsafe { read(name) }) }
+pub unsafe fn CMdlnmtnnstnc_GetAnimParameter_1(obj: usize, i: i32) -> usize { usize::try_from(i).map(|i| animation::parameter(obj, i)).unwrap_or(0) }
+
+// sequences played straight (no animation graph runs here)
+
+pub unsafe fn CMdlnmtnnstnc_SetSequence(obj: usize, name: usize) {
+    let n = unsafe { read(name) };
+    animation::with(obj, |p| p.play(&n));
+}
+pub unsafe fn CMdlnmtnnstnc_GetSequence(obj: usize) -> usize {
+    interned(&animation::with(obj, |p| p.playing().map(|(s, _, _)| s.name.clone())).flatten().unwrap_or_default())
+}
+pub unsafe fn CMdlnmtnnstnc_GetSequenceDuration(obj: usize) -> f32 { animation::with(obj, |p| p.playing().map(|x| x.1)).flatten().unwrap_or(0.0) }
+pub unsafe fn CMdlnmtnnstnc_GetSequenceCycle(obj: usize) -> f32 { animation::with(obj, |p| p.cycle).unwrap_or(0.0) }
+pub unsafe fn CMdlnmtnnstnc_SetSequenceCycle(obj: usize, cycle: f32) { animation::with(obj, |p| p.cycle = cycle.clamp(0.0, 1.0)); }
+pub unsafe fn CMdlnmtnnstnc_SetSequenceLooping(obj: usize, looping: i32) { animation::with(obj, |p| p.looping = Some(looping != 0)); }
+pub unsafe fn CMdlnmtnnstnc_IsSequenceFinished(obj: usize) -> i32 { animation::with(obj, |p| p.finished()).unwrap_or(true) as i32 }
+/// Sequences cut from one to the next here: blending is asked for, not done.
+pub unsafe fn CMdlnmtnnstnc_SetSequenceBlending(_obj: usize, _blending: i32) {}
+pub unsafe fn CMdlnmtnnstnc_GetPlaybackRate(obj: usize) -> f32 { animation::with(obj, |p| p.rate.unwrap_or(1.0)).unwrap_or(1.0) }
+pub unsafe fn CMdlnmtnnstnc_SetPlaybackRate(obj: usize, rate: f32) { animation::with(obj, |p| p.rate = Some(rate)); }
+/// A physics bone (a ragdoll's): the bone where physics has it, in the model's space.
+pub unsafe fn CMdlnmtnnstnc_SetPhysicsBone(obj: usize, i: u16, tx: usize) {
+    if tx == 0 { return; }
+    let x = Xf::from_managed(&unsafe { core::ptr::read_unaligned(tx as *const S_Transform) });
+    animation::with(obj, |p| { p.overrides.insert(i as usize, x); });
+}
+pub unsafe fn CMdlnmtnnstnc_ClearPhysicsBones(obj: usize) { animation::with(obj, |p| p.overrides.clear()); }
+pub unsafe fn CMdlnmtnnstnc_HasPhysicsBones(obj: usize) -> i32 { animation::with(obj, |p| !p.overrides.is_empty()).unwrap_or(false) as i32 }
+/// An attachment by its name's token, where the bones are now: in the
+/// world, or in the model's space.
+pub unsafe fn CMdlnmtnnstnc_SBox_GetAttachment(obj: usize, name: S_Sandbox_StringToken, world: i32, tx: usize) -> i32 {
+    let Some(x) = attached(obj, name.f_Value, world != 0) else { return 0 };
+    unsafe { out(tx, x.managed()) };
+    1
+}
+fn attached(obj: usize, name: u32, world: bool) -> Option<Xf> {
+    let f = file(animation::model_of(obj))?;
+    let a = f.attachments().iter().find(|a| crate::handles::murmur2(&a.name.to_string_lossy()) == name)?;
+    let (bone_name, offset, rot) = a.influences.first()?;
+    let local = Xf::of(rapier3d::math::Pose::from_parts(*offset, *rot));
+    let i = f.bone(&bone_name.to_string_lossy());
+    animation::with(obj, |p| {
+        let space = if world { &p.world } else { &p.model_space };
+        match usize::try_from(i).ok().and_then(|i| space.get(i)) {
+            Some(b) => b.to_world(&local),
+            None if world => p.at.to_world(&local),
+            None => local,
+        }
+    })
+}
+/// Several attachments (StringToken each) in the model's space: whether all were there.
+pub unsafe fn CMdlnmtnnstnc_GetLocalAttachments(obj: usize, n: i32, names: usize, dest: usize) -> i32 {
+    if names == 0 || dest == 0 { return 0; }
+    let mut all = 1;
+    for k in 0..n.max(0) as usize {
+        let name = unsafe { core::ptr::read_unaligned((names as *const u32).add(k)) };
+        let x = attached(obj, name, false).unwrap_or_else(|| { all = 0; Xf::IDENTITY });
+        unsafe { core::ptr::write_unaligned((dest as *mut S_Transform).add(k), x.managed()) };
+    }
+    all
+}
 
 // a graph's parameters on an object (IAnimParameterInstance)
 
@@ -3079,51 +2854,6 @@ pub unsafe fn IAnimParameter_GetOptionName(p: usize, i: i32) -> usize {
 
 // sequences played straight (no animation graph runs here)
 
-pub unsafe fn CScnnmtblbjct_SetSequence(obj: usize, name: usize) {
-    let n = unsafe { read(name) };
-    animation::with(obj, |p| p.play(&n));
-}
-pub unsafe fn CScnnmtblbjct_GetSequence(obj: usize) -> usize {
-    interned(&animation::with(obj, |p| p.playing().map(|(s, _, _)| s.name.clone())).flatten().unwrap_or_default())
-}
-pub unsafe fn CScnnmtblbjct_GetSequenceDuration(obj: usize) -> f32 { animation::with(obj, |p| p.playing().map(|x| x.1)).flatten().unwrap_or(0.0) }
-pub unsafe fn CScnnmtblbjct_GetSequenceCycle(obj: usize) -> f32 { animation::with(obj, |p| p.cycle).unwrap_or(0.0) }
-pub unsafe fn CScnnmtblbjct_SetSequenceCycle(obj: usize, cycle: f32) { animation::with(obj, |p| p.cycle = cycle.clamp(0.0, 1.0)); }
-pub unsafe fn CScnnmtblbjct_SetSequenceLooping(obj: usize, looping: i32) { animation::with(obj, |p| p.looping = Some(looping != 0)); }
-pub unsafe fn CScnnmtblbjct_IsSequenceFinished(obj: usize) -> i32 { animation::with(obj, |p| p.finished()).unwrap_or(true) as i32 }
-/// Sequences cut from one to the next here: blending is asked for, not done.
-pub unsafe fn CScnnmtblbjct_SetSequenceBlending(_obj: usize, _blending: i32) {}
-pub unsafe fn CScnnmtblbjct_GetPlaybackRate(obj: usize) -> f32 { animation::with(obj, |p| p.rate.unwrap_or(1.0)).unwrap_or(1.0) }
-pub unsafe fn CScnnmtblbjct_SetPlaybackRate(obj: usize, rate: f32) { animation::with(obj, |p| p.rate = Some(rate)); }
-/// A physics bone (a ragdoll's): the bone where physics has it, in the model's space.
-pub unsafe fn CScnnmtblbjct_SetPhysicsBone(obj: usize, i: u16, tx: usize) {
-    if tx == 0 { return; }
-    let x = Xf::from_managed(&unsafe { core::ptr::read_unaligned(tx as *const S_Transform) });
-    animation::with(obj, |p| { p.overrides.insert(i as usize, x); });
-}
-pub unsafe fn CScnnmtblbjct_ClearPhysicsBones(obj: usize) { animation::with(obj, |p| p.overrides.clear()); }
-pub unsafe fn CScnnmtblbjct_HasPhysicsBones(obj: usize) -> i32 { animation::with(obj, |p| !p.overrides.is_empty()).unwrap_or(false) as i32 }
-/// An attachment by its name's token, where the bones are now: in the
-/// world, or in the model's space.
-pub unsafe fn CScnnmtblbjct_SBox_GetAttachment(obj: usize, name: S_Sandbox_StringToken, world: i32, tx: usize) -> i32 {
-    let model = animation::model_of(obj);
-    let Some(f) = file(model) else { return 0 };
-    let Some(a) = f.attachments().iter().find(|a| crate::handles::murmur2(&a.name.to_string_lossy()) == name.f_Value) else { return 0 };
-    let Some((bone_name, offset, rot)) = a.influences.first() else { return 0 };
-    let local = Xf::of(rapier3d::math::Pose::from_parts(*offset, *rot));
-    let i = f.bone(&bone_name.to_string_lossy());
-    let found = animation::with(obj, |p| {
-        let space = if world != 0 { &p.world } else { &p.model_space };
-        match usize::try_from(i).ok().and_then(|i| space.get(i)) {
-            Some(b) => b.to_world(&local),
-            None if world != 0 => Xf::from_managed(&crate::state::get::<S_Transform>(obj, crate::slots::PROP_Transform)).to_world(&local),
-            None => local,
-        }
-    });
-    let Some(x) = found else { return 0 };
-    unsafe { out(tx, x.managed()) };
-    1
-}
 
 #[cfg(test)]
 mod tests {
@@ -3155,7 +2885,7 @@ mod tests {
     #[test]
     fn a_compiled_resource_reads_as_its_json() {
         let read = |b: &[u8]| {
-            let p = unsafe { EngineGlue_ReadCompiledResourceFileJson(b.as_ptr() as usize, b.len() as i32) };
+            let p = unsafe { EngineGlue_ReadCompiledResourceFileJson(crate::trace::data(b.as_ptr() as usize, b.len())) };
             (p != 0).then(|| unsafe { CStr::from_ptr(p as *const core::ffi::c_char) }.to_str().unwrap().to_string())
         };
         // ours: the JSON itself
@@ -3215,26 +2945,19 @@ mod tests {
     extern "C" fn on_socket_connection(s: Socket, c: Conn) {
         seen(format!("connected {} {}", s.f_Id, c.f_Id));
     }
-    extern "C" fn on_socket_disconnection(s: Socket, c: Conn) { seen(format!("gone {} {}", s.f_Id, c.f_Id)) }
+    extern "C" fn on_socket_disconnection(s: Socket, c: Conn, _state: i32, r: i32, _t: *const core::ffi::c_char) { seen(format!("gone {} {} {r}", s.f_Id, c.f_Id)) }
     extern "C" fn on_disconnection(c: Conn, r: i32, _t: *const core::ffi::c_char) { seen(format!("ended {} {r}", c.f_Id)) }
-    extern "C" fn on_client_callback(kind: i32, data: *const u8, size: i32, server: i32) {
-        let d = unsafe { core::slice::from_raw_parts(data, size as usize) };
-        if kind == crate::steam::VALIDATE_AUTH_TICKET_RESPONSE {
-            seen(format!("auth {} {} {server}", u64::from_le_bytes(d[..8].try_into().unwrap()), i32::from_le_bytes(d[8..12].try_into().unwrap())));
-        } else {
-            seen(format!("callback {kind} {server}"));
-        }
-    }
+    extern "C" fn on_servers_connected() { seen("servers connected".into()) }
+    extern "C" fn on_validate(player: u64, response: i64, owner: u64, server: i32) { seen(format!("auth {player} {response} {owner} {server}")) }
+    extern "C" fn on_rules(request: u64, json: *const core::ffi::c_char) { seen(format!("rules {request} {:?}", unsafe { read(json as usize) })) }
 
-    // Sandbox.Services.ServerList, reading gameserveritem_t as it does
-    extern "C" fn list_started(owner: u32) { seen(format!("list {owner} started")) }
-    extern "C" fn list_responded(owner: u32, item: *const crate::serverlist::Item, id: u64) {
-        let it = unsafe { &*item };
-        let text = |b: &[u8]| String::from_utf8_lossy(&b[..b.iter().position(|&c| c == 0).unwrap()]).into_owned();
-        let ip = std::net::Ipv4Addr::from(it.ip);
+    // Sandbox.Services.ServerList, reading an entry as it does
+    extern "C" fn list_responded(owner: u32, json: *const core::ffi::c_char) {
+        let e: serde_json::Value = serde_json::from_str(&unsafe { read(json as usize) }).unwrap();
         seen(format!(
-            "list {owner} server {id} {ip}:{} {:?} map={} game={} players={}/{} ping>0={} pw={} tags={}",
-            it.conn_port, text(&it.server_name), text(&it.map), text(&it.game_description), it.players, it.max_players, it.ping > 0, it.password, text(&it.game_tags)
+            "list {owner} server {} {} {} map={} game={} players={}/{} ping>0={} pw={} tags={}",
+            e["SteamId"], e["IPAddressAndPort"].as_str().unwrap(), e["Name"], e["Map"].as_str().unwrap(), e["Game"].as_str().unwrap(), e["Players"], e["MaxPlayers"],
+            e["Ping"].as_i64().unwrap() > 0, e["HasPassword"], e["Tags"]
         ))
     }
     extern "C" fn list_finished(owner: u32) { seen(format!("list {owner} finished")) }
@@ -3242,16 +2965,17 @@ mod tests {
     pub(super) fn managed() {
         use crate::slots::*;
         let mut m = vec![0usize; crate::slots::MANAGED];
-        m[M_SandboxNetwork_SteamNetwork_ShouldAcceptConnection] = should_accept as extern "C" fn(Socket, Conn) -> i32 as usize;
-        m[M_SandboxNetwork_SteamNetwork_OnSocketConnection] = on_socket_connection as extern "C" fn(Socket, Conn) as usize;
-        m[M_SandboxNetwork_SteamNetwork_OnSocketDisconnection] = on_socket_disconnection as extern "C" fn(Socket, Conn) as usize;
-        m[M_SandboxNetwork_SteamNetwork_OnDisconnection] = on_disconnection as extern "C" fn(Conn, i32, *const core::ffi::c_char) as usize;
-        m[M_Steamworks_Dispatch_OnClientCallback] = on_client_callback as extern "C" fn(i32, *const u8, i32, i32) as usize;
+        m[M_SndbxStmp_Callbacks_ShouldAcceptConnection] = should_accept as extern "C" fn(Socket, Conn) -> i32 as usize;
+        m[M_SndbxStmp_Callbacks_SocketConnected] = on_socket_connection as extern "C" fn(Socket, Conn) as usize;
+        m[M_SndbxStmp_Callbacks_SocketDisconnected] = on_socket_disconnection as extern "C" fn(Socket, Conn, i32, i32, *const core::ffi::c_char) as usize;
+        m[M_SndbxStmp_Callbacks_Disconnected] = on_disconnection as extern "C" fn(Conn, i32, *const core::ffi::c_char) as usize;
+        m[M_SndbxStmp_Callbacks_SteamServersConnected] = on_servers_connected as extern "C" fn() as usize;
+        m[M_SndbxStmp_Callbacks_ValidateAuthTicket] = on_validate as extern "C" fn(u64, i64, u64, i32) as usize;
+        m[M_SndbxStmp_Callbacks_ServerRulesReceived] = on_rules as extern "C" fn(u64, *const core::ffi::c_char) as usize;
         m[M_Sandbox_HandleIndex_RegisterHandle] = register_handle as extern "C" fn(usize, u32) -> i32 as usize;
         m[M_Sandbox_HandleIndex_FreeHandle] = free_handle as extern "C" fn(i32) as usize;
         m[M_SandboxPhysics_PhysicsEngine_OnActive] = on_active as extern "C" fn(i32, S_Transform, S_Vector3, S_Vector3, i32, i32) as usize;
-        m[M_SndbxSrvcs_ServerList_OnStarted] = list_started as extern "C" fn(u32) as usize;
-        m[M_SndbxSrvcs_ServerList_OnServerResponded] = list_responded as extern "C" fn(u32, *const crate::serverlist::Item, u64) as usize;
+        m[M_SndbxSrvcs_ServerList_OnServerResponded] = list_responded as extern "C" fn(u32, *const core::ffi::c_char) as usize;
         m[M_SndbxSrvcs_ServerList_OnFinished] = list_finished as extern "C" fn(u32) as usize;
         let _ = crate::MANAGED.set(m);
     }
@@ -3289,7 +3013,7 @@ mod tests {
         managed();
         unsafe {
             // Scene.PhysicsWorld: a world, its gravity, its rules
-            let world = ptr_of(g_pPhysicsSystem_CreateWorld());
+            let world = ptr_of(g_pPhysicsSystem_CreateWorldWithThreading(1));
             let g = phys::v3(rapier3d::math::Vector::new(0.0, 0.0, -850.0));
             IPhysicsWorld_SetGravity(world, &g as *const S_Vector3 as usize);
             assert_eq!(phys::vec(IPhysicsWorld_GetGravity(world)).z, -850.0);
@@ -3345,6 +3069,8 @@ mod tests {
                 tag_require: [0; 8],
                 tag_any: [0; 8],
                 tag_exclude: [0; 8],
+                rule_exclude: 0,
+                rule_any: 0,
                 filter: 0,
                 trigger_filter: 0,
                 object_set_mask: 0,
@@ -3394,80 +3120,94 @@ mod tests {
     fn frames(done: impl Fn(&[String]) -> bool) {
         let t = std::time::Instant::now();
         loop {
-            unsafe { globalSteam_SteamGameServer_RunCallbacks() };
+            unsafe { Steam_Runtime_RunCallbacks() };
             if done(&SEEN.lock().unwrap()) { return; }
             assert!(t.elapsed().as_secs() < 5, "timed out: {:?}", SEEN.lock().unwrap());
             std::thread::sleep(std::time::Duration::from_millis(2));
         }
     }
 
-    unsafe fn send(conn: Conn, text: &str) {
-        let m = unsafe { Glue_Networking_AllocateMessage(conn, text.len() as i32, 8) };
-        let buf = unsafe { Glue_Networking_GetMessageDataBuffer(m) };
-        unsafe { core::ptr::copy_nonoverlapping(text.as_ptr(), buf as *mut u8, text.len()) };
+    /// OutgoingSteamMessage.SendQueued: a message made, sent, its result.
+    unsafe fn send(conn: Conn, text: &str) -> i64 {
+        let m = unsafe { StmNtwrkng_Utils_AllocateMessage(conn, crate::trace::data(text.as_ptr() as usize, text.len()), 8) };
+        let (batch, mut result) = ([m], [0i64]);
+        unsafe { StmNtwrkng_Sockets_SendMessages(batch.as_ptr() as usize, 1, result.as_mut_ptr() as usize) };
+        result[0]
+    }
+
+    /// IncomingSteamMessage.EnqueueBatch: one message's bytes, connection and sender, then released.
+    unsafe fn taken(m: usize) -> (Vec<u8>, u32, u64) {
+        let (mut size, mut conn, mut from) = (0i32, 0u32, 0u64);
+        let p = unsafe { StmNtwrkng_Messages_GetMessageData(m, &mut size as *mut _ as usize, &mut conn as *mut _ as usize, &mut from as *mut _ as usize) };
+        let b = unsafe { core::slice::from_raw_parts(p as *const u8, size as usize) }.to_vec();
         let batch = [m];
-        unsafe { Glue_Networking_SendMessages(batch.as_ptr() as usize, 1) };
+        unsafe { StmNtwrkng_Messages_ReleaseMessages(batch.as_ptr() as usize, 1) };
+        (b, conn, from)
     }
 
     #[test]
     fn a_dedicated_server_takes_a_player() {
         managed();
         unsafe {
-            // DedicatedServer.LogOnToSteamInternalAsync
-            assert_eq!(ISteamGameServer_BLoggedOn(0), 0);
-            ISteamGameServer_LogOnAnonymous(0);
-            assert_eq!(ISteamGameServer_BLoggedOn(0), 1);
-            frames(|s| s.contains(&format!("callback {} 1", crate::steam::STEAM_SERVERS_CONNECTED)));
+            // DedicatedServer.LogOnToSteamAsync
+            assert_eq!(Steam_GameServer_IsAvailable(), 0);
+            Steam_GameServer_Initialize(0, 0, c"1.0.0.0".as_ptr() as usize);
+            assert_eq!((Steam_GameServer_IsAvailable(), Steam_GameServer_IsLoggedOn()), (1, 0));
+            Steam_GameServer_LogOn(c"".as_ptr() as usize);
+            assert_eq!(Steam_GameServer_IsLoggedOn(), 1);
+            frames(|s| s.contains(&"servers connected".to_string()));
 
             // the IpListenSocket and its poll group
-            let socket = Glue_Networking_CreateIpBasedSocket(0, 0);
+            let socket = StmNtwrkng_Sockets_CreateListenSocketIP(0);
             assert_ne!(socket.f_Id, 0);
-            let port = read(Glue_Networking_GetSocketAddress(socket)).rsplit(':').next().unwrap().to_string();
+            let hidden = StmNtwrkng_Sockets_CreateListenSocketP2PFakeIP();
+            assert!(hidden.f_Id != 0 && !read(StmNtwrkng_Sockets_GetListenSocketAddress(hidden)).is_empty(), "one that hides its address listens all the same");
+            StmNtwrkng_Sockets_CloseListenSocket(hidden);
+            let port = read(StmNtwrkng_Sockets_GetListenSocketAddress(socket)).rsplit(':').next().unwrap().to_string();
             let addr = format!("127.0.0.1:{port}");
-            let group = Glue_Networking_CreatePollGroup();
+            let group = StmNtwrkng_Sockets_CreatePollGroup();
 
             // a player connects (IpConnection); the server takes them
             let a = CString::new(addr).unwrap();
-            let player = Glue_Networking_ConnectToIpAddress(a.as_ptr() as usize);
+            let player = StmNtwrkng_Sockets_ConnectByIPAddress(a.as_ptr() as usize);
             frames(|s| s.iter().any(|l| l.starts_with(&format!("connected {} ", socket.f_Id))));
             let line = SEEN.lock().unwrap().iter().find(|l| l.starts_with("connected")).unwrap().clone();
             let at_server = Conn { f_Id: line.rsplit(' ').next().unwrap().parse().unwrap() };
-            Glue_Networking_SetPollGroup(at_server, group);
-            while Glue_Networking_GetConnectionState(player) != net::STATE_CONNECTED { std::thread::sleep(std::time::Duration::from_millis(2)) }
+            StmNtwrkng_Sockets_SetConnectionPollGroup(at_server, group);
+            while net().state(player.f_Id) != net::STATE_CONNECTED { std::thread::sleep(std::time::Duration::from_millis(2)) }
 
             // their ticket, as AuthenticatedConnection gets it and SocketConnection checks it
-            let me = Glue_Networking_GetConnectionSteamId(at_server);
+            let me = net().peer(at_server.f_Id);
             assert_eq!(me, crate::steam::identity());
-            let mut ticket = [0u8; 1024];
-            let mut len = 0u32;
-            ISteamUser_GetAuthSessionTicket(0, 0, ticket.as_mut_ptr() as usize, &mut len as *mut u32 as usize);
-            assert!(len > 0);
-            assert_eq!(ISteamGameServer_BeginAuthSession(0, me, ticket.as_ptr() as usize, len as i32), crate::steam::BEGIN_AUTH_OK);
-            frames(|s| s.contains(&format!("auth {me} 0 1")));
+            assert_eq!(read(StmNtwrkng_Sockets_GetRemoteAddress(at_server)), "127.0.0.1", "no port: what ConnectLimit counts by");
+            let mut handle = 0u32;
+            let ticket = Steam_Auth_GetTicket(0, &mut handle as *mut u32 as usize);
+            assert!(ticket.f_byteLength > 0 && ticket.f_needsFree == 0 && handle != 0);
+            assert_eq!(Steam_Auth_BeginSession(me, ticket.f_data, ticket.f_byteLength), crate::steam::BEGIN_AUTH_OK);
+            frames(|s| s.contains(&format!("auth {me} 0 {me} 1")));
 
             // they talk
-            send(player, "hello");
+            assert_eq!(send(player, "hello"), 1);
             let mut out = [0usize; 8];
             let mut n = 0;
-            while n == 0 { n = Glue_Networking_GetPollGroupMessages(group, out.as_mut_ptr() as usize, 8); }
+            while n == 0 { n = StmNtwrkng_Sockets_ReceiveMessagesOnPollGroup(group, out.as_mut_ptr() as usize, 8); }
             assert_eq!(n, 1);
-            assert_eq!(net::message_bytes(out[0] as *mut net::Message), b"hello");
-            StmNtwrkngSckts_ReleaseMessage(0, out[0]);
+            assert_eq!(taken(out[0]), (b"hello".to_vec(), at_server.f_Id, me));
 
-            assert_eq!(Glue_Networking_SendMessage(at_server, b"welcome".as_ptr() as usize, 7, 8), 1);
+            assert_eq!(send(at_server, "welcome"), 1);
             let mut n = 0;
-            while n == 0 { n = Glue_Networking_GetConnectionMessages(player, out.as_mut_ptr() as usize, 8); }
-            assert_eq!(net::message_bytes(out[0] as *mut net::Message), b"welcome");
-            StmNtwrkngSckts_ReleaseMessage(0, out[0]);
+            while n == 0 { n = StmNtwrkng_Sockets_ReceiveMessagesOnConnection(player, out.as_mut_ptr() as usize, 8); }
+            assert_eq!(taken(out[0]).0, b"welcome");
 
             // the server kicks them: the player hears it
             let why = CString::new("kicked").unwrap();
-            Glue_Networking_CloseConnection(at_server, 5000, why.as_ptr() as usize);
+            StmNtwrkng_Sockets_CloseConnection(at_server, 5000, why.as_ptr() as usize);
             frames(|s| s.contains(&format!("ended {} 5000", player.f_Id)));
-            assert_eq!(Glue_Networking_GetConnectionState(player), net::STATE_NONE);
-            ISteamGameServer_EndAuthSession(0, me);
-            Glue_Networking_DestroyPollGroup(group);
-            Glue_Networking_CloseSocket(socket);
+            assert_eq!(net().state(player.f_Id), net::STATE_NONE);
+            assert_eq!(send(at_server, "too late"), -3, "k_EResultNoConnection, negated");
+            Steam_Auth_EndSession(me);
+            StmNtwrkng_Sockets_DestroyPollGroup(group);
+            StmNtwrkng_Sockets_CloseListenSocket(socket);
         }
     }
 }
@@ -3498,7 +3238,7 @@ mod server_browser {
     fn client_frames(done: impl Fn(&[String]) -> bool) {
         let t = std::time::Instant::now();
         loop {
-            unsafe { globalSteam_SteamAPI_RunCallbacks() };
+            unsafe { Steam_Runtime_RunCallbacks() };
             if done(&seen_lines()) { return; }
             assert!(t.elapsed().as_secs() < 10, "timed out: {:?}", seen_lines());
             std::thread::sleep(std::time::Duration::from_millis(2));
@@ -3510,8 +3250,8 @@ mod server_browser {
         managed();
         unsafe {
             // a server, listening, and the row it wrote (elo.rs), beside another game's
-            let socket = Glue_Networking_CreateIpBasedSocket(0, 0);
-            let port = read(Glue_Networking_GetSocketAddress(socket)).rsplit(':').next().unwrap().to_string();
+            let socket = StmNtwrkng_Sockets_CreateListenSocketIP(0);
+            let port = read(StmNtwrkng_Sockets_GetListenSocketAddress(socket)).rsplit(':').next().unwrap().to_string();
             let status = status_once(r#"{"players":3,"max_players":16,"tick":9}"#);
             let s = crate::elo::Server { name: "EU one".into(), map: "Sweeper".into(), max_players: 16, game: "Sweeper".into(), tags: "protocol:3,gameident:local.sweeper,hdn:0".into(), password: false };
             let row = crate::elo::shard_row(&s, &format!("127.0.0.1:{port}"), Some(&status), 0x0110_0001_0000_4242);
@@ -3524,39 +3264,38 @@ mod server_browser {
             std::env::set_var("ENGINE2_SERVER_LIST", format!("{},{}", ours.display(), other.display()));
 
             // Networking.QueryServers: protocol, the game, not hidden
-            let list = CServerList_Create(7);
+            let list = StmMtchmkng_ServerList_Create(7);
             for (k, v) in [("gametagsand", "protocol:3"), ("gametagsand", "gameident:local.sweeper"), ("gametagsand", "hdn:0")] {
                 let (k, v) = (CString::new(k).unwrap(), CString::new(v).unwrap());
-                CServerList_AddFilter(list, k.as_ptr() as usize, v.as_ptr() as usize);
+                StmMtchmkng_ServerList_AddFilter(list, k.as_ptr() as usize, v.as_ptr() as usize);
             }
-            CServerList_StartQuery(list);
-            assert!(seen_lines().contains(&"list 7 started".to_string()), "managed hears it start at once (IsQuerying)");
+            StmMtchmkng_ServerList_StartQuery(list, 0);
             client_frames(|s| s.contains(&"list 7 finished".to_string()));
             let found: Vec<String> = seen_lines().into_iter().filter(|l| l.starts_with("list 7 server")).collect();
             assert_eq!(found, [format!(
-                "list 7 server {} 127.0.0.1:{port} \"EU one\" map=Sweeper game=Sweeper players=3/16 ping>0=true pw=0 tags=protocol:3,gameident:local.sweeper,hdn:0",
+                "list 7 server {} 127.0.0.1:{port} \"EU one\" map=Sweeper game=Sweeper players=3/16 ping>0=true pw=false tags=[\"protocol:3\",\"gameident:local.sweeper\",\"hdn:0\"]",
                 0x0110_0001_0000_4242u64
             )]);
-            CServerList_Destroy(list);
+            StmMtchmkng_ServerList_Destroy(list);
 
             // a list destroyed before it's answered tells managed nothing more
-            let gone = CServerList_Create(8);
-            CServerList_StartQuery(gone);
-            CServerList_Destroy(gone);
+            let gone = StmMtchmkng_ServerList_Create(8);
+            StmMtchmkng_ServerList_StartQuery(gone, 0);
+            StmMtchmkng_ServerList_Destroy(gone);
             std::thread::sleep(std::time::Duration::from_millis(300));
             client_frames(|_| true);
             assert!(!seen_lines().iter().any(|l| l.starts_with("list 8 server") || l == "list 8 finished"));
 
             // `connect <identity>`: straight to the address its row gave, no relay
-            let player = Glue_Networking_ConnectToSteamId(0x0110_0001_0000_4242, 77);
+            let player = StmNtwrkng_Sockets_ConnectP2P(0x0110_0001_0000_4242, 77);
             assert_ne!(player.f_Id, 0);
             let t = std::time::Instant::now();
             while !seen_lines().iter().any(|l| l.starts_with(&format!("connected {} ", socket.f_Id))) {
-                globalSteam_SteamGameServer_RunCallbacks();
+                Steam_Runtime_RunCallbacks();
                 assert!(t.elapsed().as_secs() < 10, "the server never saw them: {:?}", seen_lines());
                 std::thread::sleep(std::time::Duration::from_millis(2));
             }
-            Glue_Networking_CloseSocket(socket);
+            StmNtwrkng_Sockets_CloseListenSocket(socket);
             let _ = std::fs::remove_dir_all(&dir);
         }
     }
@@ -3618,48 +3357,50 @@ mod scene_models {
 
             // placed at x 100, turned a quarter about z: the arm stands 10 over it
             let at = transform(Vector::new(100.0, 0.0, 0.0), Rotation::from_rotation_z(std::f32::consts::FRAC_PI_2));
-            g_pMeshSystem_CreateSceneObject(model, &at as *const _ as usize, 0, 0, 0, 0, 0);
-            let obj = crate::animation::find_by_model(model).unwrap();
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(100.0, 0.0, 10.0)));
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform_1(obj, name.as_ptr() as usize)), Vector::new(100.0, 0.0, 10.0)));
-            assert_eq!(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj, 7)), Vector::ZERO, "no such bone: zeroes");
+            let obj = CMdlnmtnnstnc_Create();
+            CMdlnmtnnstnc_SetModel(obj, model, &at as *const _ as usize);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(100.0, 0.0, 10.0)));
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform_1(obj, name.as_ptr() as usize)), Vector::new(100.0, 0.0, 10.0)));
+            assert_eq!(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj, 7)), Vector::ZERO, "no such bone: zeroes");
 
             // managed moves it, and bends the arm (a procedural bone): parent space, then world
             let moved = transform(Vector::new(0.0, 50.0, 0.0), Rotation::IDENTITY);
-            crate::state::set(obj, crate::slots::PROP_Transform, moved);
-            CScnnmtblbjct_Update(obj, 0.016);
+            CMdlnmtnnstnc_SetTransform(obj, &moved as *const _ as usize);
+            CMdlnmtnnstnc_Update(obj, 0.016);
             let bent = transform(Vector::new(5.0, 0.0, 0.0), Rotation::IDENTITY);
-            CScnnmtblbjct_SetParentSpaceBone(obj, 1, &bent as *const _ as usize);
-            CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(5.0, 50.0, 0.0)));
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBonePreviousTransform(obj, 1)), Vector::new(100.0, 0.0, 10.0)), "where it was");
+            CMdlnmtnnstnc_SetParentSpaceBone(obj, 1, &bent as *const _ as usize);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(5.0, 50.0, 0.0)));
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBonePreviousTransform(obj, 1)), Vector::new(100.0, 0.0, 10.0)), "where it was");
             let mut parent_space = [transform(Vector::ZERO, Rotation::IDENTITY); 2];
-            CScnnmtblbjct_GetParentSpaceBones(obj, 2, parent_space.as_mut_ptr() as usize);
+            CMdlnmtnnstnc_GetParentSpaceBones(obj, 2, parent_space.as_mut_ptr() as usize);
             assert!(near(pos(parent_space[1]), Vector::new(5.0, 0.0, 0.0)));
             // the next update starts again from the animation's pose (bind, for now)
-            CScnnmtblbjct_Update(obj, 0.016);
-            CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(0.0, 50.0, 10.0)));
+            CMdlnmtnnstnc_Update(obj, 0.016);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(0.0, 50.0, 10.0)));
 
             // a physics bone (a ragdoll's) wins, in the model's space
             let ragdoll = transform(Vector::new(0.0, 0.0, -3.0), Rotation::IDENTITY);
-            CScnnmtblbjct_SetPhysicsBone(obj, 1, &ragdoll as *const _ as usize);
-            assert_eq!(CScnnmtblbjct_HasPhysicsBones(obj), 1);
-            CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(0.0, 50.0, -3.0)));
-            CScnnmtblbjct_ClearPhysicsBones(obj);
+            CMdlnmtnnstnc_SetPhysicsBone(obj, 1, &ragdoll as *const _ as usize);
+            assert_eq!(CMdlnmtnnstnc_HasPhysicsBones(obj), 1);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(obj, 1)), Vector::new(0.0, 50.0, -3.0)));
+            CMdlnmtnnstnc_ClearPhysicsBones(obj);
             let point = phys::v3(rapier3d::math::Vector::new(0.0, 50.0, 9.0));
-            CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-            assert_eq!(CScnnmtblbjct_GetClosestBoneIndex(obj, &point as *const _ as usize), 1);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            assert_eq!(CMdlnmtnnstnc_GetClosestBoneIndex(obj, &point as *const _ as usize), 1);
 
             // a second model merged onto the first takes its arm's pose
             let clothes = arm_model();
-            g_pMeshSystem_CreateSceneObject(clothes, &moved as *const _ as usize, 0, 0, 0, 0, 0);
-            let worn = crate::animation::find_by_model(clothes).unwrap();
-            CScnnmtblbjct_SetParentSpaceBone(obj, 1, &bent as *const _ as usize);
-            CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-            CScnnmtblbjct_MergeFrom(worn, obj);
-            assert!(near(pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform(worn, 1)), Vector::new(5.0, 50.0, 0.0)));
+            let worn = CMdlnmtnnstnc_Create();
+            CMdlnmtnnstnc_SetModel(worn, clothes, &moved as *const _ as usize);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(worn);
+            CMdlnmtnnstnc_SetParentSpaceBone(obj, 1, &bent as *const _ as usize);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+            CMdlnmtnnstnc_MergeFrom(worn, obj, 0);
+            assert!(near(pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform(worn, 1)), Vector::new(5.0, 50.0, 0.0)));
         }
     }
 
@@ -3674,33 +3415,34 @@ mod scene_models {
             let name = cs("models/first_person/v_first_person_arms_human.vmdl");
             let model = Glue_Resources_GetModel(name.as_ptr() as usize, core::mem::zeroed());
             let at = transform(Vector::ZERO, Rotation::IDENTITY);
-            g_pMeshSystem_CreateSceneObject(model, &at as *const _ as usize, 0, 0, 0, 0, 0);
-            let obj = crate::animation::find_by_model(model).unwrap();
+            let obj = CMdlnmtnnstnc_Create();
+            CMdlnmtnnstnc_SetModel(obj, model, &at as *const _ as usize);
+            CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
             let hand = cs("hand_R");
-            let rest = pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform_1(obj, hand.as_ptr() as usize));
+            let rest = pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform_1(obj, hand.as_ptr() as usize));
 
             let seq = cs("Punching_Right_Hit_01");
-            CScnnmtblbjct_SetSequence(obj, seq.as_ptr() as usize);
-            assert_eq!(read(CScnnmtblbjct_GetSequence(obj)), "Punching_Right_Hit_01");
-            let duration = CScnnmtblbjct_GetSequenceDuration(obj);
+            CMdlnmtnnstnc_SetSequence(obj, seq.as_ptr() as usize);
+            assert_eq!(read(CMdlnmtnnstnc_GetSequence(obj)), "Punching_Right_Hit_01");
+            let duration = CMdlnmtnnstnc_GetSequenceDuration(obj);
             assert!(duration > 0.1);
-            CScnnmtblbjct_SetSequenceLooping(obj, 0);
+            CMdlnmtnnstnc_SetSequenceLooping(obj, 0);
             // through the punch a tenth at a time: the hand goes somewhere, and it ends
             let mut farthest = 0f32;
             for _ in 0..12 {
-                CScnnmtblbjct_Update(obj, duration / 10.0);
-                CScnnmtblbjct_CalculateWorldSpaceBones(obj);
-                farthest = farthest.max((pos(CScnnmtblbjct_GetWorldSpaceRenderBoneTransform_1(obj, hand.as_ptr() as usize)) - rest).length());
+                CMdlnmtnnstnc_Update(obj, duration / 10.0);
+                CMdlnmtnnstnc_CalculateWorldSpaceBones(obj);
+                farthest = farthest.max((pos(CMdlnmtnnstnc_GetWorldSpaceRenderBoneTransform_1(obj, hand.as_ptr() as usize)) - rest).length());
             }
             assert!(farthest > 1.0, "the hand moved {farthest}");
-            assert_eq!(CScnnmtblbjct_GetSequenceCycle(obj), 1.0);
-            assert_eq!(CScnnmtblbjct_IsSequenceFinished(obj), 1);
+            assert_eq!(CMdlnmtnnstnc_GetSequenceCycle(obj), 1.0);
+            assert_eq!(CMdlnmtnnstnc_IsSequenceFinished(obj), 1);
             // looping, it comes round again
-            CScnnmtblbjct_SetSequenceLooping(obj, 1);
-            CScnnmtblbjct_SetSequenceCycle(obj, 0.9);
-            CScnnmtblbjct_Update(obj, duration / 5.0);
-            assert!((CScnnmtblbjct_GetSequenceCycle(obj) - 0.1).abs() < 1e-3);
-            assert_eq!(CScnnmtblbjct_IsSequenceFinished(obj), 0);
+            CMdlnmtnnstnc_SetSequenceLooping(obj, 1);
+            CMdlnmtnnstnc_SetSequenceCycle(obj, 0.9);
+            CMdlnmtnnstnc_Update(obj, duration / 5.0);
+            assert!((CMdlnmtnnstnc_GetSequenceCycle(obj) - 0.1).abs() < 1e-3);
+            assert_eq!(CMdlnmtnnstnc_IsSequenceFinished(obj), 0);
         }
     }
 }
@@ -3754,25 +3496,11 @@ mod built_models {
     #[test]
     fn a_built_model_has_what_it_was_given() {
         unsafe {
-            // PolygonMesh's MeshVertex: position, normal, tangent, texcoord, two colours
-            let layout = VertexLayout_Create(cs("MeshVertex").as_ptr() as usize, 64);
-            for (s, i, f, o) in [("position", 0, 6, 0), ("normal", 0, 6, 12), ("tangent", 0, 2, 24), ("texcoord", 0, 16, 40), ("texcoord", 4, 28, 48), ("texcoord", 5, 28, 52)] {
-                VertexLayout_Add(layout, cs(s).as_ptr() as usize, i, f, o);
-            }
-            VertexLayout_Build(layout);
-            let mut quad = vec![0f32; 4 * 16];
-            for (i, p) in [[0.0, 0.0, 0.0], [32.0, 0.0, 0.0], [32.0, 32.0, 0.0], [0.0, 32.0, 0.0]].iter().enumerate() {
-                quad[i * 16..i * 16 + 3].copy_from_slice(p);
-                quad[i * 16 + 5] = 1.0;
-            }
+            // PolygonMesh's: four vertices and two triangles, which managed keeps (MeshBuffers)
             let material = crate::camera::material("materials/dev/reflectivity_30.vmat");
             let mesh = MeshGlue_CreateRenderMesh(material, crate::rendermesh::TRIANGLES, cs("quad").as_ptr() as usize);
-            let vb = MeshGlue_CreateVertexBuffer_1(4, layout, quad.as_ptr() as usize);
-            MeshGlue_SetMeshVertexBuffer(mesh, vb, quad.as_ptr() as usize, 4);
             MeshGlue_SetMeshVertexRange(mesh, 0, 4);
-            let idx: [i32; 6] = [0, 1, 2, 0, 2, 3];
-            let ib = MeshGlue_CreateIndexBuffer(6, 1, idx.as_ptr() as usize, 6);
-            MeshGlue_SetMeshIndexBuffer(mesh, ib, idx.as_ptr() as usize, 6);
+            MeshGlue_SetMeshIndexRange(mesh, 0, 6);
             let (lo, hi) = (v(0.0, 0.0, 0.0), v(32.0, 32.0, 0.0));
             MeshGlue_SetMeshBounds(mesh, &lo as *const _ as usize, &hi as *const _ as usize);
 
@@ -3788,7 +3516,7 @@ mod built_models {
             CModelBuilder_AddRunTimeBone(b, cs("arm").as_ptr() as usize, cs("root").as_ptr() as usize, &arm as *const _ as usize, &id as *const _ as usize, 0);
             CModelBuilder_AddRunTimeBone(b, cs("root").as_ptr() as usize, cs("").as_ptr() as usize, &root as *const _ as usize, &id as *const _ as usize, 0);
             let tip = v(0.0, 0.0, 5.0);
-            CModelBuilder_AddRunTimeAttachment(b, cs("hand").as_ptr() as usize, cs("arm").as_ptr() as usize, &tip as *const _ as usize, &id as *const _ as usize);
+            CModelBuilder_AddRunTimeAttachment(b, cs("hand").as_ptr() as usize, cs("arm").as_ptr() as usize, &tip as *const _ as usize, &id as *const _ as usize, 1.0, 0);
             let h = CModelBuilder_AddHitBox(b, cs("default").as_ptr() as usize, cs("arm").as_ptr() as usize);
             CBuilderHitBox_SetBoneName(h, cs("arm").as_ptr() as usize);
             CBuilderHitBox_AddTag(h, cs("head").as_ptr() as usize);
@@ -3821,28 +3549,6 @@ mod built_models {
             assert_eq!(text(Get__CHitBox_m_name(hb)), "arm");
             assert_eq!(text(CHitBox_GetTag(hb, 0)), "head");
             assert_eq!(phys::vec(Get__CHitBox_m_vMaxBounds(hb)), rapier3d::math::Vector::new(0.0, 0.0, 8.0));
-
-            // and it draws: its mesh, its material by name
-            let drawn = crate::rendermesh::for_drawing(&models::meshes_of(model).unwrap(), &[], |m| crate::camera::material_name(m).unwrap_or_default());
-            assert_eq!(drawn.len(), 1);
-            assert_eq!(drawn[0].draws[0].material, "materials/dev/reflectivity_30.vmat");
-            assert_eq!(drawn[0].buffers.indices[0].indices(), [0, 1, 2, 0, 2, 3]);
-
-            // a scene object of it shows its default body groups until managed
-            // chooses (ModelRenderer.SetBodyGroup, SceneModel.SetBodyGroup by name)
-            let obj = crate::handles::object();
-            animation::create(obj, model);
-            assert_eq!(CSceneObject_GetCurrentMeshGroupMask(obj), 1);
-            let door = S_Sandbox_StringToken { f_Value: crate::string_token("door") };
-            CScnnmtblbjct_SetBodyGroup(obj, door, 1);
-            assert_eq!(CSceneObject_GetCurrentMeshGroupMask(obj), 2);
-            CSceneObject_SetBodyGroup(obj, door, 0);
-            assert_eq!(CSceneObject_GetCurrentMeshGroupMask(obj), 1);
-            CSceneObject_ResetMeshGroups(obj, 3);
-            CSceneObject_DisableMeshGroups(obj, 1);
-            assert_eq!(CSceneObject_GetCurrentMeshGroupMask(obj), 2);
-            CSceneObject_SetBodyGroup(obj, S_Sandbox_StringToken { f_Value: crate::string_token("no such part") }, 0);
-            assert_eq!(CSceneObject_GetCurrentMeshGroupMask(obj), 2, "a part it hasn't: nothing changes");
 
             // a builder given only collision makes a model as before: no file of its own
             let bare = CModelBuilder_Create();

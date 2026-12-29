@@ -1,4 +1,4 @@
-//! A model in the scene (CSceneAnimatableObject, managed's SceneModel): its
+//! A model animated (ModelAnimationInstance, what managed's SceneModel holds): its
 //! bones. Each is kept in its parent's space, as the animation leaves it
 //! (the model's bind pose, until animation is read) and managed's
 //! procedural bones set it; carried down to the model's space, where a
@@ -81,8 +81,40 @@ pub struct Posed {
     /// its animation graph (animgraph.rs; 0: none) and the graph running
     pub graph: usize,
     pub instance: Option<crate::animgraph::Instance>,
-    /// what managed asked to hear when the graph changes (InitAnimGraph)
+    /// what managed asked to hear when the graph changes
     pub on_graph_changed: usize,
+    /// where the model is, as managed last said
+    pub at: Xf,
+    published: Box<Published>,
+}
+
+/// AnimationPose_t, which managed reads in place: the bones in the world and
+/// as they were (three rows of four each, the translation last), and a
+/// version that moves on when they are another model's.
+#[repr(C)]
+struct AnimationPose {
+    bones: *const [f32; 12],
+    previous: *const [f32; 12],
+    flex_weights: *const f32,
+    bone_count: i32,
+    flex_weight_count: i32,
+    version: i32,
+    padding: i32,
+}
+const _: () = assert!(core::mem::size_of::<AnimationPose>() == 40);
+
+struct Published {
+    pose: AnimationPose,
+    bones: Vec<[f32; 12]>,
+    previous: Vec<[f32; 12]>,
+}
+// SAFETY: its pointers are to its own vectors
+unsafe impl Send for Published {}
+
+/// A transform as managed's Matrix3x4.
+fn rows(x: &Xf) -> [f32; 12] {
+    let (i, j, k) = (x.rot * Vector::X * x.scale.x, x.rot * Vector::Y * x.scale.y, x.rot * Vector::Z * x.scale.z);
+    [i.x, j.x, k.x, x.pos.x, i.y, j.y, k.y, x.pos.y, i.z, j.z, k.z, x.pos.z]
 }
 
 fn all() -> MutexGuard<'static, HashMap<usize, Posed>> {
@@ -96,11 +128,6 @@ fn bind_pose(model: usize) -> (Vec<Xf>, Vec<Xf>) {
     f.bones.iter().map(|b| (Xf::of(Pose::from_parts(b.pos, b.rot)), Xf::of(b.model))).unzip()
 }
 
-/// The object's transform, as managed last set it.
-fn transform(obj: usize) -> Xf {
-    Xf::from_managed(&crate::state::get::<S_Transform>(obj, crate::slots::PROP_Transform))
-}
-
 impl Posed {
     fn new(model: usize) -> Posed {
         let (local, model_space) = bind_pose(model);
@@ -109,7 +136,31 @@ impl Posed {
             model, local, model_space, world: vec![Xf::IDENTITY; n], previous: vec![Xf::IDENTITY; n], overrides: HashMap::new(), delta: 0.0,
             sequence: None, cycle: 0.0, looping: None, rate: None, begun: false, events: Vec::new(), tag_events: Vec::new(),
             graph: crate::models::file(model).map(crate::animgraph::of_model).unwrap_or(0), instance: None, on_graph_changed: 0,
+            at: Xf::IDENTITY,
+            published: Box::new(Published {
+                pose: AnimationPose { bones: core::ptr::null(), previous: core::ptr::null(), flex_weights: core::ptr::null(), bone_count: 0, flex_weight_count: 0, version: 0, padding: 0 },
+                bones: Vec::new(),
+                previous: Vec::new(),
+            }),
         }
+    }
+
+    /// Where managed reads the pose, the same for as long as this is.
+    pub fn pose(&self) -> usize { &self.published.pose as *const AnimationPose as usize }
+
+    /// The bones as they are now, for managed to read.
+    pub fn publish(&mut self) {
+        let p = &mut *self.published;
+        // written over in place while there are as many: managed may be reading
+        if p.bones.len() != self.world.len() {
+            p.bones = vec![[0.0; 12]; self.world.len()];
+            p.previous = p.bones.clone();
+        }
+        for (into, x) in p.bones.iter_mut().zip(&self.world) { *into = rows(x) }
+        for (into, x) in p.previous.iter_mut().zip(&self.previous) { *into = rows(x) }
+        p.pose.bones = p.bones.as_ptr();
+        p.pose.previous = p.previous.as_ptr();
+        p.pose.bone_count = p.bones.len() as i32;
     }
 
     fn parents(&self) -> Vec<i32> {
@@ -117,7 +168,7 @@ impl Posed {
     }
 
     /// Model space from parent space, physics bones over it; then the world.
-    fn calculate(&mut self, at: Xf) {
+    fn calculate(&mut self) {
         let parents = self.parents();
         for i in 0..self.local.len() {
             self.model_space[i] = match self.overrides.get(&i) {
@@ -129,8 +180,9 @@ impl Posed {
             };
         }
         self.previous = std::mem::take(&mut self.world);
-        self.world = self.model_space.iter().map(|m| at.to_world(m)).collect();
+        self.world = self.model_space.iter().map(|m| self.at.to_world(m)).collect();
         if self.previous.len() != self.world.len() { self.previous = self.world.clone(); }
+        self.publish();
     }
 
     fn reset(&mut self) {
@@ -195,26 +247,31 @@ impl Posed {
     }
 }
 
-/// A scene object made of `model`, at `at` (managed's transform), in bind pose.
-pub fn create(obj: usize, model: usize) {
+/// An instance of `model` (0: none yet), at `at`, in bind pose.
+pub fn create(obj: usize, model: usize, at: Xf) {
     let mut p = Posed::new(model);
-    p.calculate(transform(obj));
+    p.at = at;
+    p.calculate();
+    p.previous = p.world.clone();
+    p.publish();
     all().insert(obj, p);
 }
 
-/// The object shows another model now: its bones, in that one's bind pose,
-/// and that one's graph.
-pub fn change_model(obj: usize, model: usize) {
-    let callback = all().get(&obj).map(|p| p.on_graph_changed).unwrap_or(0);
-    create(obj, model);
-    with(obj, |p| p.on_graph_changed = callback);
-    graph_changed(obj);
-}
-
-/// Managed's callback for a graph changed, and a first call of it.
-pub fn init_graph(obj: usize, callback: usize) {
-    with(obj, |p| p.on_graph_changed = callback);
-    graph_changed(obj);
+/// It animates another model now (or the same, started again): its bones, in
+/// that one's bind pose, and that one's graph. What managed holds of it, the
+/// pose's address and its callback, stays.
+pub fn set_model(obj: usize, model: usize, at: Xf) {
+    with(obj, |p| {
+        let mut new = Posed::new(model);
+        new.at = at;
+        new.on_graph_changed = p.on_graph_changed;
+        std::mem::swap(&mut new.published, &mut p.published);
+        new.published.pose.version += 1;
+        new.calculate();
+        new.previous = new.world.clone();
+        new.publish();
+        *p = new;
+    });
 }
 
 /// The object runs `graph` now (0: none), from its start.
@@ -224,7 +281,7 @@ pub fn set_graph(obj: usize, graph: usize) {
 }
 
 /// Tells managed the graph changed, if it asked to hear (never under the lock).
-fn graph_changed(obj: usize) {
+pub fn graph_changed(obj: usize) {
     let callback = all().get(&obj).map(|p| p.on_graph_changed).unwrap_or(0);
     if callback != 0 {
         let f: extern "C" fn(usize) = unsafe { std::mem::transmute(callback) };
@@ -243,11 +300,6 @@ pub fn graph_of(obj: usize) -> usize {
 
 pub fn model_of(obj: usize) -> usize {
     all().get(&obj).map(|p| p.model).unwrap_or(0)
-}
-
-#[cfg(test)]
-pub fn find_by_model(model: usize) -> Option<usize> {
-    all().iter().find(|(_, p)| p.model == model).map(|(&o, _)| o)
 }
 
 pub fn with<R>(obj: usize, f: impl FnOnce(&mut Posed) -> R) -> Option<R> {
@@ -317,8 +369,7 @@ pub fn set_bind_pose(obj: usize) {
 }
 
 pub fn calculate(obj: usize) {
-    let at = transform(obj);
-    with(obj, |p| p.calculate(at));
+    with(obj, Posed::calculate);
 }
 
 /// Bone merge: this object's bones take `from`'s pose wherever their names
@@ -358,6 +409,27 @@ mod tests {
         assert!((back.pos - b.pos).length() < 1e-5 && (back.scale - b.scale).length() < 1e-5);
     }
 
+    #[test]
+    fn a_transform_as_managed_reads_a_bone() {
+        // a quarter turn about z, twice the size, at (1, 2, 3): (1, 0, 0) goes to (1, 4, 3)
+        let m = rows(&Xf { pos: Vector::new(1.0, 2.0, 3.0), rot: Rotation::from_rotation_z(std::f32::consts::FRAC_PI_2), scale: Vector::splat(2.0) });
+        let p = |v: [f32; 3]| [0, 4, 8].map(|r| m[r] * v[0] + m[r + 1] * v[1] + m[r + 2] * v[2] + m[r + 3]);
+        for (a, b) in p([1.0, 0.0, 0.0]).into_iter().zip([1.0, 4.0, 3.0]) { assert!((a - b).abs() < 1e-5, "{m:?}"); }
+    }
+
+    #[test]
+    fn a_pose_stays_where_managed_found_it() {
+        let obj = crate::handles::object();
+        create(obj, 0, Xf::IDENTITY);
+        let at = with(obj, |p| p.pose()).unwrap();
+        let version = || unsafe { (*(at as *const AnimationPose)).version };
+        let before = version();
+        set_model(obj, 0, Xf::IDENTITY);
+        assert_eq!(with(obj, |p| p.pose()), Some(at));
+        assert_eq!(version(), before + 1);
+        remove(obj);
+    }
+
     /// What managed hears from an object's animation events: each one's
     /// kind, and what it carries, read through the KeyValues3 slots.
     static HEARD: std::sync::Mutex<Vec<(String, f32, String, i32)>> = std::sync::Mutex::new(Vec::new());
@@ -380,15 +452,15 @@ mod tests {
         crate::fs::add_link("models/weapons/sbox_shotgun_spaghellim4/v_spaghellim4.vmdl_c", file.to_str().unwrap());
         let model = crate::models::load("models/weapons/sbox_shotgun_spaghellim4/v_spaghellim4.vmdl");
         let obj = crate::handles::object();
-        super::create(obj, model);
+        super::create(obj, model, Xf::IDENTITY);
         super::with(obj, |p| p.play("Reload_Shell"));
         let (_, duration, looping) = super::with(obj, |p| p.playing().map(|(s, d, l)| (s.clip, d, l))).flatten().unwrap();
         assert!(!looping && duration > 0.0);
         // played through and on past its end, a frame at a time: each event once
         for _ in 0..((duration * 60.0) as usize + 30) { super::update(obj, 1.0 / 60.0); }
-        assert_eq!(unsafe { crate::impls::CScnnmtblbjct_PendingAnimationEvents(obj) }, 2);
-        unsafe { crate::impls::CScnnmtblbjct_RunAnimationEvents(obj, heard as *const () as usize) };
-        assert_eq!(unsafe { crate::impls::CScnnmtblbjct_PendingAnimationEvents(obj) }, 0, "heard once");
+        assert_eq!(unsafe { crate::impls::CMdlnmtnnstnc_PendingAnimationEvents(obj) }, 2);
+        unsafe { crate::impls::CMdlnmtnnstnc_RunAnimationEvents(obj, heard as *const () as usize) };
+        assert_eq!(unsafe { crate::impls::CMdlnmtnnstnc_PendingAnimationEvents(obj) }, 0, "heard once");
         let h = HEARD.lock().unwrap().clone();
         eprintln!("{h:?}");
         assert_eq!(h.len(), 2);

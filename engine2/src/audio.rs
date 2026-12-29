@@ -336,6 +336,38 @@ pub unsafe fn device_buffers<'a>(p: usize) -> Option<&'a mut DeviceBuffers> {
     if p == 0 { None } else { Some(unsafe { &mut *(p as *mut DeviceBuffers) }) }
 }
 
+/// Sandbox.Audio.MixBufferView: managed's own samples, a block of them per
+/// channel, one after the other.
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct MixBufferView {
+    data: *mut f32,
+    channels: i32,
+}
+
+/// What managed's view at `p` holds, copied out: an effect may read and
+/// write the same one.
+///
+/// # Safety
+/// `p` is null or managed's MixBufferView.
+pub unsafe fn view(p: usize) -> Option<DeviceBuffers> {
+    if p == 0 { return None; }
+    let v = unsafe { *(p as *const MixBufferView) };
+    if v.data.is_null() || !(1..=8).contains(&v.channels) { return None; }
+    let samples = unsafe { core::slice::from_raw_parts(v.data, v.channels as usize * SAMPLES) };
+    let bufs = samples.chunks_exact(SAMPLES).map(|c| MixBuf(c.try_into().unwrap())).collect();
+    Some(DeviceBuffers { channels: v.channels as usize, bufs })
+}
+
+/// `b`, made by `view(p)`, back where it came from.
+///
+/// # Safety
+/// As `view`.
+pub unsafe fn give_back(p: usize, b: &DeviceBuffers) {
+    let v = unsafe { *(p as *const MixBufferView) };
+    for (i, c) in b.bufs.iter().enumerate() { unsafe { core::ptr::copy_nonoverlapping(c.0.as_ptr(), v.data.add(i * SAMPLES), SAMPLES) } }
+}
+
 /// A buffer's peak, and its mean level.
 pub fn levels(b: &[f32]) -> (f32, f32) {
     let peak = b.iter().fold(0f32, |m, x| m.max(x.abs()));
@@ -443,7 +475,6 @@ pub fn binaural(e: &mut Effect, direction: [f32; 3], blend: f32, input: &DeviceB
 
 /// Buffers mixed, and the loudest of the last second's.
 pub static MIXED: AtomicU64 = AtomicU64::new(0);
-static RUNNING: AtomicBool = AtomicBool::new(false);
 
 /// What the mix is sent to.
 struct Output {
@@ -488,36 +519,6 @@ pub fn send(buffers: &DeviceBuffers) {
         o.peak = 0.0;
         o.said = n;
     }
-}
-
-/// The mixing thread, once: managed's MixOneBuffer every 512 samples' time.
-pub fn start() {
-    if RUNNING.swap(true, Ordering::AcqRel) { return; }
-    let f = crate::managed(crate::slots::M_SandboxAudio_MixingThread_MixOneBuffer);
-    if f == 0 { RUNNING.store(false, Ordering::Release); return; }
-    let mix: extern "C" fn() = unsafe { std::mem::transmute(f) };
-    let period = Duration::from_secs_f64(SAMPLES as f64 / RATE as f64);
-    std::thread::Builder::new().name("audio mix".into()).spawn(move || {
-        crate::trace::note("audio: mixing, 512 samples at a time at 44.1 kHz");
-        let mut next = Instant::now();
-        let (mut spent, mut calls, mut dropped) = (Duration::ZERO, 0u32, 0u32);
-        loop {
-            let began = Instant::now();
-            mix();
-            spent += began.elapsed();
-            calls += 1;
-            // every ten seconds' worth: how long managed takes for each (11.6 ms is all a buffer has)
-            if calls == 861 {
-                crate::trace::note(&format!("audio: managed mixed {calls} buffers at {:.2} ms each; {dropped} times behind", spent.as_secs_f64() * 1000.0 / calls as f64));
-                (spent, calls, dropped) = (Duration::ZERO, 0, 0);
-            }
-            next += period;
-            let now = Instant::now();
-            // behind by more than a few buffers: catch up from now, as a card would drop
-            if now > next + period * 4 { next = now; dropped += 1; }
-            if next > now { std::thread::sleep(next - now); }
-        }
-    }).expect("audio: a thread");
 }
 
 // ---- a sound card (a client's): the mix through a short queue its callback

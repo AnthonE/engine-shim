@@ -1,5 +1,5 @@
 diff --git a/engine/Launcher/SboxServer/Launcher.cs b/engine/Launcher/SboxServer/Launcher.cs
-index f8cf0c29..9d8b732e 100644
+index 0a8a7fb5c..cd88703b0 100644
 --- a/engine/Launcher/SboxServer/Launcher.cs
 +++ b/engine/Launcher/SboxServer/Launcher.cs
 @@ -1,4 +1,5 @@
@@ -8,7 +8,7 @@ index f8cf0c29..9d8b732e 100644
  using System.Threading.Tasks;
  
  namespace Sandbox;
-@@ -22,6 +23,15 @@ public class DedicatedServerAppSystem : AppSystem
+@@ -23,6 +24,15 @@ public class DedicatedServerAppSystem : AppSystem
  
  	public override void Init()
  	{
@@ -21,10 +21,10 @@ index f8cf0c29..9d8b732e 100644
 +			if ( e.Exception is not null ) System.Console.WriteLine( e.Exception.ToString() );
 +		};
 +
- 		// Redirecting console output (docker/wine/etc..) won't support this overlay, so don't bother with it
- 		if ( !Console.IsOutputRedirected )
- 		{
-@@ -43,14 +53,23 @@ public class DedicatedServerAppSystem : AppSystem
+ 		// Redirected input or output (docker/wine/systemd/pipes) can't support the overlay, so read plain
+ 		// lines from stdin instead. -nooverlay forces that in a terminal too.
+ 		bool overlay = !Console.IsOutputRedirected && !Console.IsInputRedirected && !Utility.CommandLine.HasSwitch( "-nooverlay" );
+@@ -52,14 +62,22 @@ public class DedicatedServerAppSystem : AppSystem
  
  		CreateGame();
  
@@ -43,13 +43,12 @@ index f8cf0c29..9d8b732e 100644
  		InitGame( createInfo );
  
 +		// engine-shim: +shimgame loads a local project through the game command (the engine runs +game itself, but only as a package to download)
-+		// with the open native engine, the launcher does
 +		shimGame = Sandbox.Utility.CommandLine.GetSwitch( "+shimgame", null );
 +
  		// No game specified, show some help
  		if ( !Environment.CommandLine.Contains( "game " ) )
  		{
-@@ -60,9 +79,44 @@ public class DedicatedServerAppSystem : AppSystem
+@@ -69,10 +87,45 @@ public class DedicatedServerAppSystem : AppSystem
  		console?.Update();
  	}
  
@@ -73,6 +72,7 @@ index f8cf0c29..9d8b732e 100644
  	protected override bool RunFrame()
  	{
  		console?.Update();
+ 		stdinConsole?.Update();
 +		// engine-shim: +game once the game instance has registered its commands
 +		if ( shimGame is not null && ++shimFrames == 30 ) { System.Console.WriteLine( $"engine-shim: dedicated={Application.IsDedicatedServer} editor={Application.IsEditor} headless={Application.IsHeadless}" ); ConVarSystem.Run( $"game {shimGame}" ); }
 +		// engine-shim: +shimhost opens the lobby, as a networked game's NetworkHelper would, once the game and its scene have loaded
@@ -94,19 +94,32 @@ index f8cf0c29..9d8b732e 100644
  
  		return base.RunFrame();
  	}
+diff --git a/engine/Launcher/SboxServer/Sbox-Server.csproj b/engine/Launcher/SboxServer/Sbox-Server.csproj
+index 5e840e769..c966aa9dc 100644
+--- a/engine/Launcher/SboxServer/Sbox-Server.csproj
++++ b/engine/Launcher/SboxServer/Sbox-Server.csproj
+@@ -32,6 +32,8 @@
+ 		<ProjectReference Include="..\..\Sandbox.Engine\Sandbox.Engine.csproj"  Private="false"/>
+ 		<ProjectReference Include="..\..\Sandbox.GameInstance\Sandbox.GameInstance.csproj" Private="false" />
+ 		<ProjectReference Include="..\..\Sandbox.System\Sandbox.System.csproj" Private="false" />
++		<!-- engine-shim: Game.ActiveScene in +shimhost -->
++		<ProjectReference Include="..\..\Sandbox.UI\Sandbox.UI.csproj" Private="false" />
+ 	</ItemGroup>
+ 
+ 	<Import Project="..\Shared\LaunchShared.projitems" Label="Shared" />
 diff --git a/engine/Sandbox.AppSystem/AppSystem.cs b/engine/Sandbox.AppSystem/AppSystem.cs
-index bde38e73..32b08b96 100644
+index aed83f5c3..22c8a298a 100644
 --- a/engine/Sandbox.AppSystem/AppSystem.cs
 +++ b/engine/Sandbox.AppSystem/AppSystem.cs
-@@ -144,6 +144,7 @@ public class AppSystem
- 			ErrorReporter.Flush();
+@@ -161,6 +161,7 @@ public class AppSystem
+ 			else log.Error( e, "Panel application failed" );
  
  			Console.WriteLine( $"Error: ({e.GetType()}) {e.Message}" );
 +			Console.WriteLine( e.ToString() ); // engine-shim: where it was
  
- 			CrashShutdown();
+ 			if ( UsesNativeEngine ) CrashShutdown();
  
-@@ -467,6 +468,9 @@ public class AppSystem
+@@ -548,6 +549,9 @@ public class AppSystem
  			return;
  
  		var dllName = $"{Environment.CurrentDirectory}\\bin\\win64\\steam_api64.dll";
@@ -116,40 +129,26 @@ index bde38e73..32b08b96 100644
  		if ( !NativeLibrary.TryLoad( dllName, out steamApiDll ) )
  		{
  			throw new System.Exception( "Couldn't load bin/win64/steam_api64.dll" );
-diff --git a/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs b/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
-index 21880bb7..a96553c0 100644
---- a/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
-+++ b/engine/Sandbox.Engine/Core/Windowing/GameWindow.cs
-@@ -110,7 +110,8 @@ internal sealed partial class GameWindow : IDisposable
- 		Screen.UpdateFromEngine();
- 
- 		// The splash carries on over the menu until it's ready to be seen, then fades out
--		if ( splash.IsDrawable ) StartupScreen.Show( splash );
-+		// engine-shim: only a game with a menu has the UI to carry the splash on in (a server's launcher run as a player has none)
-+		if ( splash.IsDrawable && IMenuDll.Current is not null ) StartupScreen.Show( splash );
- 		else splash.Dispose();
- 
- 		if ( renderingRequested ) InitializeRendering();
 diff --git a/engine/Sandbox.Engine/Sandbox.Engine.csproj b/engine/Sandbox.Engine/Sandbox.Engine.csproj
-index bfed16cd..b39f352c 100644
+index 3a04449b6..ffec8738a 100644
 --- a/engine/Sandbox.Engine/Sandbox.Engine.csproj
 +++ b/engine/Sandbox.Engine/Sandbox.Engine.csproj
 @@ -71,9 +71,7 @@
  	<ItemGroup>
- 		<PackageReference Include="SkiaSharp" Version="3.116.0" />
- 		<PackageReference Include="SkiaSharp.HarfBuzz" Version="3.116.0" />
+ 		<PackageReference Include="SkiaSharp" Version="4.157.2" />
+ 		<PackageReference Include="SkiaSharp.HarfBuzz" Version="4.157.2" />
 -		<Reference Include="System.Speech">
 -			<HintPath>../ThirdParty/System.Speech.dll</HintPath>
 -		</Reference>
-+		<PackageReference Include="System.Speech" Version="10.0.0" />
++		<PackageReference Include="System.Speech" Version="11.0.0" />
  	</ItemGroup>
  
  	<Target Name="_ResolveCopyLocalNuGetPkgXmls" AfterTargets="ResolveReferences">
 diff --git a/engine/Sandbox.Engine/Scene/Components/Map/MapInstance.cs b/engine/Sandbox.Engine/Scene/Components/Map/MapInstance.cs
-index c500b993..39c531fb 100644
+index 05b909247..0b2741d14 100644
 --- a/engine/Sandbox.Engine/Scene/Components/Map/MapInstance.cs
 +++ b/engine/Sandbox.Engine/Scene/Components/Map/MapInstance.cs
-@@ -933,6 +933,11 @@ file class MapComponentMapLoader : SceneMapLoader
+@@ -847,6 +847,11 @@ file class MapComponentMapLoader( MapInstance map, Vector3 origin ) : SceneMapLo
  			AddMapObjectComponent( go, kv );
  		}
  
@@ -161,25 +160,11 @@ index c500b993..39c531fb 100644
  		go.Enabled = true;
  
  		using ( CallbackBatch.Batch() )
-diff --git a/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.Connections.cs b/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.Connections.cs
-index e58f6920..40ee220a 100644
---- a/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.Connections.cs
-+++ b/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.Connections.cs
-@@ -95,7 +95,8 @@ internal partial class NetworkSystem
- 			MaxPlayers = Networking.MaxPlayers,
- 			MapName = Networking.MapName,
- 			EngineVersion = 234,
--			GamePackage = Application.GamePackage?.GetIdent( false, true ) ?? "",
-+			// engine-shim: a dedicated server's local project is #local, so its players take the code it sends rather than look for a published package
-+			GamePackage = (Application.IsDedicatedServer && Application.GamePackage is LocalPackage ? Application.GamePackage.GetIdent( true, false ) : Application.GamePackage?.GetIdent( false, true )) ?? "",
- 			GameWorkshopVersion = Application.GamePackage is { InstallsFromWorkshop: true } game ? Workshop.GetInstalledVersion( game.WorkshopId ) : 0,
- 			Map = Application.Map,
- 			Host = new ChannelInfo { Id = Connection.Local.Id },
 diff --git a/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.cs b/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.cs
-index f0a3ce38..f655798c 100644
+index 53c830024..b0ee0950e 100644
 --- a/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.cs
 +++ b/engine/Sandbox.Engine/Systems/Networking/System/NetworkSystem.cs
-@@ -46,7 +46,8 @@ internal partial class NetworkSystem
+@@ -51,7 +51,8 @@ internal partial class NetworkSystem
  	{
  		DebugName = debugName;
  		TypeLibrary = library;
@@ -189,17 +174,16 @@ index f0a3ce38..f655798c 100644
  		ConnectionInfo = new( this );
  
  		log = new( $"NetworkSystem/{debugName}" );
-diff --git a/engine/Sandbox.Engine/Systems/SceneSystem/SceneCamera.cs b/engine/Sandbox.Engine/Systems/SceneSystem/SceneCamera.cs
-index a96dec07..9f21775e 100644
---- a/engine/Sandbox.Engine/Systems/SceneSystem/SceneCamera.cs
-+++ b/engine/Sandbox.Engine/Systems/SceneSystem/SceneCamera.cs
-@@ -875,7 +875,8 @@ public sealed partial class SceneCamera : IDisposable, IManagedCamera
- 	}
- 	internal void GatherTonemapper( RenderAttributes attributes )
- 	{
--		attributes.SetPointer( "ITonemapSystem", Tonemap.Enabled ? ToneMapping.GetNative() : IntPtr.Zero );
-+		// engine-shim: no tonemapper without graphics (as SceneCamera.Tonemap.cs already allows)
-+		attributes.SetPointer( "ITonemapSystem", Tonemap.Enabled ? (ToneMapping?.GetNative() ?? IntPtr.Zero) : IntPtr.Zero );
- 	}
+diff --git a/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh b/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh
+index cd8a169ef..d1366ffa4 100644
+--- a/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh
++++ b/game/core/shaders/sbox/thirdparty/bend_sss_gpu.slangh
+@@ -177,7 +177,7 @@ void WriteScreenSpaceShadow(DispatchParameters inParameters, int3 inGroupID, int
+ 		// Example:
+ 		// return inParameters.CustomShadowMapTerm[pixel_xy] == 0;
  
- 	internal void AddToRenderList( SwapChainHandle_t swapChain, Vector2? size )
+-		(void)pixel_xy;	//unused by this implementation, avoid potential compiler warning.
++		// engine-shim: no (void)pixel_xy; here, which Slang's own releases can't emit (castToVoid)
+ 
+ 		// The compiled code will be more optimal if the 'depth' value is not referenced.
+ 		return depth >= inParameters.DepthBounds.y || depth <= inParameters.DepthBounds.x;

@@ -62,17 +62,15 @@ impl Variant {
     }
 
     pub fn ffi(&self) -> crate::slots::S_NativeEngine_AnimVariant {
-        let [x, y, z, w] = self.raw;
-        crate::slots::S_NativeEngine_AnimVariant {
-            f__rawValue: crate::slots::S_Vector4 { f__vec: crate::slots::S_System_Numerics_Vector4 { f_X: x, f_Y: y, f_Z: z, f_W: w } },
-            f_Type: self.kind,
-        }
+        let mut bytes = [0u8; 17];
+        for (b, v) in bytes.chunks_exact_mut(4).zip(self.raw) { b.copy_from_slice(&v.to_ne_bytes()) }
+        bytes[16] = self.kind;
+        crate::slots::S_NativeEngine_AnimVariant { bytes }
     }
 
     pub fn from_ffi(v: &crate::slots::S_NativeEngine_AnimVariant) -> Variant {
-        let r = v.f__rawValue;
-        let q = r.f__vec;
-        Variant { raw: [q.f_X, q.f_Y, q.f_Z, q.f_W], kind: v.f_Type }
+        let at = |i: usize| f32::from_ne_bytes(v.bytes[i * 4..i * 4 + 4].try_into().unwrap());
+        Variant { raw: [at(0), at(1), at(2), at(3)], kind: v.bytes[16] }
     }
 }
 

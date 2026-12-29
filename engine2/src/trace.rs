@@ -131,6 +131,20 @@ pub fn object(i: usize) -> usize {
     p
 }
 
+/// A C string of ours (or none: an empty one) lent to managed as it takes
+/// strings by value: the pointer and the length, nothing for managed to free
+/// (InteropData, whose `needsFree` says a copy was made for it).
+pub fn text(p: usize) -> crate::slots::S_Sandbox_InteropData {
+    let p = if p == 0 { c"".as_ptr() } else { p as *const core::ffi::c_char };
+    let n = unsafe { core::ffi::CStr::from_ptr(p) }.to_bytes().len();
+    data(p as usize, n)
+}
+
+/// `n` bytes of ours at `p`, lent the same way (an array).
+pub fn data(p: usize, n: usize) -> crate::slots::S_Sandbox_InteropData {
+    crate::slots::S_Sandbox_InteropData { f_data: p, f_byteLength: n as i32, f_needsFree: 0 }
+}
+
 /// One object per interface name, the same each time it is asked for.
 pub fn interface(name: &str) -> usize {
     static ALL: Mutex<Vec<(String, usize)>> = Mutex::new(Vec::new());

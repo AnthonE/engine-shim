@@ -539,7 +539,6 @@ pub fn new_view(camera_id: i32, width: i32, height: i32) -> usize {
     let p = object();
     let attrs = new_attrs();
     device().views.insert(p, View { camera_id, attrs, layers: Vec::new(), width, height });
-    crate::state::set::<i32>(p, crate::slots::PROP__ISceneView_m_ManagedCameraId, camera_id);
     p
 }
 

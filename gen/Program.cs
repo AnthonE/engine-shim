@@ -35,7 +35,7 @@ var slots = new SortedDictionary<int, (string type, string field)>();
 foreach (Match m in slotRe.Matches(text)) slots[int.Parse(m.Groups[3].Value)] = (m.Groups[1].Value, m.Groups[2].Value);
 var total = int.Parse(Regex.Match(text, @"nativeFunctions = new IntPtr\[(\d+)\]").Groups[1].Value);
 var managedCount = int.Parse(Regex.Match(text, @"managedFunctions = new IntPtr\[(\d+)\]").Groups[1].Value);
-var hash = int.Parse(Regex.Match(text, @"nativeInit\( (\d+),").Groups[1].Value);
+var hash = int.Parse(Regex.Match(text, @"nativeInit\( (-?\d+),").Groups[1].Value);
 
 // the managed callbacks, in table order: M_<name> constants for native to call back
 var callbacks = Regex.Matches(text, @"\(IntPtr\) \(delegate\* unmanaged<[^>]*>\) &Exports\.(\w+),").Select(m => m.Groups[1].Value).ToList();
@@ -153,6 +153,11 @@ var implsPath = Path.Combine(Path.GetDirectoryName(Path.GetFullPath(outPath)), "
 var impls = File.Exists(implsPath)
     ? Regex.Matches(File.ReadAllText(implsPath), @"pub (?:unsafe )?fn (\w+)\s*\(").Select(m => m.Groups[1].Value).ToHashSet()
     : new HashSet<string>();
+// those that return a C string's pointer: a slot that returns the string as
+// InteropData (a pointer and a length) lends managed the same memory
+var implStrings = File.Exists(implsPath)
+    ? Regex.Matches(File.ReadAllText(implsPath), @"pub (?:unsafe )?fn (\w+)\s*\([^{;]*?\)\s*->\s*usize\b").Select(m => m.Groups[1].Value).ToHashSet()
+    : new HashSet<string>();
 var implemented = 0;
 var stubs = new StringBuilder();
 var names = new StringBuilder();
@@ -236,6 +241,9 @@ for (int i = 0; i < total; i++)
     var r = Rust(ret);
     // a pointer back is an object of its own (zeroed memory: an empty string if read as one); anything else, zeroes
     var body = r == "()" ? "" : r == "usize" ? $"crate::trace::object({i})" : "unsafe { core::mem::zeroed() }";
+    // a string (or an array) by value: an empty one, not a null
+    var data = r == "S_Sandbox_InteropData";
+    if (data) body = "crate::trace::text(0)";
     // a handle the stub engine made is valid: "is it valid" answers yes
     if (r == "i32" && Regex.IsMatch(s.field, @"(IsValid|IsStrongHandleValid|IsLoaded|IsInitialized)$")) body = "1";
     // a cast between classes (C++'s dynamic_cast) is the same object here
@@ -280,7 +288,12 @@ for (int i = 0; i < total; i++)
             remembered++;
         }
     }
-    if (impls.Contains(s.field)) { body = $"unsafe {{ crate::impls::{s.field}({string.Join(", ", ps.Select((_, k) => $"_a{k}"))}) }}"; implemented++; }
+    if (impls.Contains(s.field)) 
+    {
+        body = $"unsafe {{ crate::impls::{s.field}({string.Join(", ", ps.Select((_, k) => $"_a{k}"))}) }}";
+        if (data && implStrings.Contains(s.field)) body = $"crate::trace::text({body})";
+        implemented++;
+    }
     stubs.AppendLine($"unsafe extern \"C\" fn s{i}({argList}){(r == "()" ? "" : $" -> {r}")} {{ hit({i}); {body} }}");
     names.AppendLine($"    \"{s.field}\",");
     table.AppendLine($"    s{i} as *const () as usize,");

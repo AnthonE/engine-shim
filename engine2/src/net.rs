@@ -77,7 +77,7 @@ pub const END_MISC_TIMEOUT: i32 = 5003;
 pub trait Managed {
     fn should_accept(&self, socket: u32, conn: u32) -> bool;
     fn on_socket_connection(&self, socket: u32, conn: u32);
-    fn on_socket_disconnection(&self, socket: u32, conn: u32);
+    fn on_socket_disconnection(&self, socket: u32, conn: u32, reason: i32, text: &str);
     fn on_disconnection(&self, conn: u32, reason: i32, text: &str);
 }
 
@@ -496,6 +496,13 @@ impl Net {
         s.conns.get(&conn).map(|c| format!("#{conn} {} ({})", c.addr, c.peer)).unwrap_or_default()
     }
 
+    /// The address `conn` is from, without its port ("" if there's none to give).
+    pub fn remote_ip(&self, conn: u32) -> String {
+        let s = self.state.lock().unwrap();
+        let addr = s.conns.get(&conn).map(|c| c.addr.as_str()).unwrap_or("");
+        addr.parse::<SocketAddr>().map(|a| a.ip().to_canonical().to_string()).unwrap_or_default()
+    }
+
     /// The server we joined last and the nonce it welcomed us with: what a
     /// ticket for it proves.
     pub fn challenge(&self) -> Option<(String, String)> {
@@ -577,7 +584,7 @@ impl Net {
                         }
                     };
                     if socket != 0 {
-                        managed.on_socket_disconnection(socket, conn);
+                        managed.on_socket_disconnection(socket, conn, reason, &text);
                     } else {
                         managed.on_disconnection(conn, reason, &text);
                     }
@@ -904,7 +911,7 @@ mod tests {
             !self.1.load(Ordering::Relaxed)
         }
         fn on_socket_connection(&self, s: u32, c: u32) { self.0.lock().unwrap().push(format!("connected {s} {c}")) }
-        fn on_socket_disconnection(&self, s: u32, c: u32) { self.0.lock().unwrap().push(format!("gone {s} {c}")) }
+        fn on_socket_disconnection(&self, s: u32, c: u32, _r: i32, _t: &str) { self.0.lock().unwrap().push(format!("gone {s} {c}")) }
         fn on_disconnection(&self, c: u32, r: i32, t: &str) { self.0.lock().unwrap().push(format!("ended {c} {r} {t}")) }
     }
 

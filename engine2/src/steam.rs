@@ -1,6 +1,6 @@
 //! Steam's part, without Steam: a game server logs on to nobody, players are
 //! who they prove they are, and the answers come back as Steam's callbacks
-//! would (Steamworks.Dispatch.OnClientCallback), when managed runs them.
+//! would (Sandbox.SteamApi.Callbacks), when managed runs them.
 //!
 //! Identity is a u64 where Steam's is a SteamID: `ENGINE2_IDENTITY`, else
 //! the address the running Elo Pros launcher holds (its first 8 bytes), else
@@ -21,10 +21,6 @@ use std::time::{Duration, Instant};
 
 use crate::elo_overlay::Overlay;
 use crate::siwe;
-
-/// CallbackType, Steamworks' numbering.
-pub const STEAM_SERVERS_CONNECTED: i32 = 101;
-pub const VALIDATE_AUTH_TICKET_RESPONSE: i32 = 143;
 
 /// EBeginAuthSessionResult
 pub const BEGIN_AUTH_OK: i64 = 0;
@@ -248,7 +244,7 @@ static LOGGED_ON: AtomicBool = AtomicBool::new(false);
 
 pub fn log_on() {
     if !LOGGED_ON.swap(true, Ordering::Relaxed) {
-        queue(STEAM_SERVERS_CONNECTED, vec![0], true); // an empty struct: one byte, as managed sizes it
+        queue(Event::ServersConnected);
     }
 }
 
@@ -263,7 +259,7 @@ fn sessions() -> &'static Mutex<HashSet<u64>> {
     S.get_or_init(Default::default)
 }
 
-/// A player's ticket, checked: the answer is a ValidateAuthTicketResponse_t,
+/// A player's ticket, checked: the answer (ValidateAuthTicket) is
 /// queued for the next callbacks.
 ///
 /// On a server that sells copies (`elo::origin`), a signed-in player's
@@ -282,7 +278,7 @@ fn begin_auth_at(player: u64, ticket: &[u8], server: bool, origin: Option<String
     };
     let answer = move |response: i32| {
         crate::trace::note(&format!("steam: {player}'s ticket: {}", if response == AUTH_OK { "ok".into() } else { format!("refused ({response})") }));
-        queue(VALIDATE_AUTH_TICKET_RESPONSE, validate_response(player, response, owner), server);
+        queue(Event::Auth { player, response, owner, server });
     };
     match (response, origin, wallet_of(player)) {
         (AUTH_OK, Some(origin), Some(wallet)) => {
@@ -328,14 +324,6 @@ pub fn online() -> Vec<(String, i64)> {
     o
 }
 
-/// ValidateAuthTicketResponse_t, Pack 4: SteamID, the response, the owner.
-fn validate_response(player: u64, response: i32, owner: u64) -> Vec<u8> {
-    let mut b = player.to_le_bytes().to_vec();
-    b.extend_from_slice(&response.to_le_bytes());
-    b.extend_from_slice(&owner.to_le_bytes());
-    b
-}
-
 /// Ticket handles, as GetAuthSessionTicket gives them out.
 pub fn next_ticket_handle() -> u32 {
     static N: AtomicU32 = AtomicU32::new(0);
@@ -344,32 +332,29 @@ pub fn next_ticket_handle() -> u32 {
 
 // ---- callbacks
 
-struct Callback {
-    kind: i32,
-    data: Vec<u8>,
-    server: bool,
+/// What managed hears of us (Sandbox.SteamApi.Callbacks).
+pub enum Event {
+    ServersConnected,
+    /// A ticket checked, for the server's API or the client's.
+    Auth { player: u64, response: i32, owner: u64, server: bool },
+    /// A server's rules, asked for by this request: there are none.
+    Rules(u64),
 }
 
-fn callbacks() -> &'static Mutex<VecDeque<Callback>> {
-    static Q: OnceLock<Mutex<VecDeque<Callback>>> = OnceLock::new();
+fn events() -> &'static Mutex<VecDeque<Event>> {
+    static Q: OnceLock<Mutex<VecDeque<Event>>> = OnceLock::new();
     Q.get_or_init(Default::default)
 }
 
-fn queue(kind: i32, data: Vec<u8>, server: bool) {
-    callbacks().lock().unwrap().push_back(Callback { kind, data, server });
-}
+pub fn queue(e: Event) { events().lock().unwrap().push_back(e) }
 
-/// The callbacks queued for the server's or the client's API, each handed
-/// to `dispatch(kind, data, size, server)`: Steam's RunCallbacks.
-pub fn run_callbacks(server: bool, mut dispatch: impl FnMut(i32, *const u8, i32, bool)) {
+/// Everything queued, each handed to `dispatch` (which may queue more):
+/// Steam's RunCallbacks.
+pub fn run_callbacks(mut dispatch: impl FnMut(Event)) {
     loop {
-        let next = {
-            let mut q = callbacks().lock().unwrap();
-            let i = q.iter().position(|c| c.server == server);
-            i.and_then(|i| q.remove(i))
-        };
-        let Some(c) = next else { break };
-        dispatch(c.kind, c.data.as_ptr(), c.data.len() as i32, c.server);
+        let next = events().lock().unwrap().pop_front();
+        let Some(e) = next else { break };
+        dispatch(e);
     }
 }
 
@@ -384,6 +369,14 @@ mod tests {
         assert_eq!(verify(me + 1, &ticket(None)), Err(AUTH_TICKET_INVALID));
         assert_eq!(verify(me, b""), Err(AUTH_TICKET_INVALID));
         assert_eq!(verify(me, b"engine-shim/1 nonsense"), Err(AUTH_TICKET_INVALID));
+    }
+
+    /// The next answer queued about `player` (response, owner, server), any
+    /// other test's left where it is.
+    fn answer_for(player: u64) -> Option<(i32, u64, bool)> {
+        let mut q = events().lock().unwrap();
+        let i = q.iter().position(|e| matches!(e, Event::Auth { player: p, .. } if *p == player))?;
+        match q.remove(i) { Some(Event::Auth { response, owner, server, .. }) => Some((response, owner, server)), _ => None }
     }
 
     /// A proof from the launcher for `domain`, over `nonce`, issued at `at`.
@@ -493,10 +486,7 @@ mod tests {
         let mut said = None;
         while said.is_none() {
             assert!(t0.elapsed() < Duration::from_secs(10), "no answer");
-            run_callbacks(true, |k, d, n, _| if k == VALIDATE_AUTH_TICKET_RESPONSE {
-                let d = unsafe { core::slice::from_raw_parts(d, n as usize) };
-                if d[..8] == me.to_le_bytes() { said = Some(i32::from_le_bytes(d[8..12].try_into().unwrap())) }
-            });
+            said = answer_for(me).map(|(r, ..)| r);
             std::thread::sleep(Duration::from_millis(5));
         }
         assert_eq!(said, Some(AUTH_NO_LICENSE));
@@ -554,23 +544,11 @@ mod tests {
         let t = format!("{TICKET}{player}");
         assert_eq!(begin_auth(player, t.as_bytes(), true), BEGIN_AUTH_OK);
         assert_eq!(begin_auth(player, t.as_bytes(), true), BEGIN_AUTH_DUPLICATE);
-        let mut got = Vec::new();
-        run_callbacks(true, |k, d, n, s| got.push((k, unsafe { core::slice::from_raw_parts(d, n as usize) }.to_vec(), s)));
-        let mine: Vec<_> = got.iter().filter(|(k, d, _)| *k == VALIDATE_AUTH_TICKET_RESPONSE && d[..8] == player.to_le_bytes()).collect();
-        assert_eq!(mine.len(), 1);
-        let (_, d, server) = mine[0];
-        assert!(*server);
-        assert_eq!(d.len(), 20);
-        assert_eq!(i32::from_le_bytes(d[8..12].try_into().unwrap()), AUTH_OK);
-        assert_eq!(u64::from_le_bytes(d[12..20].try_into().unwrap()), player);
+        assert_eq!(answer_for(player), Some((AUTH_OK, player, true)));
+        assert_eq!(answer_for(player), None, "once");
         end_auth(player);
         assert_eq!(begin_auth(player, b"engine-shim/1 7", true), BEGIN_AUTH_OK);
-        let mut refused = None;
-        run_callbacks(true, |k, d, n, _| if k == VALIDATE_AUTH_TICKET_RESPONSE {
-            let d = unsafe { core::slice::from_raw_parts(d, n as usize) };
-            if d[..8] == player.to_le_bytes() { refused = Some(i32::from_le_bytes(d[8..12].try_into().unwrap())) }
-        });
-        assert_eq!(refused, Some(AUTH_TICKET_INVALID));
+        assert_eq!(answer_for(player), Some((AUTH_TICKET_INVALID, 0, true)));
         end_auth(player);
     }
 }

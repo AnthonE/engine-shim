@@ -1,4 +1,4 @@
-//! The server browser: s&box's `CServerList` (what `Networking.QueryLobbies`,
+//! The server browser: s&box's `ServerList` (what `Networking.QueryLobbies`,
 //! `JoinBestLobby` and the `servers` command ask), answered from Elo Pros
 //! shard lists rather than Steam's master servers.
 //!
@@ -12,7 +12,7 @@
 //!
 //! Managed's filters are Steam's: `gametagsand` (every tag named is the
 //! server's), `gametagsnor` (none is) and `map`. A server's identity, once
-//! listed, is where `ConnectToSteamId` goes: straight to its address, with
+//! listed, is where `ConnectP2P` goes: straight to its address, with
 //! no relay between (impls.rs).
 //!
 //! A query runs on its own thread; managed hears it start at once, and each
@@ -175,72 +175,35 @@ pub fn address_of(identity: u64) -> Option<String> {
     known().lock().unwrap().get(&identity).cloned()
 }
 
-// ---- managed's CServerList
+// ---- managed's ServerList (SteamNative.ServerList)
 
-/// `gameserveritem_t` as managed reads it (Sandbox.Services.ServerList):
-/// Steam's, without the trailing SteamID, which comes beside it.
-#[repr(C)]
-pub struct Item {
-    pub conn_port: u16,
-    pub query_port: u16,
-    /// IPv4, a.b.c.d as a << 24 | b << 16 | c << 8 | d.
-    pub ip: u32,
-    pub ping: i32,
-    pub had_successful_response: u8,
-    pub do_not_refresh: u8,
-    pub game_dir: [u8; 32],
-    pub map: [u8; 32],
-    pub game_description: [u8; 64],
-    pub app_id: u32,
-    pub players: i32,
-    pub max_players: i32,
-    pub bot_players: i32,
-    pub password: u8,
-    pub secure: u8,
-    pub time_last_played: u32,
-    pub server_version: i32,
-    pub server_name: [u8; 64],
-    pub game_tags: [u8; 128],
-}
-
-/// `s` into a fixed buffer, NUL-terminated, cut at a character's edge.
-fn fixed<const N: usize>(s: &str) -> [u8; N] {
-    let mut b = [0u8; N];
-    let mut end = s.len().min(N - 1);
-    while !s.is_char_boundary(end) { end -= 1; }
-    b[..end].copy_from_slice(&s.as_bytes()[..end]);
-    b
-}
-
-/// A row as Steam's server list describes a server.
-pub fn item(r: &Row) -> Item {
+/// A row as managed reads a server (Sandbox.Services.ServerList.Entry). Its
+/// `game:` tag, when it has one, is managed's word for the game over ours.
+pub fn entry(r: &Row) -> String {
     use std::net::ToSocketAddrs;
     let at = r.addr.to_socket_addrs().ok().and_then(|mut a| a.find(|a| a.is_ipv4()));
     let (ip, port) = match at {
         Some(std::net::SocketAddr::V4(a)) => (u32::from(*a.ip()), a.port()),
         _ => (0, r.addr.rsplit_once(':').and_then(|(_, p)| p.parse().ok()).unwrap_or(0)),
     };
-    Item {
-        conn_port: port,
-        query_port: port,
-        ip,
-        ping: r.ping,
-        had_successful_response: 1,
-        do_not_refresh: 0,
-        game_dir: fixed("sbox"),
-        map: fixed(&r.map),
-        game_description: fixed(&r.game),
-        app_id: 0,
-        players: r.players,
-        max_players: r.max_players,
-        bot_players: 0,
-        password: r.password as u8,
-        secure: 0,
-        time_last_played: 0,
-        server_version: 0,
-        server_name: fixed(&r.name),
-        game_tags: fixed(&r.tags.join(",")),
-    }
+    // joined by what the list says, resolved if it resolves (a name works too: net.rs dials it)
+    let addr = if ip != 0 { format!("{}:{port}", std::net::Ipv4Addr::from(ip)) } else { r.addr.clone() };
+    serde_json::json!({
+        "IPAddressAndPort": addr,
+        "QueryAddress": ip,
+        "QueryPort": port,
+        "BotPlayers": 0,
+        "SteamId": r.identity,
+        "Map": r.map,
+        "Game": r.game,
+        "Name": r.name,
+        "Tags": r.tags,
+        "Players": r.players,
+        "MaxPlayers": r.max_players,
+        "Ping": r.ping,
+        "HasPassword": r.password,
+    })
+    .to_string()
 }
 
 struct Query {
@@ -283,17 +246,22 @@ pub fn add_filter(list: usize, key: &str, value: &str) {
     }
 }
 
-/// Managed's callbacks: OnStarted, OnServerResponded, OnFinished.
+/// Managed's callbacks: OnServerResponded (an entry's JSON), OnFinished.
 pub struct Managed {
-    pub started: extern "C" fn(u32),
-    pub responded: extern "C" fn(u32, *const Item, u64),
+    pub responded: extern "C" fn(u32, *const core::ffi::c_char),
     pub finished: extern "C" fn(u32),
 }
 
-/// A query begun: managed hears it start now, the rest from `pump`.
-pub fn start(list: usize, m: &Managed) {
-    let Some((owner, filters)) = lists().lock().unwrap().queries.get(&list).map(|q| (q.owner, q.filters.clone())) else { return };
-    (m.started)(owner);
+/// A query begun: managed marked it so before it asked, and hears the rest
+/// from `pump`. One for the local network finds nobody.
+pub fn start(list: usize, lan: bool) {
+    let mut l = lists().lock().unwrap();
+    let Some(filters) = l.queries.get(&list).map(|q| q.filters.clone()) else { return };
+    if lan {
+        l.answered.push((list, Vec::new()));
+        return;
+    }
+    drop(l);
     std::thread::Builder::new()
         .name("server list".into())
         .spawn(move || {
@@ -314,8 +282,9 @@ pub fn pump(m: &Managed) {
     };
     for (owner, rows) in ready {
         for r in &rows {
-            let it = item(r);
-            (m.responded)(owner, &it, r.identity);
+            // JSON escapes control characters: no NUL to cut it short
+            let json = std::ffi::CString::new(entry(r)).unwrap_or_default();
+            (m.responded)(owner, json.as_ptr());
         }
         (m.finished)(owner);
     }
@@ -368,25 +337,20 @@ mod tests {
     }
 
     #[test]
-    fn an_item_as_managed_reads_it() {
-        // gameserveritem_t's layout, as Sandbox.Services.ServerList declares it
-        assert_eq!(std::mem::size_of::<Item>(), 364);
-        assert_eq!(std::mem::offset_of!(Item, game_dir), 14);
-        assert_eq!(std::mem::offset_of!(Item, app_id), 144);
-        assert_eq!(std::mem::offset_of!(Item, password), 160);
-        assert_eq!(std::mem::offset_of!(Item, time_last_played), 164);
-        assert_eq!(std::mem::offset_of!(Item, server_name), 172);
-        assert_eq!(std::mem::offset_of!(Item, game_tags), 236);
+    fn an_entry_as_managed_reads_it() {
         let mut r = rows(DOC)[0].clone();
         r.players = 3;
-        let it = item(&r);
-        // managed: new IPAddress(BitConverter.GetBytes(HostToNetworkOrder((int)ip)))
-        assert_eq!(it.ip, 0x7f00_0001);
-        assert_eq!((it.conn_port, it.players, it.max_players, it.password), (27015, 3, 16, 1));
-        assert_eq!(&it.server_name[..7], b"EU one\0");
-        assert_eq!(&it.game_tags[..41], b"protocol:3,gameident:local.sweeper,hdn:0\0");
-        // a long name is cut, never left unterminated, never mid-character
-        let long: [u8; 8] = fixed("abcdefé");
-        assert_eq!(&long, b"abcdef\0\0");
+        let e: serde_json::Value = serde_json::from_str(&entry(&r)).unwrap();
+        assert_eq!(e["IPAddressAndPort"], "127.0.0.1:27015");
+        // host order: a.b.c.d as a << 24 | b << 16 | c << 8 | d
+        assert_eq!((e["QueryAddress"].as_u64(), e["QueryPort"].as_u64()), (Some(0x7f00_0001), Some(27015)));
+        assert_eq!(e["SteamId"].as_u64(), Some(u64::MAX), "an identity whole, not rounded");
+        assert_eq!((e["Players"].as_i64(), e["MaxPlayers"].as_i64(), e["HasPassword"].as_bool()), (Some(3), Some(16), Some(true)));
+        assert_eq!((e["Name"].as_str(), e["Map"].as_str(), e["Game"].as_str()), (Some("EU one"), Some("Sweeper"), Some("Sweeper")));
+        assert_eq!(e["Tags"], serde_json::json!(["protocol:3", "gameident:local.sweeper", "hdn:0"]));
+        // a name that doesn't resolve is still there to dial
+        r.addr = "no-such-host.invalid:5".into();
+        let e: serde_json::Value = serde_json::from_str(&entry(&r)).unwrap();
+        assert_eq!((e["IPAddressAndPort"].as_str(), e["QueryAddress"].as_u64()), (Some("no-such-host.invalid:5"), Some(0)));
     }
 }

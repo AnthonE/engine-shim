@@ -123,7 +123,6 @@ fn write(into: &mut [u8], at: usize, from: &[u8]) {
 
 pub fn new_layout(size: i32) -> usize {
     let p = make(Thing::Layout(Layout { size: size.max(0) as usize, fields: Vec::new() }));
-    crate::state::set::<i32>(p, crate::slots::PROP__VertexLayout_m_Size, size);
     p
 }
 
@@ -375,8 +374,8 @@ mod tests {
     #[test]
     fn a_mesh_reads_as_a_compiled_ones() {
         let l = mesh_vertex();
-        assert_eq!(crate::state::get::<i32>(l, crate::slots::PROP__VertexLayout_m_Size), 64);
         let layout = things().layout(l).unwrap().clone();
+        assert_eq!(layout.size, 64);
         let quad: Vec<u8> = [[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [10.0, 10.0, 0.0], [0.0, 10.0, 0.0]].iter().enumerate().flat_map(|(i, p)| vertex(*p, [i as f32, 0.5])).collect();
         let vb = unsafe { new_vertices(4, &layout, quad.as_ptr() as usize) };
         let idx: [i32; 6] = [0, 1, 2, 0, 2, 3];

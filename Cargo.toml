@@ -1,5 +1,7 @@
 [workspace]
 members = ["engine2", "render"]
+# render/ is our own renderer: see engine2's "render" feature
+default-members = ["engine2"]
 resolver = "2"
 
 [profile.release]
