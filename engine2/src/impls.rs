@@ -66,7 +66,17 @@ pub unsafe fn CMtrlSystm2ppSys_IsStandaloneApp(_self: usize) -> i32 { STANDALONE
 
 static APP_ID: AtomicU32 = AtomicU32::new(0);
 pub unsafe fn CMtrlSystm2ppSys_SetSteamAppId(_self: usize, id: u32) { APP_ID.store(id, Ordering::Relaxed) }
-pub unsafe fn CMtrlSystm2ppSys_IsConsoleApp(_self: usize) -> i32 { DEDICATED.load(Ordering::Relaxed) }
+/// MaterialSystem2AppSystemDictCreateInfo: its first field, what kind of
+/// process this is (a console app: one that draws nothing).
+static CREATED_AS: AtomicI32 = AtomicI32::new(0);
+const IS_CONSOLE_APP: i32 = 1;
+pub unsafe fn CMtrlSystm2ppSys_Create(info: usize) -> usize {
+    if let Some(flags) = unsafe { rd::<i32>(info) } { CREATED_AS.store(flags, Ordering::Relaxed) }
+    crate::handles::object()
+}
+pub unsafe fn CMtrlSystm2ppSys_IsConsoleApp(_self: usize) -> i32 {
+    (DEDICATED.load(Ordering::Relaxed) != 0 || CREATED_AS.load(Ordering::Relaxed) & IS_CONSOLE_APP != 0) as i32
+}
 pub unsafe fn CMtrlSystm2ppSys_Init(_self: usize) -> i32 { 1 }
 pub unsafe fn CMtrlSystm2ppSys_InitWithoutMaterialSystem(_self: usize) -> i32 { 1 }
 pub unsafe fn CMtrlSystm2ppSys_InitFinishSetupMaterialSystem(_self: usize) -> i32 { 1 }
@@ -209,8 +219,35 @@ mod win {
 
 unsafe fn put<T>(p: usize, v: T) { if p != 0 { unsafe { *(p as *mut T) = v } } }
 
-/// The startup window comes first: true, there's a way to make windows.
-pub unsafe fn global_SourceEngineInitStartupWindow(_app: usize) -> i32 { 1 }
+/// The startup window comes first. Managed makes it, with the SDL3 beside
+/// this library: native's part is to have started SDL's video.
+pub unsafe fn global_SourceEngineInitStartupWindow(_app: usize) -> i32 { start_sdl_video() as i32 }
+
+#[cfg(unix)]
+fn start_sdl_video() -> bool {
+    extern "C" {
+        fn dlopen(name: *const core::ffi::c_char, flags: i32) -> usize;
+        fn dlsym(lib: usize, name: *const core::ffi::c_char) -> usize;
+    }
+    const RTLD_NOW: i32 = 2;
+    const SDL_INIT_VIDEO: u32 = 0x20;
+    let beside = format!("{}/bin/linuxsteamrt64/libSDL3.so.0", game_root());
+    // the same file managed loads, so the same SDL
+    let lib = [beside.as_str(), "libSDL3.so.0"].iter().find_map(|n| {
+        let n = CString::new(*n).ok()?;
+        Some(unsafe { dlopen(n.as_ptr(), RTLD_NOW) }).filter(|&l| l != 0)
+    });
+    let init = lib.map(|l| unsafe { dlsym(l, c"SDL_InitSubSystem".as_ptr()) }).unwrap_or(0);
+    if init == 0 {
+        crate::trace::note("window: no SDL3 beside us (tools/setup.sh fetches it)");
+        return false;
+    }
+    let init: extern "C" fn(u32) -> bool = unsafe { std::mem::transmute(init) };
+    init(SDL_INIT_VIDEO)
+}
+/// (Windows': not tried yet. Managed says what SDL does.)
+#[cfg(not(unix))]
+fn start_sdl_video() -> bool { true }
 pub unsafe fn globalSdl_InitSubSystem(_flags: i64) -> i32 { 1 }
 pub unsafe fn globalSdl_SetHint(_name: usize, _value: usize) -> i32 { 1 }
 pub unsafe fn globalSdl_GetError() -> usize { win::error_ptr() }

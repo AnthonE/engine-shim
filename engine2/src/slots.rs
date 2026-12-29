@@ -2201,7 +2201,7 @@ unsafe extern "C" fn s812(_a0: usize) -> f32 { hit(812); crate::state::get::<f32
 unsafe extern "C" fn s813(_a0: usize, _a1: f32) { hit(813); crate::state::set(_a0, 160, _a1) }
 unsafe extern "C" fn s814(_a0: usize) -> i16 { hit(814); crate::state::get::<i16>(_a0, 161) }
 unsafe extern "C" fn s815(_a0: usize, _a1: i16) { hit(815); crate::state::set(_a0, 161, _a1) }
-unsafe extern "C" fn s816(_a0: usize) -> usize { hit(816); crate::trace::object(816) }
+unsafe extern "C" fn s816(_a0: usize) -> usize { hit(816); unsafe { crate::impls::CMtrlSystm2ppSys_Create(_a0) } }
 unsafe extern "C" fn s817(_a0: usize) { hit(817);  }
 unsafe extern "C" fn s818(_a0: usize) -> i32 { hit(818); unsafe { crate::impls::CMtrlSystm2ppSys_Init(_a0) } }
 unsafe extern "C" fn s819(_a0: usize) -> i32 { hit(819); unsafe { crate::impls::CMtrlSystm2ppSys_InitWithoutMaterialSystem(_a0) } }
