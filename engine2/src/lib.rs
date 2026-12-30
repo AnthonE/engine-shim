@@ -25,6 +25,7 @@ mod models;
 mod net;
 mod physics;
 pub mod relay;
+mod reverb;
 mod audio;
 mod gpu;
 mod sound;

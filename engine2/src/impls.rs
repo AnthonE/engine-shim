@@ -461,7 +461,7 @@ fn mixer<T>(p: usize, f: impl FnOnce(&mut audio::Mixer) -> T, otherwise: T) -> T
 
 // mix buffers: 512 floats, managed's to fill through their pointer
 // Steam Audio's effects (audio.rs): the direct path and where a sound comes
-// from; reverb and pathing add nothing yet
+// from; pathing adds nothing
 pub unsafe fn CDirectEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CDirectEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CDirectEffect_Apply(p: usize, distance: f32, air0: f32, air1: f32, air2: f32, occlusion: f32, t0: f32, t1: f32, t2: f32, input: usize, output: usize) {
@@ -477,8 +477,6 @@ pub unsafe fn CBinauralEffect_Apply(p: usize, direction: usize, blend: f32, _nea
     audio::binaural(e, d, blend, &i, &mut o);
     unsafe { audio::give_back(output, &o) }
 }
-pub unsafe fn CReverbEffect_Create() -> usize { audio::new_effect() }
-pub unsafe fn CReverbEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CPathEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CPathEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 /// A room's DSP preset (Valve's, not open): the sound goes through as it is.
@@ -488,6 +486,13 @@ pub unsafe fn DspInstance_ProcessChannel(_p: usize, input: usize, output: usize,
 
 // what's played, decoded and said (sound.rs). An object here is its own box
 use crate::sound;
+pub unsafe fn CReverbEffect_Create() -> usize { boxed(Some(crate::reverb::Reverb::default())) }
+pub unsafe fn CReverbEffect_Dispose(p: usize) { unsafe { unbox::<crate::reverb::Reverb>(p) } }
+pub unsafe fn CReverbEffect_Apply(p: usize, low: f32, mid: f32, high: f32, input: usize, output: usize) {
+    let (Some(r), Some(i), Some(mut o)) = (unsafe { at_box::<crate::reverb::Reverb>(p) }, unsafe { audio::view(input) }, unsafe { audio::view(output) }) else { return };
+    r.apply([low, mid, high], &i, &mut o);
+    unsafe { audio::give_back(output, &o) }
+}
 fn boxed<T>(t: Option<T>) -> usize { t.map_or(0, |t| Box::into_raw(Box::new(t)) as usize) }
 unsafe fn unbox<T>(p: usize) { if p != 0 { drop(unsafe { Box::from_raw(p as *mut T) }) } }
 unsafe fn at_box<'a, T>(p: usize) -> Option<&'a mut T> { unsafe { (p as *mut T).as_mut() } }
@@ -562,13 +567,12 @@ pub unsafe fn CSmplPCMWvDt_ParseMP3File(p: usize, data: usize, n: i32) { unsafe 
 pub unsafe fn CSmplPCMWvDt_ParseOGGFile(p: usize, data: usize, n: i32) -> i32 { unsafe { parsed(p, sound::vorbis(lent(data, n))) } }
 pub unsafe fn CSmplPCMWvDt_TakePCMData(p: usize) -> Data { returned_bytes(unsafe { at_box::<Pcm>(p) }.map(|p| std::mem::take(&mut p.bytes)).unwrap_or_default()) }
 
-/// Reverb and pathing: nothing added (their output silent, never stale).
+/// Pathing, which managed doesn't ask for: nothing added (silent, never stale).
 unsafe fn silent(output: usize) {
     let Some(mut o) = (unsafe { audio::view(output) }) else { return };
     for b in o.bufs.iter_mut() { b.0.fill(0.0) }
     unsafe { audio::give_back(output, &o) }
 }
-pub unsafe fn CReverbEffect_Apply(_p: usize, _low: f32, _mid: f32, _high: f32, _input: usize, output: usize) { unsafe { silent(output) } }
 pub unsafe fn CPathEffect_Apply(_p: usize, _a: f32, _b: f32, _c: f32, _d: f32, _e: f32, _f: f32, _g: f32, _input: usize, output: usize) { unsafe { silent(output) } }
 
 /// managed's memcpy (MixBuffer.CopyFrom): as V_memcpy, overlap tolerated.
