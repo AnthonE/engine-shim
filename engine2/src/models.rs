@@ -374,6 +374,108 @@ impl Draft {
     }
 }
 
+// ---- a model as a compiled one's blocks say it, for managed to read
+// (VmdlWriter: Borealis draws a model built at runtime from these)
+
+fn numbers(f: &[f32]) -> Value { Value::Array(f.iter().map(|&x| Value::Double(x as f64)).collect()) }
+fn vector(v: Vector) -> Value { numbers(&[v.x, v.y, v.z]) }
+fn table(m: Vec<(&str, Value)>) -> Value { Value::Object(m.into_iter().map(|(k, v)| (k.to_string(), v)).collect()) }
+fn text(s: &std::ffi::CStr) -> Value { Value::String(s.to_string_lossy().into_owned()) }
+fn list<T>(of: &[T], f: impl FnMut(&T) -> Value) -> Value { Value::Array(of.iter().map(f).collect()) }
+
+/// PrimitiveTopology's names, by RenderPrimitiveType_t's numbers.
+fn primitive(p: i32) -> Value {
+    Value::String(match p {
+        0 => "RENDER_PRIM_POINTS",
+        1 => "RENDER_PRIM_LINES",
+        3 => "RENDER_PRIM_LINE_STRIP",
+        7 => "RENDER_PRIM_TRIANGLE_STRIP",
+        _ => "RENDER_PRIM_TRIANGLES",
+    }.to_string())
+}
+
+pub fn mesh_data(model: usize, mesh: usize) -> Option<Value> {
+    let f = file(model)?;
+    let m = f.meshes.get(mesh)?;
+    // a mesh built at runtime is what it's been made since
+    let now = meshes_of(model).and_then(|all| crate::rendermesh::summary(*all.get(mesh)?));
+    struct Drawn { primitive: i32, base: i32, vertices: i32, start: i32, indices: i32, density: f32, material: String }
+    type Object = (Vector, Vector, Vec<Drawn>);
+    let objects: Vec<Object> = match now {
+        Some(s) => vec![(Vector::from(s.min), Vector::from(s.max), s.draws.iter().map(|d| Drawn {
+            primitive: d.primitive, base: d.start_vertex, vertices: d.vertex_count, start: d.start_index, indices: d.index_count, density: s.uv_density, material: crate::camera::material_name(d.material).unwrap_or_default(),
+        }).collect())],
+        None => m.objects.iter().map(|o| (o.min, o.max, o.draws.iter().map(|d| Drawn {
+            primitive: d.primitive, base: d.base_vertex, vertices: d.vertices, start: d.start_index, indices: d.indices, density: d.uv_density, material: d.material.clone(),
+        }).collect())).collect(),
+    };
+    let binding = || table(vec![("m_hBuffer", Value::Int(0)), ("m_nBindOffsetBytes", Value::Int(0))]);
+    let bones = list(&f.bones, |b| {
+        let inverse = b.model.inverse();
+        let turn = rapier3d::math::glamx::Mat3::from_quat(inverse.rotation);
+        let (x, y, z, at) = (turn.x_axis, turn.y_axis, turn.z_axis, inverse.translation);
+        table(vec![
+            ("m_boneName", text(&b.name)), ("m_parentName", usize::try_from(b.parent).ok().and_then(|p| f.bones.get(p)).map_or(Value::String(String::new()), |p| text(&p.name))),
+            ("m_invBindPose", numbers(&[x.x, y.x, z.x, at.x, x.y, y.y, z.y, at.y, x.z, y.z, z.z, at.z])), ("m_flSphereRadius", Value::Double(0.0)),
+        ])
+    });
+    Some(table(vec![
+        ("m_sceneObjects", list(&objects, |(min, max, draws)| table(vec![
+            ("m_vMinBounds", vector(*min)), ("m_vMaxBounds", vector(*max)),
+            ("m_drawCalls", list(draws, |d| table(vec![
+                ("m_nPrimitiveType", primitive(d.primitive)), ("m_nBaseVertex", Value::Int(d.base as i64)), ("m_nVertexCount", Value::Int(d.vertices as i64)),
+                ("m_nStartIndex", Value::Int(d.start as i64)), ("m_nIndexCount", Value::Int(d.indices as i64)), ("m_nInstanceCount", Value::Int(0)), ("m_flUvDensity", Value::Double(d.density as f64)),
+                ("m_vTintColor", numbers(&[1.0; 3])), ("m_flAlpha", Value::Double(1.0)), ("m_material", Value::String(d.material.clone())),
+                ("m_vertexBuffers", Value::Array(vec![binding()])), ("m_indexBuffer", binding()), ("m_CullDataIndex", Value::Int(-1)), ("m_nMeshID", Value::Int(0)),
+            ]))),
+        ]))),
+        ("m_skeleton", table(vec![("m_bones", bones), ("m_nBoneWeightCount", Value::Int(4))])),
+        ("m_attachments", Value::Array(Vec::new())), ("m_hitboxsets", Value::Array(Vec::new())),
+    ]))
+}
+
+pub fn model_data(model: usize) -> Option<Value> {
+    const MODEL_DOC: i64 = 1 << 23;
+    const SKINNED: i64 = 1 << 10;
+    let f = file(model)?;
+    let mask = |m: u64| Value::Int(m as i64);
+    // every bone, in order, for each mesh
+    let (n, bones) = (f.meshes.len(), f.bones.len());
+    let materials: Vec<String> = {
+        let mut all = Vec::new();
+        for i in 0..n {
+            let worn: Vec<String> = match meshes_of(model).and_then(|all| crate::rendermesh::summary(*all.get(i)?)) {
+                Some(s) => s.draws.iter().filter_map(|d| crate::camera::material_name(d.material)).collect(),
+                None => f.meshes[i].objects.iter().flat_map(|o| &o.draws).map(|d| d.material.clone()).collect(),
+            };
+            for m in worn { if !m.is_empty() && !all.contains(&m) { all.push(m); } }
+        }
+        all
+    };
+    let groups = if f.group_materials.is_empty() { vec![("default".to_string(), materials)] } else {
+        f.group_materials.iter().enumerate().map(|(i, m)| (f.material_groups.get(i).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default(), m.clone())).collect()
+    };
+    Some(table(vec![
+        ("m_name", Value::String(name_of(model).unwrap_or_default())),
+        ("m_modelInfo", table(vec![("m_nFlags", Value::Int(MODEL_DOC | if bones > 0 { SKINNED } else { 0 })), ("m_keyValueText", Value::String(String::new()))])),
+        ("m_refMeshes", Value::Array(vec![Value::Null; n])),
+        ("m_refMeshGroupMasks", Value::Array((0..n).map(|i| mask(f.mesh_group_masks.get(i).copied().unwrap_or(u64::MAX))).collect())),
+        ("m_refLODGroupMasks", Value::Array((0..n).map(|i| mask(f.lod_masks.get(i).copied().unwrap_or(0xff) & 0xff)).collect())),
+        ("m_lodGroupSwitchDistances", numbers(&f.lod_switch)),
+        ("m_refPhysicsData", Value::Array(Vec::new())),
+        ("m_meshGroups", list(&f.mesh_groups, |g| text(g))),
+        ("m_nDefaultMeshGroupMask", mask(f.default_mask)),
+        ("m_materialGroups", list(&groups, |(n, m)| table(vec![("m_name", Value::String(n.clone())), ("m_materials", list(m, |x| Value::String(x.clone())))]))),
+        ("m_modelSkeleton", table(vec![
+            ("m_boneName", list(&f.bones, |b| text(&b.name))), ("m_nParent", list(&f.bones, |b| Value::Int(b.parent as i64))),
+            ("m_boneSphere", list(&f.bones, |_| Value::Double(0.0))), ("m_nFlag", list(&f.bones, |b| Value::Int(if b.flags != 0 { b.flags } else { 0x7cc0 }))),
+            ("m_bonePosParent", list(&f.bones, |b| vector(b.pos))), ("m_boneRotParent", list(&f.bones, |b| numbers(&[b.rot.x, b.rot.y, b.rot.z, b.rot.w]))),
+        ])),
+        ("m_remappingTable", Value::Array((0..n).flat_map(|_| 0..bones as i64).map(Value::Int).collect())),
+        ("m_remappingTableStarts", Value::Array((0..n as i64).map(|i| Value::Int(i * bones as i64)).collect())),
+    ]))
+}
+
 /// Each builder's draft, until its model is made.
 pub fn drafts() -> MutexGuard<'static, HashMap<usize, Draft>> {
     static D: OnceLock<Mutex<HashMap<usize, Draft>>> = OnceLock::new();

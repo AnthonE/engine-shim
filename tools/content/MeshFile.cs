@@ -13,7 +13,8 @@ sealed class MeshFile
 	public sealed record Node( string Name, int Parent, bool Bone, Matrix World );
 	/// <summary>A bone that moves a mesh: its node, and the mesh's own space to the bone's when they were bound.</summary>
 	public sealed record Cluster( int Node, Matrix ToBone );
-	public readonly record struct Corner( int Point, Vector3 Normal, Vector2 Uv );
+	/// <summary>A corner of a triangle; Blend and Tint are what's painted there, a byte a channel (nothing, and white, where nothing is).</summary>
+	public readonly record struct Corner( int Point, Vector3 Normal, Vector2 Uv, uint Blend = 0, uint Tint = uint.MaxValue );
 	public sealed class Mesh
 	{
 		public int Node;
@@ -21,6 +22,8 @@ sealed class MeshFile
 		/// <summary>What it wears: each one's name, and the image its colour comes from ("" for none).</summary>
 		public (string Name, string Texture)[] Materials;
 		public Vector3[] Points;
+		/// <summary>Whether it was painted on: its corners' Blend and Tint are its own.</summary>
+		public bool Painted;
 		public Cluster[] Clusters;
 		/// <summary>Each point's bones (by cluster) and how much of it they move, the most first.</summary>
 		public (int Cluster, float Weight)[][] Weights;

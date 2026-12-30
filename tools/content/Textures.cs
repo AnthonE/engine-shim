@@ -10,8 +10,10 @@ using Vector4 = System.Numerics.Vector4;
 
 /// <summary>
 /// The textures a material's shader makes from its input images (Texture2D g_tColor &lt; Channel( RGB, Box( TextureColor ), Srgb ) ... &gt;),
-/// made as those lines say: each output channel from its inputs, mipped. s&amp;box compiles these natively. Written as RGBA8888,
-/// whatever format the shader asks: the same channels, uncompressed.
+/// made as those lines say: each output channel from its inputs, mipped. s&amp;box compiles these natively. Colours are
+/// written as BC7 whichever compressed format the shader asks for, and one and two channels as BC4 and BC5; packed normals
+/// and what has transparency stay as they are (the BC7 encoder there is keeps neither well), as does what's small. Each mip
+/// is zstd's where that saves enough, as sbox-public's VTexWriter has it.
 /// </summary>
 sealed class Textures( Func<string, byte[]> readFile )
 {
@@ -55,12 +57,89 @@ sealed class Textures( Func<string, byte[]> readFile )
 		BinaryPrimitives.WriteUInt16LittleEndian( header.AsSpan( 20 ), (ushort)width );
 		BinaryPrimitives.WriteUInt16LittleEndian( header.AsSpan( 22 ), (ushort)height );
 		BinaryPrimitives.WriteUInt16LittleEndian( header.AsSpan( 24 ), 1 );
-		header[26] = 4; // VTEX_FORMAT_RGBA8888
+		var exact = texture.Channels.Any( c => c.Algorithm.StartsWith( "HemiOct" ) ) || levels[0].Where( ( _, i ) => i % 4 == 3 ).Any( a => a != 255 );
+		// blocks of 4x4: not worth it for a small one, and not for one that isn't whole blocks
+		var format = width < 16 || height < 16 || width % 4 != 0 || height % 4 != 0 ? Rgba : texture.Format switch { "DXT1" or "DXT3" or "DXT5" or "BC7" when !exact => Bc7, "ATI1N" => Bc4, "ATI2N" => Bc5, _ => Rgba };
+		header[26] = format;
+		for ( var l = 0; l < levels.Count; l++ ) levels[l] = Blocks( levels[l], Math.Max( width >> l, 1 ), Math.Max( height >> l, 1 ), format );
 		header[27] = (byte)levels.Count;
-		var file = new Resource( 1 );
-		file.Add( "DATA", header );
 		levels.Reverse();
+		var data = new MemoryStream();
+		data.Write( header );
+		if ( Squeeze( levels ) )
+		{
+			// where the extra data is and how many; one: each mip's size as stored, largest first
+			// (VTEX_EXTRA_DATA_COMPRESSED_MIP_SIZE). Places are from where each is written
+			data.SetLength( 32 );
+			data.Position = 32;
+			foreach ( var i in new[] { 8, 1, 4, 8, 12, 2, 8, levels.Count } ) data.Write( BitConverter.GetBytes( i ) );
+			foreach ( var l in Enumerable.Reverse( levels ) ) data.Write( BitConverter.GetBytes( l.Length ) );
+		}
+		var file = new Resource( 1 );
+		file.Add( "DATA", data.ToArray() );
 		return file.ToArray( levels.SelectMany( x => x ).ToArray() );
+	}
+
+	/// <summary>Each level compressed where that saves a twentieth and 32 KiB of it; whether any was.</summary>
+	static bool Squeeze( List<byte[]> levels )
+	{
+		var any = false;
+		using var zstd = new ZstdSharp.Compressor( 9 );
+		for ( var l = 0; l < levels.Count; l++ )
+		{
+			if ( levels[l].Length <= 32 * 1024 ) continue;
+			var less = zstd.Wrap( levels[l] ).ToArray();
+			if ( less.Length * 100L >= levels[l].Length * 95L || less.Length >= levels[l].Length - 32 * 1024 ) continue;
+			levels[l] = less;
+			any = true;
+		}
+		return any;
+	}
+
+	const byte Rgba = 4, Bc7 = 20, Bc5 = 21, Bc4 = 27; // VTEX_FORMAT_
+
+	delegate byte[] EncodeChain( ReadOnlySpan<byte> rgba, int width, int height, int mips );
+	// sbox-public's own encoder, which it keeps to itself
+	static readonly EncodeChain bc7 = System.Reflection.Assembly.Load( "Borealis.Source2" ).GetType( "Borealis.Source2.Compression.Bc7Encoder", true )
+		.GetMethod( "EncodeChain", System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic ).CreateDelegate<EncodeChain>();
+
+	static byte[] Blocks( byte[] rgba, int width, int height, byte format )
+	{
+		if ( format == Rgba ) return rgba;
+		if ( format == Bc7 ) return bc7( rgba, width, height, 1 );
+		var channels = format == Bc5 ? 2 : 1;
+		var (across, down) = ((width + 3) / 4, (height + 3) / 4);
+		var made = new byte[across * down * 8 * channels];
+		Span<byte> texels = stackalloc byte[16];
+		for ( var b = 0; b < across * down; b++ )
+		{
+			for ( var c = 0; c < channels; c++ )
+			{
+				for ( var i = 0; i < 16; i++ )
+				{
+					var (x, y) = (Math.Min( b % across * 4 + i % 4, width - 1 ), Math.Min( b / across * 4 + i / 4, height - 1 ));
+					texels[i] = rgba[(y * width + x) * 4 + c];
+				}
+				OneChannel( texels, made.AsSpan( (b * channels + c) * 8, 8 ) );
+			}
+		}
+		return made;
+	}
+
+	/// <summary>A BC4 block: its most and least, and for each texel which of the eight steps between them is nearest.</summary>
+	static void OneChannel( ReadOnlySpan<byte> texels, Span<byte> block )
+	{
+		var (most, least) = ((int)texels[0], (int)texels[0]);
+		foreach ( var t in texels ) (most, least) = (Math.Max( most, t ), Math.Min( least, t ));
+		(block[0], block[1]) = ((byte)most, (byte)least);
+		if ( most == least ) return;
+		var bits = 0UL;
+		for ( var i = 0; i < 16; i++ )
+		{
+			var step = (int)MathF.Round( (most - texels[i]) * 7f / (most - least) ); // 0 the most, 7 the least
+			bits |= (ulong)(step == 0 ? 0 : step == 7 ? 1 : step + 1) << 3 * i;
+		}
+		for ( var i = 0; i < 6; i++ ) block[2 + i] = (byte)(bits >> 8 * i);
 	}
 
 	byte[] Pack( MaterialInputs.Texture texture, Dictionary<string, Image> sources, int width, int height, out string refused )
@@ -123,8 +202,12 @@ sealed class Textures( Func<string, byte[]> readFile )
 		}
 		if ( !string.IsNullOrWhiteSpace( value ) && Load( value.Replace( '\\', '/' ) ) is { } file )
 			return file with { Pixels = file.Pixels.Select( Read ).ToArray() };
+		// one of the engine's defaults, which its repository hasn't: what it is in textures s&box compiled of it
+		if ( value is not null && Path.GetFileNameWithoutExtension( value.Replace( '\\', '/' ) ).ToLowerInvariant() is var name && defaults.TryGetValue( name, out var known ) ) return new( 1, 1, [Read( Colour( [known] ) )] );
 		return new( 1, 1, [Read( Colour( input.Default ?? [1] ) )] );
 	}
+
+	static readonly Dictionary<string, float> defaults = new() { ["default"] = 0.5f, ["default_color"] = 0.73f, ["default_rough"] = 0.5f, ["default_metal"] = 0, ["default_ao"] = 1, ["default_mask"] = 1, ["default_detailmask"] = 1, ["default_selfillum"] = 0 };
 
 	static Vector4 Colour( float[] v ) => v.Length switch
 	{

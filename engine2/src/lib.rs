@@ -11,6 +11,7 @@
 mod elo_overlay;
 mod elo;
 mod handles;
+mod kv3tree;
 mod impls;
 mod animation;
 mod camera;

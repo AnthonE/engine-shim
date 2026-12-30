@@ -363,6 +363,67 @@ fn decompress(method: u32, input: &[u8], size: usize) -> Result<Vec<u8>, Error> 
     }
 }
 
+/// A tree of values as a block of binary KV3: version 2, not compressed.
+/// (None: it has a blob in it, which isn't written.)
+pub fn write(root: &Value) -> Option<Vec<u8>> {
+    #[derive(Default)]
+    struct Lanes { ints: Vec<i32>, longs: Vec<u64>, types: Vec<u8>, strings: Vec<String>, index: std::collections::HashMap<String, i32> }
+    impl Lanes {
+        fn string(&mut self, s: &str) -> i32 {
+            if s.is_empty() { return -1; }
+            if let Some(&i) = self.index.get(s) { return i; }
+            let i = self.strings.len() as i32;
+            self.strings.push(s.replace('\0', ""));
+            self.index.insert(s.to_string(), i);
+            i
+        }
+        fn put(&mut self, v: &Value) -> Option<()> {
+            match v {
+                Value::Null => self.types.push(1),
+                Value::Bool(b) => self.types.push(if *b { 13 } else { 14 }),
+                Value::Int(i) => match i32::try_from(*i) {
+                    Ok(i) => { self.types.push(11); self.ints.push(i) }
+                    Err(_) => { self.types.push(3); self.longs.push(*i as u64) }
+                },
+                Value::UInt(u) => { self.types.push(4); self.longs.push(*u) }
+                Value::Double(d) => { self.types.push(5); self.longs.push(d.to_bits()) }
+                Value::String(s) => { self.types.push(6); let i = self.string(s); self.ints.push(i) }
+                Value::Blob(_) => return None,
+                Value::Array(a) => {
+                    self.types.push(8);
+                    self.ints.push(a.len() as i32);
+                    for x in a { self.put(x)?; }
+                }
+                Value::Object(o) => {
+                    self.types.push(9);
+                    self.ints.push(o.len() as i32);
+                    for (k, x) in o { let i = self.string(k); self.ints.push(i); self.put(x)?; }
+                }
+            }
+            Some(())
+        }
+    }
+    let mut l = Lanes { ints: vec![0], ..Default::default() };
+    l.put(root)?;
+    l.ints[0] = l.strings.len() as i32;
+    let mut body: Vec<u8> = l.ints.iter().flat_map(|i| i.to_le_bytes()).collect();
+    body.resize(body.len().next_multiple_of(8), 0);
+    body.extend(l.longs.iter().flat_map(|x| x.to_le_bytes()));
+    let tables = body.len();
+    for s in &l.strings { body.extend_from_slice(s.as_bytes()); body.push(0); }
+    body.extend_from_slice(&l.types);
+    let strings_and_types = (body.len() - tables) as u32;
+    body.extend_from_slice(&0xFFEE_DD00u32.to_le_bytes());
+
+    let mut out = 0x4B56_3302u32.to_le_bytes().to_vec();
+    out.extend_from_slice(&[0x7c, 0x16, 0x12, 0x74, 0xe9, 0x06, 0x98, 0x46, 0xaf, 0xf2, 0xe6, 0x3e, 0xb5, 0x90, 0x37, 0xe7]); // format: generic
+    // no compression, no single bytes, no blobs: how many of each lane, and how long it all is
+    let size = body.len() as u32;
+    for x in [0, 0, 0, l.ints.len() as u32, l.longs.len() as u32, strings_and_types, 0, size, size, 0, 0] { out.extend_from_slice(&x.to_le_bytes()); }
+    out.extend(body);
+    Some(out)
+}
+
 /// A block of binary KV3: its root value.
 pub fn read(block: &[u8]) -> Result<Value, Error> {
     let mut c = Cursor::new(block);

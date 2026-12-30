@@ -16,5 +16,6 @@
     <Reference Include="Borealis.Shaders"><HintPath>$(Managed)/Borealis.Shaders.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Sandbox.Graphics"><HintPath>$(Managed)/Sandbox.Graphics.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Sandbox.System"><HintPath>$(Managed)/Sandbox.System.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ZstdSharp"><HintPath>$(Managed)/ZstdSharp.dll</HintPath><Private>false</Private></Reference>
   </ItemGroup>
 </Project>

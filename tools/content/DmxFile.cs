@@ -93,11 +93,14 @@ static class DmxFile
 		var (points, pointAt) = (Many<Vector3>( "position$0" ), Many<int>( "position$0Indices" ));
 		var (normals, normalAt) = (Many<Vector3>( "normal$0" ), Many<int>( "normal$0Indices" ));
 		var (uvs, uvAt) = (Many<Vector2>( "texcoord$0" ), Many<int>( "texcoord$0Indices" ));
+		var (blends, blendAt) = (Many<Vector4>( "VertexPaintBlendParams$0" ), Many<int>( "VertexPaintBlendParams$0Indices" ));
+		var (tints, tintAt) = (Many<Vector4>( "VertexPaintTintColor$0" ), Many<int>( "VertexPaintTintColor$0Indices" ));
+		static uint Bytes( Vector4 v ) { static uint B( float f ) => (uint)MathF.Round( Math.Clamp( f, 0, 1 ) * 255 ); return B( v.X ) | B( v.Y ) << 8 | B( v.Z ) << 16 | B( v.W ) << 24; }
 		var flipped = data["flipVCoordinates"] is true;
 		MeshFile.Corner At( int i )
 		{
 			var uv = uvAt.Length > i ? uvs[uvAt[i]] : default;
-			return new( pointAt[i], normalAt.Length > i ? normals[normalAt[i]] : Vector3.UnitZ, flipped ? uv : new( uv.X, 1 - uv.Y ) );
+			return new( pointAt[i], normalAt.Length > i ? normals[normalAt[i]] : Vector3.UnitZ, flipped ? uv : new( uv.X, 1 - uv.Y ), blendAt.Length > i ? Bytes( blends[blendAt[i]] ) : 0, tintAt.Length > i ? Bytes( tints[tintAt[i]] ) : uint.MaxValue );
 		}
 
 		var (materials, triangles) = (new List<(string, string)>(), new List<(int, MeshFile.Corner, MeshFile.Corner, MeshFile.Corner)>());
@@ -112,6 +115,6 @@ static class DmxFile
 				face.Clear();
 			}
 		}
-		return new() { Node = node, World = world, Materials = materials.ToArray(), Points = points, Clusters = [], Triangles = triangles.ToArray() };
+		return new() { Node = node, World = world, Materials = materials.ToArray(), Points = points, Painted = blendAt.Length + tintAt.Length > 0, Clusters = [], Triangles = triangles.ToArray() };
 	}
 }

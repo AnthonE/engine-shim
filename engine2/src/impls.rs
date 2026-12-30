@@ -2179,12 +2179,14 @@ pub unsafe fn CModel_FindModelSubKey(model: usize, name: usize) -> usize {
 static KEY_VALUES: Mutex<std::collections::BTreeSet<usize>> = Mutex::new(std::collections::BTreeSet::new());
 
 pub unsafe fn EngineGlue_KeyValues3ToJson(kv: usize) -> usize {
-    if !KEY_VALUES.lock().unwrap().contains(&kv) { return 0; }
-    let mut s = String::new();
-    crate::assets::kv3text::json(unsafe { &*(kv as *const Value) }, &mut s);
-    returned(s)
+    said(kv, |v| {
+        let mut s = String::new();
+        crate::assets::kv3text::json(v, &mut s);
+        returned(s)
+    }).unwrap_or(0)
 }
 /// A KeyValues3 handed to managed, if `kv` is one.
+use crate::kv3tree as tree;
 fn kv3(kv: usize) -> Option<&'static Value> {
     KEY_VALUES.lock().unwrap().contains(&kv).then(|| unsafe { &*(kv as *const Value) })
 }
@@ -2197,7 +2199,14 @@ fn handed(v: Option<&'static Value>) -> usize {
     p
 }
 
-fn member(kv: usize, name: usize) -> Option<&'static Value> { kv3(kv)?.get(&unsafe { read(name) }) }
+/// What a KeyValues3 says, whether it's lent as it is or built (kv3tree.rs).
+fn said<R>(kv: usize, f: impl FnOnce(&Value) -> R) -> Option<R> {
+    match kv3(kv) { Some(v) => Some(f(v)), None => tree::get(kv).as_ref().map(f) }
+}
+fn member<R>(kv: usize, name: usize, f: impl FnOnce(&Value) -> Option<R>) -> Option<R> {
+    let name = unsafe { read(name) };
+    match kv3(kv) { Some(v) => v.get(&name).and_then(f), None => tree::get(tree::member(kv, &name)).as_ref().and_then(f) }
+}
 
 fn kv3_text(v: &Value) -> String {
     match v {
@@ -2229,50 +2238,116 @@ fn kv3_vector(v: &Value) -> Option<S_Vector3> {
 }
 
 pub unsafe fn KeyValues3_GetType(kv: usize) -> i64 {
-    match kv3(kv) {
-        None => 0,
-        Some(Value::Null) => 1,
-        Some(Value::Bool(_)) => 2,
-        Some(Value::Int(_)) => 3,
-        Some(Value::UInt(_)) => 4,
-        Some(Value::Double(_)) => 5,
-        Some(Value::String(_)) => 6,
-        Some(Value::Blob(_)) => 7,
-        Some(Value::Array(_)) => 8,
-        Some(Value::Object(_)) => 9,
-    }
+    said(kv, |v| match v {
+        Value::Null => 1,
+        Value::Bool(_) => 2,
+        Value::Int(_) => 3,
+        Value::UInt(_) => 4,
+        Value::Double(_) => 5,
+        Value::String(_) => 6,
+        Value::Blob(_) => 7,
+        Value::Array(_) => 8,
+        Value::Object(_) => 9,
+    }).unwrap_or(0)
 }
-pub unsafe fn KeyValues3_IsArray(kv: usize) -> i32 { matches!(kv3(kv), Some(Value::Array(_))) as i32 }
-pub unsafe fn KeyValues3_IsTable(kv: usize) -> i32 { matches!(kv3(kv), Some(Value::Object(_))) as i32 }
-pub unsafe fn KeyValues3_GetValueBool(kv: usize) -> i32 { kv3(kv).and_then(kv3_number).is_some_and(|n| n != 0.0) as i32 }
-pub unsafe fn KeyValues3_GetValueInt(kv: usize) -> i32 { kv3(kv).and_then(kv3_number).unwrap_or(0.0) as i32 }
-pub unsafe fn KeyValues3_GetValueInt64(kv: usize) -> i64 { kv3(kv).and_then(kv3_number).unwrap_or(0.0) as i64 }
-pub unsafe fn KeyValues3_GetValueUint64(kv: usize) -> u64 { kv3(kv).and_then(kv3_number).unwrap_or(0.0) as u64 }
-pub unsafe fn KeyValues3_GetValueFloat(kv: usize) -> f32 { kv3(kv).and_then(kv3_number).unwrap_or(0.0) as f32 }
-pub unsafe fn KeyValues3_GetValueDouble(kv: usize) -> f64 { kv3(kv).and_then(kv3_number).unwrap_or(0.0) }
-pub unsafe fn KeyValues3_GetValueString(kv: usize) -> usize { returned(kv3(kv).map(kv3_text).unwrap_or_default()) }
-pub unsafe fn KeyValues3_GetValueVector(kv: usize) -> S_Vector3 { kv3(kv).and_then(kv3_vector).unwrap_or(phys::v3(rapier3d::math::Vector::ZERO)) }
+fn number(kv: usize) -> f64 { said(kv, kv3_number).flatten().unwrap_or(0.0) }
+pub unsafe fn KeyValues3_IsArray(kv: usize) -> i32 { said(kv, |v| matches!(v, Value::Array(_))).unwrap_or(false) as i32 }
+pub unsafe fn KeyValues3_IsTable(kv: usize) -> i32 { said(kv, |v| matches!(v, Value::Object(_))).unwrap_or(false) as i32 }
+pub unsafe fn KeyValues3_GetValueBool(kv: usize) -> i32 { (number(kv) != 0.0) as i32 }
+pub unsafe fn KeyValues3_GetValueInt(kv: usize) -> i32 { number(kv) as i32 }
+pub unsafe fn KeyValues3_GetValueInt64(kv: usize) -> i64 { said(kv, |v| v.as_i64()).flatten().unwrap_or_else(|| number(kv) as i64) }
+pub unsafe fn KeyValues3_GetValueUint64(kv: usize) -> u64 { said(kv, |v| v.as_i64()).flatten().map(|i| i as u64).unwrap_or_else(|| number(kv) as u64) }
+pub unsafe fn KeyValues3_GetValueFloat(kv: usize) -> f32 { number(kv) as f32 }
+pub unsafe fn KeyValues3_GetValueDouble(kv: usize) -> f64 { number(kv) }
+pub unsafe fn KeyValues3_GetValueString(kv: usize) -> usize { returned(said(kv, kv3_text).unwrap_or_default()) }
+pub unsafe fn KeyValues3_GetValueVector(kv: usize) -> S_Vector3 { said(kv, kv3_vector).flatten().unwrap_or(phys::v3(rapier3d::math::Vector::ZERO)) }
 /// A member as text; missing, empty.
-pub unsafe fn KeyValues3_GetMemberString(kv: usize, name: usize) -> usize { returned(member(kv, name).map(kv3_text).unwrap_or_default()) }
-pub unsafe fn KeyValues3_GetMemberInt(kv: usize, name: usize, default: i32) -> i32 { member(kv, name).and_then(kv3_number).map(|n| n as i32).unwrap_or(default) }
-pub unsafe fn KeyValues3_GetMemberFloat(kv: usize, name: usize, default: f32) -> f32 { member(kv, name).and_then(kv3_number).map(|n| n as f32).unwrap_or(default) }
+pub unsafe fn KeyValues3_GetMemberString(kv: usize, name: usize) -> usize { returned(member(kv, name, |v| Some(kv3_text(v))).unwrap_or_default()) }
+pub unsafe fn KeyValues3_GetMemberInt(kv: usize, name: usize, default: i32) -> i32 { member(kv, name, kv3_number).map(|n| n as i32).unwrap_or(default) }
+pub unsafe fn KeyValues3_GetMemberFloat(kv: usize, name: usize, default: f32) -> f32 { member(kv, name, kv3_number).map(|n| n as f32).unwrap_or(default) }
 pub unsafe fn KeyValues3_GetMemberVector(kv: usize, name: usize, default: usize) -> S_Vector3 {
-    member(kv, name).and_then(kv3_vector).unwrap_or_else(|| unsafe { std::ptr::read_unaligned(default as *const S_Vector3) })
+    member(kv, name, kv3_vector).unwrap_or_else(|| unsafe { std::ptr::read_unaligned(default as *const S_Vector3) })
 }
 pub unsafe fn KeyValues3_GetMemberCount(kv: usize) -> i32 {
-    match kv3(kv) { Some(Value::Object(o)) => o.len() as i32, _ => 0 }
+    match kv3(kv) { Some(Value::Object(o)) => o.len() as i32, Some(_) => 0, None if unsafe { KeyValues3_IsTable(kv) } != 0 => tree::len(kv) as i32, None => 0 }
 }
 pub unsafe fn KeyValues3_GetMember(kv: usize, i: i32) -> usize {
-    match kv3(kv) { Some(Value::Object(o)) => handed(usize::try_from(i).ok().and_then(|i| o.get(i)).map(|m| &m.1)), _ => 0 }
+    let Ok(i) = usize::try_from(i) else { return 0 };
+    match kv3(kv) { Some(Value::Object(o)) => handed(o.get(i).map(|m| &m.1)), Some(_) => 0, None => tree::member_at(kv, i).map_or(0, |m| m.1) }
 }
 pub unsafe fn KeyValues3_GetMemberName(kv: usize, i: i32) -> usize {
-    match kv3(kv) { Some(Value::Object(o)) => returned(usize::try_from(i).ok().and_then(|i| o.get(i)).map(|m| m.0.clone()).unwrap_or_default()), _ => returned(String::new()) }
+    let Ok(i) = usize::try_from(i) else { return returned(String::new()) };
+    returned(match kv3(kv) { Some(Value::Object(o)) => o.get(i).map(|m| m.0.clone()), Some(_) => None, None => tree::member_at(kv, i).map(|m| m.0) }.unwrap_or_default())
+}
+pub unsafe fn KeyValues3_FindMember(kv: usize, name: usize) -> usize {
+    let name = unsafe { read(name) };
+    match kv3(kv) { Some(v) => handed(v.get(&name)), None => tree::member(kv, &name) }
 }
 pub unsafe fn KeyValues3_GetArrayLength(kv: usize) -> i32 {
-    match kv3(kv) { Some(Value::Array(a)) => a.len() as i32, _ => 0 }
+    match kv3(kv) { Some(Value::Array(a)) => a.len() as i32, Some(_) => 0, None if unsafe { KeyValues3_IsArray(kv) } != 0 => tree::len(kv) as i32, None => 0 }
 }
 pub unsafe fn KeyValues3_GetArrayElement(kv: usize, i: i32) -> usize {
-    match kv3(kv) { Some(Value::Array(a)) => handed(usize::try_from(i).ok().and_then(|i| a.get(i))), _ => 0 }
+    let Ok(i) = usize::try_from(i) else { return 0 };
+    match kv3(kv) { Some(Value::Array(a)) => handed(a.get(i)), Some(_) => 0, None => tree::element(kv, i) }
+}
+
+// ---- built by managed
+
+pub unsafe fn KeyValues3_Create() -> usize { tree::make(Value::Null) }
+pub unsafe fn KeyValues3_DeleteThis(kv: usize) { tree::delete(kv) }
+pub unsafe fn KeyValues3_CopyFrom(kv: usize, from: usize) { if let Some(v) = said(from, Value::clone) { tree::set(kv, v) } }
+pub unsafe fn KeyValues3_SetValueBool(kv: usize, v: i32) { tree::set(kv, Value::Bool(v != 0)) }
+pub unsafe fn KeyValues3_SetValueString(kv: usize, v: usize) { tree::set(kv, Value::String(unsafe { read(v) })) }
+/// A resource's name: its text here (what's written doesn't say it's one).
+pub unsafe fn KeyValues3_SetValueResourceString(kv: usize, v: usize) { tree::set(kv, Value::String(unsafe { read(v) })) }
+pub unsafe fn KeyValues3_SetValueInt(kv: usize, v: i32) { tree::set(kv, Value::Int(v as i64)) }
+pub unsafe fn KeyValues3_SetValueInt64(kv: usize, v: i64) { tree::set(kv, Value::Int(v)) }
+pub unsafe fn KeyValues3_SetValueUint64(kv: usize, v: u64) { tree::set(kv, Value::UInt(v)) }
+pub unsafe fn KeyValues3_SetValueFloat(kv: usize, v: f32) { tree::set(kv, Value::Double(v as f64)) }
+pub unsafe fn KeyValues3_SetValueDouble(kv: usize, v: f64) { tree::set(kv, Value::Double(v)) }
+pub unsafe fn KeyValues3_SetMemberString(kv: usize, name: usize, v: usize) { tree::set(tree::member_or_new(kv, &unsafe { read(name) }), Value::String(unsafe { read(v) })) }
+pub unsafe fn KeyValues3_SetMemberInt(kv: usize, name: usize, v: i32) { tree::set(tree::member_or_new(kv, &unsafe { read(name) }), Value::Int(v as i64)) }
+pub unsafe fn KeyValues3_SetMemberFloat(kv: usize, name: usize, v: f32) { tree::set(tree::member_or_new(kv, &unsafe { read(name) }), Value::Double(v as f64)) }
+pub unsafe fn KeyValues3_SetToEmptyArray(kv: usize) { tree::set(kv, Value::Array(Vec::new())) }
+pub unsafe fn KeyValues3_SetToEmptyTable(kv: usize) { tree::set(kv, Value::Object(Vec::new())) }
+pub unsafe fn KeyValues3_ArrayAddToTail(kv: usize) -> usize { tree::push(kv) }
+pub unsafe fn KeyValues3_ArrayRemoveMultiple(kv: usize, from: i32, count: i32) { tree::remove(kv, from.max(0) as usize, count.max(0) as usize) }
+pub unsafe fn KeyValues3_FindOrCreateMember(kv: usize, name: usize) -> usize { tree::member_or_new(kv, &unsafe { read(name) }) }
+
+/// Bytes lent to managed, which copies them before it asks for others.
+fn returned_bytes(b: Vec<u8>) -> Data {
+    thread_local! {
+        static LAST: std::cell::RefCell<Vec<u8>> = const { std::cell::RefCell::new(Vec::new()) };
+    }
+    LAST.with(|l| {
+        *l.borrow_mut() = b;
+        let l = l.borrow();
+        crate::trace::data(l.as_ptr() as usize, l.len())
+    })
+}
+fn returned_kv3(v: &Value) -> Data {
+    returned_bytes(crate::assets::kv3::write(v).unwrap_or_else(|| { crate::trace::note("kv3: a tree with a blob in it isn't written"); Vec::new() }))
+}
+
+pub unsafe fn KeyValues3_Save(kv: usize) -> Data { said(kv, returned_kv3).unwrap_or_else(|| returned_bytes(Vec::new())) }
+/// A block of binary KV3; null if it can't be read.
+pub unsafe fn RsrcRdrGl_LoadKV3(data: usize, size: i32) -> usize {
+    if data == 0 || size <= 0 { return 0; }
+    match crate::assets::kv3::read(unsafe { std::slice::from_raw_parts(data as *const u8, size as usize) }) { Ok(v) => tree::make(v), Err(_) => 0 }
+}
+/// KV3 text; null if it isn't.
+pub unsafe fn EngineGlue_LoadKeyValues3(text: usize) -> usize {
+    crate::assets::kv3text::read(&unsafe { read(text) }).map(tree::make).unwrap_or(0)
+}
+
+/// A mesh of a model as its MDAT block says it: what it draws, and where its
+/// attachments and bones are. One built at runtime is as its mesh is now.
+pub unsafe fn MeshGlue_SerializeMeshData(model: usize, mesh: i32) -> Data {
+    returned_kv3(&models::mesh_data(model, mesh.max(0) as usize).unwrap_or(Value::Null))
+}
+/// A model's DATA block: its meshes' masks, its groups and its skeleton.
+pub unsafe fn MeshGlue_SerializeModelData(model: usize) -> Data {
+    returned_kv3(&models::model_data(model).unwrap_or(Value::Null))
 }
 
 /// The graph a model names in its key values (`anim_graph_resource`).

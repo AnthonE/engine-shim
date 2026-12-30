@@ -13,11 +13,11 @@ using Quaternion = System.Numerics.Quaternion;
 /// materials, body groups, levels of detail, attachments and collision. s&amp;box does this natively; what's here was
 /// measured against models it compiled.
 /// Left out, each said: animation, hitboxes and what else a model's children name that isn't read here. Levels of detail it
-/// would simplify are the whole mesh; a mesh's vertex colours and second uvs aren't kept; a hull is points on its outside.
+/// would simplify are the whole mesh; an FBX's vertex colours and second uvs aren't kept; a hull is points on its outside.
 /// </summary>
 sealed class Models
 {
-	readonly record struct Vertex( Vector3 Position, Vector3 Normal, Vector2 Uv, uint Bones, uint Weights );
+	readonly record struct Vertex( Vector3 Position, Vector3 Normal, Vector2 Uv, uint Bones, uint Weights, uint Blend = 0, uint Tint = uint.MaxValue );
 
 	sealed class Bone { public string Name; public Bone Parent; public Matrix World; public bool Keep; }
 
@@ -28,6 +28,7 @@ sealed class Models
 		public readonly List<Bone> Bones = new();
 		public readonly Dictionary<string, List<int>> Indices = new(); // by material
 		public int Influences = 1;
+		public bool Painted;
 		readonly Dictionary<Vertex, int> known = new();
 
 		public int Add( Vertex v )
@@ -331,6 +332,7 @@ sealed class Models
 		foreach ( var g in used )
 		{
 			var world = g.World * import;
+			m.Painted |= g.Painted;
 			var turned = world.GetDeterminant() < 0;
 			Matrix.Invert( world, out var inverse );
 			var normals = Matrix.Transpose( inverse );
@@ -347,7 +349,7 @@ sealed class Models
 			{
 				var (b, w) = skin is null ? (still, 255u) : skin[c.Point];
 				var n = Vector3.TransformNormal( c.Normal, normals );
-				return new( Vector3.Transform( g.Points[c.Point], world ) * scale, n.LengthSquared() > 1e-12f ? Vector3.Normalize( n ) : Vector3.UnitZ, new( c.Uv.X, 1 - c.Uv.Y ), b, w );
+				return new( Vector3.Transform( g.Points[c.Point], world ) * scale, n.LengthSquared() > 1e-12f ? Vector3.Normalize( n ) : Vector3.UnitZ, new( c.Uv.X, 1 - c.Uv.Y ), b, w, c.Blend, c.Tint );
 			}
 			foreach ( var (material, a, b, c) in g.Triangles )
 			{
@@ -608,6 +610,7 @@ sealed class Models
 		var stride = 48;
 		if ( m.Bones.Count > 0 ) { fields.Add( ("BLENDINDICES", 30, stride) ); stride += 4; }
 		if ( m.Influences > 1 ) { fields.Add( ("BLENDWEIGHT", 28, stride) ); stride += 4; }
+		if ( m.Painted ) { fields.Add( ("TEXCOORD4", 28, stride) ); fields.Add( ("TEXCOORD5", 28, stride + 4) ); stride += 8; } // VertexPaintBlendParams, VertexPaintTintColor
 		var indices = m.Indices.Values.SelectMany( x => x ).ToList();
 		const int vertexHeader = 16, indexHeader = vertexHeader + 24, fieldsAt = indexHeader + 24;
 		var verticesAt = fieldsAt + fields.Count * 56;
@@ -628,9 +631,9 @@ sealed class Models
 		foreach ( var (name, format, offset) in fields )
 		{
 			var text = new byte[32];
-			Encoding.ASCII.GetBytes( name, text );
+			Encoding.ASCII.GetBytes( name.TrimEnd( '4', '5' ), text );
 			w.Write( text );
-			w.Write( 0 );
+			w.Write( name[^1] is '4' or '5' ? name[^1] - '0' : 0 );
 			w.Write( format );
 			w.Write( offset );
 			w.Write( 0 );
@@ -640,10 +643,11 @@ sealed class Models
 		var tangents = Tangents( m );
 		for ( var i = 0; i < m.Vertices.Count; i++ )
 		{
-			var ((p, n, uv, bones, weights), t) = (m.Vertices[i], tangents[i]);
+			var ((p, n, uv, bones, weights, blend, tint), t) = (m.Vertices[i], tangents[i]);
 			foreach ( var f in new[] { p.X, p.Y, p.Z, n.X, n.Y, n.Z, t.X, t.Y, t.Z, t.W, uv.X, uv.Y } ) w.Write( f );
 			if ( m.Bones.Count > 0 ) w.Write( bones );
 			if ( m.Influences > 1 ) w.Write( weights );
+			if ( m.Painted ) { w.Write( blend ); w.Write( tint ); }
 		}
 		foreach ( var i in indices ) w.Write( i );
 		return file.ToArray();

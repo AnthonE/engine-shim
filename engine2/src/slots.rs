@@ -3055,7 +3055,7 @@ unsafe extern "C" fn s1666(_a0: usize, _a1: usize, _a2: usize, _a3: i32) { hit(1
 unsafe extern "C" fn s1667(_a0: usize) -> usize { hit(1667); crate::trace::object(1667) }
 unsafe extern "C" fn s1668(_a0: usize) -> S_Sandbox_InteropData { hit(1668); crate::trace::text(0) }
 unsafe extern "C" fn s1669(_a0: usize) -> S_Sandbox_InteropData { hit(1669); crate::trace::text(unsafe { crate::impls::EngineGlue_KeyValues3ToJson(_a0) }) }
-unsafe extern "C" fn s1670(_a0: usize) -> usize { hit(1670); crate::trace::object(1670) }
+unsafe extern "C" fn s1670(_a0: usize) -> usize { hit(1670); unsafe { crate::impls::EngineGlue_LoadKeyValues3(_a0) } }
 unsafe extern "C" fn s1671(_a0: usize) -> u32 { hit(1671); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1672(_a0: u32) -> S_Sandbox_InteropData { hit(1672); crate::trace::text(0) }
 unsafe extern "C" fn s1673(_a0: usize, _a1: usize, _a2: i32) { hit(1673);  }
@@ -3493,9 +3493,9 @@ unsafe extern "C" fn s2104(_a0: usize, _a1: usize, _a2: usize, _a3: i32, _a4: u1
 unsafe extern "C" fn s2105(_a0: i32, _a1: i32, _a2: i32, _a3: i64, _a4: i32) -> i32 { hit(2105); unsafe { crate::impls::ImageLoader_GetMemRequired(_a0, _a1, _a2, _a3, _a4) } }
 unsafe extern "C" fn s2106(_a0: i32, _a1: i32, _a2: i32, _a3: i32, _a4: i64) -> i32 { hit(2106); unsafe { crate::impls::ImageLoader_GetMemRequired_1(_a0, _a1, _a2, _a3, _a4) } }
 unsafe extern "C" fn s2107(_a0: usize, _a1: i64, _a2: usize, _a3: i64, _a4: i32, _a5: i32, _a6: i32, _a7: i32) -> i32 { hit(2107); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2108(_a0: usize) { hit(2108);  }
-unsafe extern "C" fn s2109() -> usize { hit(2109); crate::trace::object(2109) }
-unsafe extern "C" fn s2110(_a0: usize, _a1: usize) { hit(2110);  }
+unsafe extern "C" fn s2108(_a0: usize) { hit(2108); unsafe { crate::impls::KeyValues3_DeleteThis(_a0) } }
+unsafe extern "C" fn s2109() -> usize { hit(2109); unsafe { crate::impls::KeyValues3_Create() } }
+unsafe extern "C" fn s2110(_a0: usize, _a1: usize) { hit(2110); unsafe { crate::impls::KeyValues3_CopyFrom(_a0, _a1) } }
 unsafe extern "C" fn s2111(_a0: usize) -> i32 { hit(2111); unsafe { crate::impls::KeyValues3_IsArray(_a0) } }
 unsafe extern "C" fn s2112(_a0: usize) -> i32 { hit(2112); unsafe { crate::impls::KeyValues3_IsTable(_a0) } }
 unsafe extern "C" fn s2113(_a0: usize) -> i64 { hit(2113); unsafe { crate::impls::KeyValues3_GetType(_a0) } }
@@ -3508,36 +3508,36 @@ unsafe extern "C" fn s2119(_a0: usize) -> f64 { hit(2119); unsafe { crate::impls
 unsafe extern "C" fn s2120(_a0: usize) -> S_Sandbox_InteropData { hit(2120); crate::trace::text(unsafe { crate::impls::KeyValues3_GetValueString(_a0) }) }
 unsafe extern "C" fn s2121(_a0: usize) -> S_Vector3 { hit(2121); unsafe { crate::impls::KeyValues3_GetValueVector(_a0) } }
 unsafe extern "C" fn s2122(_a0: usize) -> S_Color32 { hit(2122); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2123(_a0: usize, _a1: i32) { hit(2123); crate::state::set(_a0, 357, _a1) }
-unsafe extern "C" fn s2124(_a0: usize, _a1: usize) { hit(2124);  }
-unsafe extern "C" fn s2125(_a0: usize, _a1: usize) { hit(2125);  }
-unsafe extern "C" fn s2126(_a0: usize, _a1: i32) { hit(2126); crate::state::set(_a0, 358, _a1) }
-unsafe extern "C" fn s2127(_a0: usize, _a1: f32) { hit(2127); crate::state::set(_a0, 361, _a1) }
-unsafe extern "C" fn s2128(_a0: usize, _a1: i64) { hit(2128); crate::state::set(_a0, 359, _a1) }
-unsafe extern "C" fn s2129(_a0: usize, _a1: u64) { hit(2129); crate::state::set(_a0, 360, _a1) }
-unsafe extern "C" fn s2130(_a0: usize, _a1: f64) { hit(2130); crate::state::set(_a0, 362, _a1) }
+unsafe extern "C" fn s2123(_a0: usize, _a1: i32) { hit(2123); unsafe { crate::impls::KeyValues3_SetValueBool(_a0, _a1) } }
+unsafe extern "C" fn s2124(_a0: usize, _a1: usize) { hit(2124); unsafe { crate::impls::KeyValues3_SetValueString(_a0, _a1) } }
+unsafe extern "C" fn s2125(_a0: usize, _a1: usize) { hit(2125); unsafe { crate::impls::KeyValues3_SetValueResourceString(_a0, _a1) } }
+unsafe extern "C" fn s2126(_a0: usize, _a1: i32) { hit(2126); unsafe { crate::impls::KeyValues3_SetValueInt(_a0, _a1) } }
+unsafe extern "C" fn s2127(_a0: usize, _a1: f32) { hit(2127); unsafe { crate::impls::KeyValues3_SetValueFloat(_a0, _a1) } }
+unsafe extern "C" fn s2128(_a0: usize, _a1: i64) { hit(2128); unsafe { crate::impls::KeyValues3_SetValueInt64(_a0, _a1) } }
+unsafe extern "C" fn s2129(_a0: usize, _a1: u64) { hit(2129); unsafe { crate::impls::KeyValues3_SetValueUint64(_a0, _a1) } }
+unsafe extern "C" fn s2130(_a0: usize, _a1: f64) { hit(2130); unsafe { crate::impls::KeyValues3_SetValueDouble(_a0, _a1) } }
 unsafe extern "C" fn s2131(_a0: usize, _a1: usize, _a2: i32) { hit(2131);  }
-unsafe extern "C" fn s2132(_a0: usize, _a1: usize, _a2: usize) { hit(2132);  }
-unsafe extern "C" fn s2133(_a0: usize, _a1: usize, _a2: i32) { hit(2133);  }
-unsafe extern "C" fn s2134(_a0: usize, _a1: usize, _a2: f32) { hit(2134);  }
+unsafe extern "C" fn s2132(_a0: usize, _a1: usize, _a2: usize) { hit(2132); unsafe { crate::impls::KeyValues3_SetMemberString(_a0, _a1, _a2) } }
+unsafe extern "C" fn s2133(_a0: usize, _a1: usize, _a2: i32) { hit(2133); unsafe { crate::impls::KeyValues3_SetMemberInt(_a0, _a1, _a2) } }
+unsafe extern "C" fn s2134(_a0: usize, _a1: usize, _a2: f32) { hit(2134); unsafe { crate::impls::KeyValues3_SetMemberFloat(_a0, _a1, _a2) } }
 unsafe extern "C" fn s2135(_a0: usize, _a1: usize) -> S_Sandbox_InteropData { hit(2135); crate::trace::text(unsafe { crate::impls::KeyValues3_GetMemberString(_a0, _a1) }) }
 unsafe extern "C" fn s2136(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(2136); unsafe { crate::impls::KeyValues3_GetMemberInt(_a0, _a1, _a2) } }
 unsafe extern "C" fn s2137(_a0: usize, _a1: usize, _a2: f32) -> f32 { hit(2137); unsafe { crate::impls::KeyValues3_GetMemberFloat(_a0, _a1, _a2) } }
 unsafe extern "C" fn s2138(_a0: usize, _a1: usize, _a2: usize) -> S_Vector3 { hit(2138); unsafe { crate::impls::KeyValues3_GetMemberVector(_a0, _a1, _a2) } }
-unsafe extern "C" fn s2139(_a0: usize) { hit(2139);  }
+unsafe extern "C" fn s2139(_a0: usize) { hit(2139); unsafe { crate::impls::KeyValues3_SetToEmptyArray(_a0) } }
 unsafe extern "C" fn s2140(_a0: usize) -> i32 { hit(2140); unsafe { crate::impls::KeyValues3_GetArrayLength(_a0) } }
-unsafe extern "C" fn s2141(_a0: usize) -> usize { hit(2141); crate::trace::object(2141) }
+unsafe extern "C" fn s2141(_a0: usize) -> usize { hit(2141); unsafe { crate::impls::KeyValues3_ArrayAddToTail(_a0) } }
 unsafe extern "C" fn s2142(_a0: usize, _a1: i32) -> usize { hit(2142); unsafe { crate::impls::KeyValues3_GetArrayElement(_a0, _a1) } }
-unsafe extern "C" fn s2143(_a0: usize, _a1: i32, _a2: i32) { hit(2143);  }
-unsafe extern "C" fn s2144(_a0: usize, _a1: usize) -> usize { hit(2144); crate::trace::object(2144) }
-unsafe extern "C" fn s2145(_a0: usize, _a1: usize) -> usize { hit(2145); crate::trace::object(2145) }
-unsafe extern "C" fn s2146(_a0: usize) { hit(2146);  }
+unsafe extern "C" fn s2143(_a0: usize, _a1: i32, _a2: i32) { hit(2143); unsafe { crate::impls::KeyValues3_ArrayRemoveMultiple(_a0, _a1, _a2) } }
+unsafe extern "C" fn s2144(_a0: usize, _a1: usize) -> usize { hit(2144); unsafe { crate::impls::KeyValues3_FindMember(_a0, _a1) } }
+unsafe extern "C" fn s2145(_a0: usize, _a1: usize) -> usize { hit(2145); unsafe { crate::impls::KeyValues3_FindOrCreateMember(_a0, _a1) } }
+unsafe extern "C" fn s2146(_a0: usize) { hit(2146); unsafe { crate::impls::KeyValues3_SetToEmptyTable(_a0) } }
 unsafe extern "C" fn s2147(_a0: usize) -> i32 { hit(2147); unsafe { crate::impls::KeyValues3_GetMemberCount(_a0) } }
 unsafe extern "C" fn s2148(_a0: usize, _a1: i32) -> usize { hit(2148); unsafe { crate::impls::KeyValues3_GetMember(_a0, _a1) } }
 unsafe extern "C" fn s2149(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(2149); crate::trace::text(unsafe { crate::impls::KeyValues3_GetMemberName(_a0, _a1) }) }
 unsafe extern "C" fn s2150(_a0: usize) -> i32 { hit(2150); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2151(_a0: usize, _a1: usize, _a2: i32) { hit(2151);  }
-unsafe extern "C" fn s2152(_a0: usize) -> S_Sandbox_InteropData { hit(2152); crate::trace::text(0) }
+unsafe extern "C" fn s2152(_a0: usize) -> S_Sandbox_InteropData { hit(2152); unsafe { crate::impls::KeyValues3_Save(_a0) } }
 unsafe extern "C" fn s2153(_a0: usize, _a1: usize) -> i32 { hit(2153); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2154(_a0: i32) -> i32 { hit(2154); unsafe { crate::impls::LZ4Glue_CompressBound(_a0) } }
 unsafe extern "C" fn s2155(_a0: usize, _a1: usize, _a2: i32, _a3: i32) -> i32 { hit(2155); unsafe { crate::impls::LZ4Glue_Compress(_a0, _a1, _a2, _a3) } }
@@ -3573,8 +3573,8 @@ unsafe extern "C" fn s2184(_a0: usize, _a1: i32, _a2: usize, _a3: i32) -> i32 { 
 unsafe extern "C" fn s2185(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize) { hit(2185);  }
 unsafe extern "C" fn s2186(_a0: i32, _a1: usize, _a2: i32, _a3: usize, _a4: usize, _a5: i64, _a6: i64, _a7: i32, _a8: i32, _a9: usize) { hit(2186);  }
 unsafe extern "C" fn s2187(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(2187); crate::trace::text(0) }
-unsafe extern "C" fn s2188(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(2188); crate::trace::text(0) }
-unsafe extern "C" fn s2189(_a0: usize) -> S_Sandbox_InteropData { hit(2189); crate::trace::text(0) }
+unsafe extern "C" fn s2188(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(2188); unsafe { crate::impls::MeshGlue_SerializeMeshData(_a0, _a1) } }
+unsafe extern "C" fn s2189(_a0: usize) -> S_Sandbox_InteropData { hit(2189); unsafe { crate::impls::MeshGlue_SerializeModelData(_a0) } }
 unsafe extern "C" fn s2190(_a0: usize) -> S_Sandbox_InteropData { hit(2190); crate::trace::text(0) }
 unsafe extern "C" fn s2191(_a0: usize) -> S_Sandbox_InteropData { hit(2191); crate::trace::text(0) }
 unsafe extern "C" fn s2192(_a0: usize) -> S_Sandbox_InteropData { hit(2192); crate::trace::text(0) }
@@ -3614,7 +3614,7 @@ unsafe extern "C" fn s2225(_a0: usize, _a1: i32) -> i32 { hit(2225); unsafe { co
 unsafe extern "C" fn s2226(_a0: usize, _a1: i32, _a2: i32) -> u32 { hit(2226); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2227(_a0: usize, _a1: i32, _a2: i32) -> i32 { hit(2227); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2228(_a0: usize, _a1: i32, _a2: i32) -> i32 { hit(2228); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2229(_a0: usize, _a1: i32) -> usize { hit(2229); crate::trace::object(2229) }
+unsafe extern "C" fn s2229(_a0: usize, _a1: i32) -> usize { hit(2229); unsafe { crate::impls::RsrcRdrGl_LoadKV3(_a0, _a1) } }
 unsafe extern "C" fn s2230(_a0: usize, _a1: i32, _a2: i32) -> i32 { hit(2230); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2231(_a0: usize, _a1: i32, _a2: i32) -> f32 { hit(2231); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2232(_a0: usize, _a1: i32, _a2: usize, _a3: i32) -> i32 { hit(2232); unsafe { core::mem::zeroed() } }

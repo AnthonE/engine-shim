@@ -409,6 +409,28 @@ mod tests {
         assert_eq!(lock(vb, 64, 4 * 64), 0, "past its end");
     }
 
+    /// What Borealis asks of a model built at runtime (VmdlWriter), read back.
+    #[test]
+    fn a_built_model_says_its_blocks() {
+        use crate::assets::kv3;
+        let mesh = new_mesh(0, TRIANGLES, "terrain");
+        with_mesh(mesh, |m| { m.index_range = (0, 6); m.vertex_range = (0, 4); m.bounds = Some(([-1.0, 0.0, 0.0], [1.0, 2.0, 3.0])); });
+        let builder = crate::models::make(crate::models::Obj::Builder { physics: 0 });
+        crate::models::draft(builder, |d| d.meshes.push((mesh, 1, 1)));
+        let model = crate::models::build(builder);
+        let back = |v: Option<kv3::Value>| kv3::read(&kv3::write(&v.unwrap()).unwrap()).unwrap();
+        // made longer after its model was built: what's said is what it is now
+        with_mesh(mesh, |m| m.index_range = (0, 12));
+        let data = back(crate::models::mesh_data(model, 0));
+        let object = &data.get("m_sceneObjects").unwrap().as_array()[0];
+        assert_eq!(object.get("m_vMaxBounds").unwrap().floats(), [1.0, 2.0, 3.0]);
+        let draw = &object.get("m_drawCalls").unwrap().as_array()[0];
+        assert_eq!((draw.get("m_nPrimitiveType").unwrap().as_str(), draw.i64("m_nIndexCount"), draw.i64("m_nVertexCount")), (Some("RENDER_PRIM_TRIANGLES"), 12, 4));
+        let whole = back(crate::models::model_data(model));
+        assert_eq!((whole.get("m_refMeshes").unwrap().as_array().len(), whole.get("m_refMeshGroupMasks").unwrap().as_array()[0].as_i64()), (1, Some(1)));
+        assert!(crate::models::mesh_data(model, 1).is_none());
+    }
+
     #[test]
     fn draw_calls_strips_and_no_indices() {
         let l = mesh_vertex();
