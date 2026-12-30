@@ -324,6 +324,9 @@ mod tests {
         set("EndCap", Val::Int(end));
         set("TessellationLevel", Val::Int(1));
         set("RoundedCapSegments", Val::Int(8));
+        // one camera for all: a test at a time
+        static ONE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = ONE.lock().unwrap_or_else(|e| e.into_inner());
         crate::sprites::set_eye(Some(crate::sprites::Eye { position: camera, forward: [1.0, 0.0, 0.0], right: [0.0, -1.0, 0.0], up: [0.0, 0.0, 1.0], angles: [0.0; 3] }));
         dispatch(a);
         crate::sprites::set_eye(None);
