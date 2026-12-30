@@ -182,7 +182,7 @@ sealed class Models
 	}
 
 	/// <summary>A name as models know it: without its namespace, and with nothing a name can't have.</summary>
-	static string Plain( string name ) => string.Concat( name[(name.LastIndexOf( ':' ) + 1)..].Select( c => char.IsLetterOrDigit( c ) ? c : '_' ) );
+	internal static string Plain( string name ) => string.Concat( name[(name.LastIndexOf( ':' ) + 1)..].Select( c => char.IsLetterOrDigit( c ) ? c : '_' ) );
 
 	/// <summary>
 	/// The material a mesh file's stands for: the one its name is mapped to, else the one named as its image is
@@ -219,7 +219,7 @@ sealed class Models
 	/// A file's space to a model's: what it calls front is x, right y and up z. Its units are taken as they are (inches,
 	/// whatever the file says).
 	/// </summary>
-	static Matrix Axes( MeshFile f )
+	internal static Matrix Axes( MeshFile f )
 	{
 		static Vector3 Axis( int a ) => (a / 2 == 0 ? Vector3.UnitX : a / 2 == 1 ? Vector3.UnitY : Vector3.UnitZ) * (a % 2 == 0 ? 1 : -1);
 		var (x, y, z) = (Axis( f.Front ), Axis( f.Right ), Axis( f.Up ));

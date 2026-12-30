@@ -141,4 +141,63 @@ unsigned char *shim_mesh_read( const char *path, int *length, char *error, int e
 	return o.at;
 }
 
+/// A file's bones, and where each is in every frame of one of its takes (-1, or one it hasn't: as the file stands, one
+/// frame): its axes, how many a second, how many frames,
+/// the bones, then a matrix a bone a frame.
+unsigned char *shim_animation_read( const char *path, int take, int *length, char *error, int error_size )
+{
+	ufbx_load_opts opts = { 0 };
+	opts.ignore_geometry = true;
+	opts.ignore_embedded = true;
+	ufbx_error e;
+	ufbx_scene *s = ufbx_load_file( path, &opts, &e );
+	if ( !s )
+	{
+		snprintf( error, error_size, "%s%s%s", e.description.data, e.info_length ? ": " : "", e.info );
+		return NULL;
+	}
+	const ufbx_anim_stack *stack = take >= 0 && (size_t)take < s->anim_stacks.count ? s->anim_stacks.data[take] : NULL;
+	double fps = s->settings.frames_per_second > 0 ? s->settings.frames_per_second : 30;
+	int frames = stack ? (int)((stack->time_end - stack->time_begin) * fps + 0.5) + 1 : 1;
+	if ( frames > 100000 ) frames = 100000;
+
+	out o = { 0 };
+	i32( &o, s->settings.axes.up );
+	i32( &o, s->settings.axes.front );
+	i32( &o, s->settings.axes.right );
+	f32( &o, fps );
+	i32( &o, frames );
+	// the nearest bone above each: what's between moves it, but isn't one
+	int *index = malloc( sizeof( int ) * (s->nodes.count + 1) );
+	int bones = 0;
+	for ( size_t i = 0; i < s->nodes.count; i++ ) index[i] = s->nodes.data[i]->bone ? bones++ : -1;
+	i32( &o, bones );
+	for ( size_t i = 0; i < s->nodes.count; i++ )
+	{
+		const ufbx_node *n = s->nodes.data[i], *p = n->parent;
+		if ( index[i] < 0 ) continue;
+		while ( p && !p->bone ) p = p->parent;
+		str( &o, n->name );
+		i32( &o, p ? index[p->typed_id] : -1 );
+	}
+	free( index );
+	ufbx_evaluate_opts with = { 0 };
+	for ( int f = 0; f < frames; f++ )
+	{
+		ufbx_scene *at = stack ? ufbx_evaluate_scene( s, stack->anim, stack->time_begin + f / fps, &with, &e ) : s;
+		if ( !at )
+		{
+			snprintf( error, error_size, "frame %d: %s", f, e.description.data );
+			free( o.at );
+			ufbx_free_scene( s );
+			return NULL;
+		}
+		for ( size_t i = 0; i < at->nodes.count; i++ ) if ( at->nodes.data[i]->bone ) mat( &o, &at->nodes.data[i]->node_to_world );
+		if ( at != s ) ufbx_free_scene( at );
+	}
+	ufbx_free_scene( s );
+	*length = (int)o.len;
+	return o.at;
+}
+
 void shim_mesh_free( unsigned char *p ) { free( p ); }

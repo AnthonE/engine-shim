@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet build -p:Sbox=<sbox-public>: s&box's own graph compiler, out of its editor's source, against its managed
+       engine as built by tools/setup.sh -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>shimgraph</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Sbox Condition="'$(Sbox)' == ''">../../../sbox-public</Sbox>
+    <Managed>$(Sbox)/game/bin/managed</Managed>
+    <Editor>$(Sbox)/game/editor/AnimGraph/Code</Editor>
+    <NoWarn>$(NoWarn);MSB3277;CS0618;CS0612;CS0649;CS0067</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- the graph's data, its nodes, and what little of the editor those name -->
+    <Compile Include="$(Editor)/Core/**/*.cs;$(Editor)/Nodes/**/*.cs;$(Editor)/Assembly.cs;$(Editor)/Editors/ClipEventTypes.cs;$(Editor)/Graph/GraphColors.cs;$(Editor)/Graph/PoseDebug.cs;$(Editor)/Graph/DebugPreview.cs;$(Editor)/Graph/ValueDebug.cs" />
+    <Reference Include="$(Managed)/Sandbox.*.dll" Exclude="$(Managed)/Sandbox.Generator.dll" Private="false" />
+  </ItemGroup>
+</Project>

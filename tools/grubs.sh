@@ -11,8 +11,7 @@
 #   SBOX=../sbox-public sh spike.sh 600 +shimgame $PWD/../grubs/.sbproj +shimhost
 # Given a folder too (sh tools/grubs.sh ../grubs ../content-grubs), its content
 # is fetched there from its package on sbox.game instead (its creator's, under
-# their terms, never committed here; its animations are only there), and
-# ENGINE2_CONTENT says where to look.
+# their terms, never committed here), and ENGINE2_CONTENT says where to look.
 # SHIMWATCH=0 leaves the watcher out: the lobby waits for a host.
 set -e
 dir=${1:?a Grubs checkout}; content=$2
@@ -25,6 +24,7 @@ done
 if [ -z "$content" ]; then
 	sbox=$(cd "${SBOX:-$here/../../sbox-public}" && pwd); assets=$(cd "$dir/Assets" && pwd)
 	dotnet "$here/content/bin/Release/net11.0/shimcontent.dll" "$sbox" "$assets" . | grep -v 'default colour instead' || true
+	ENGINE2_TRACE=/dev/null dotnet "$here/graphs/bin/Release/net11.0/shimgraph.dll" "$sbox" "$assets" . | tail -n 1
 	(cd "$sbox/game" && ./bin/managed/ShaderCompiler -slang -assets "$assets" | tail -n 1)
 elif [ ! -d "$content/models" ]; then
 	sh "$here/package.sh" apetavern.grubs "$content" '(_c|\.vpk)$'

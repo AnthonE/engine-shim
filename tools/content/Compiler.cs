@@ -11,7 +11,7 @@ static class Compiler
 		foreach ( var w in wanted )
 		{
 			var at = Path.Combine( root, w );
-			if ( Directory.Exists( at ) ) files.AddRange( Directory.EnumerateFiles( at, "*", SearchOption.AllDirectories ).Where( f => f.EndsWith( ".vmat" ) || f.EndsWith( ".vmdl" ) ) );
+			if ( Directory.Exists( at ) ) files.AddRange( Directory.EnumerateFiles( at, "*", SearchOption.AllDirectories ).Where( f => Path.GetExtension( f ) is ".vmat" or ".vmdl" or ".skel" or ".anim" ) );
 			else if ( File.Exists( at ) ) files.Add( at );
 			else Console.WriteLine( $"{w}: not there" );
 		}
@@ -37,11 +37,20 @@ static class Compiler
 			string why;
 			try
 			{
-				why = file.EndsWith( ".vmdl" ) ? Model( file, path, also, roots ) : Material( file, path, roots );
+				why = Path.GetExtension( file ) switch
+				{
+					".vmdl" => Model( file, path, also, roots ),
+					".skel" or ".anim" => Animation( file, path, roots ),
+					_ => Material( file, path, roots ),
+				};
 			}
 			catch ( Exception e ) when ( e is FormatException or IOException or InvalidDataException or ArgumentException or KeyNotFoundException )
 			{
 				why = e.Message;
+			}
+			catch ( Exception e ) when ( e is DllNotFoundException or EntryPointNotFoundException )
+			{
+				why = "no libshimmesh.so beside this, or an old one (tools/client.sh builds it)";
 			}
 			if ( why is null ) { Interlocked.Increment( ref made ); return; }
 			Interlocked.Increment( ref refused );
@@ -52,16 +61,21 @@ static class Compiler
 	static string Model( string file, string path, Action<string> also, string[] roots )
 	{
 		var model = new Models( path.ToLowerInvariant(), f => Find( roots, f ), ( _, name ) => NamedMaterial( roots, path, name ) );
-		try
-		{
-			File.WriteAllBytes( Compiled( roots[0], path ), model.Compile( File.ReadAllText( file ) ) );
-		}
-		catch ( DllNotFoundException )
-		{
-			return "no libshimmesh.so beside this (tools/client.sh builds it)";
-		}
+		File.WriteAllBytes( Compiled( roots[0], path ), model.Compile( File.ReadAllText( file ) ) );
 		if ( model.LeftOut.Count > 0 ) Console.WriteLine( $"{path}: without {string.Join( ", ", model.LeftOut )}" );
 		foreach ( var m in model.Materials ) if ( Find( roots[..1], m ) is { } at ) also( at );
+		return null;
+	}
+
+	/// <summary>A skeleton or a clip of AnimGraph 2's.</summary>
+	static string Animation( string file, string path, string[] roots )
+	{
+		if ( Kv3.Parse( File.ReadAllText( file ) ) is not Kv3.Table t ) return "not a table";
+		var (data, leftOut) = Animations.Compile( t, f => Find( roots, f ) );
+		var resource = new Resource( 0 );
+		resource.Add( "DATA", Kv3.Write( data ) );
+		File.WriteAllBytes( Compiled( roots[0], path ), resource.ToArray() );
+		if ( leftOut.Count > 0 ) Console.WriteLine( $"{path}: without {string.Join( ", ", leftOut )}" );
 		return null;
 	}
 

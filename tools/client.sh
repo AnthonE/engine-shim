@@ -14,7 +14,9 @@
 #   images and no mesh files, so its materials are plain colours.
 # A game's own content, its models of mesh files too, and its shaders:
 #   dotnet tools/content/bin/Release/net11.0/shimcontent.dll <sbox-public> <game>/Assets .
+#   dotnet tools/graphs/bin/Release/net11.0/shimgraph.dll <sbox-public> <game>/Assets .
 #   (cd <sbox-public>/game && ./bin/managed/ShaderCompiler -slang -assets <game>/Assets)
+# (tools/graphs: animation graphs, by s&box's own compiler for them, MIT.)
 # Run after tools/setup.sh, from the repository's root. Wants a C++ compiler,
 # python3 and unzip.
 #   sh tools/client.sh [sbox-public dir]
@@ -48,6 +50,10 @@ dotnet build "$SBOX/engine/Tools/ShaderCompiler/ShaderCompiler.csproj" -c Releas
 (cd "$SBOX/game" && ./bin/managed/ShaderCompiler -slang)
 # what it can't make (its mesh file isn't there, a sky's cubemap) it lists
 dotnet build "$ROOT/tools/content" -c Release -v q -p:Sbox="$SBOX"
+# the graph compiler builds graphs through the engine, so it wants ours there (spike.sh puts it there each run)
+cargo build --release -q -p engine2 --lib
+cp target/release/libengine2.so "$natives/"
+dotnet build "$ROOT/tools/graphs" -c Release -v q -p:Sbox="$SBOX"
 tool=$ROOT/tools/content/bin/Release/net11.0
 if [ ! -e "$tool/libshimmesh.so" ] || [ "$ROOT/tools/content/mesh.c" -nt "$tool/libshimmesh.so" ]; then
 	t=$(mktemp -d)

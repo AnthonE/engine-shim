@@ -3,3 +3,5 @@ gen/bin/
 gen/obj/
 tools/content/bin/
 tools/content/obj/
+tools/graphs/bin/
+tools/graphs/obj/

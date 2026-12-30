@@ -1,10 +1,10 @@
 // Compiles what s&box's compiled content is made from, as far as its open code and this go: materials (sbox-public's own
-// MaterialCompile), the textures their shaders make of their images, and models that are only primitives. Each beside its
-// source as <name>_c, for Borealis and engine2 to read.
+// MaterialCompile), the textures their shaders make of their images, models, and AnimGraph 2's skeletons and clips. Each
+// beside its source as <name>_c, for Borealis and engine2 to read.
 //
 //   shimcontent <sbox-public> <root folder> <path or folder under it>...
 //
-// Not here: models from mesh files, animations, cubemaps (a sky's), and an image s&box's own Bitmap doesn't read.
+// Not here: animation graphs (tools/graphs), cubemaps (a sky's), and an image s&box's own Bitmap doesn't read.
 using System.Reflection;
 using System.Runtime.Loader;
 
