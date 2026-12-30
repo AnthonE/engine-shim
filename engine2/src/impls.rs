@@ -5,7 +5,7 @@
 #![allow(non_snake_case)]
 
 use std::ffi::{CStr, CString};
-use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicI32, AtomicU32, Ordering};
 use std::sync::Mutex;
 
 /// A string for managed to read: native keeps it (leaked, as the engine's
@@ -95,9 +95,10 @@ pub unsafe fn global_SourceEngineFrame(_app_system: usize, _time: f64, _previous
     if EXIT_MAIN_LOOP.load(Ordering::Relaxed) { return 0; }
     crate::trace::mark("managed");
     crate::elo::TICK.fetch_add(1, Ordering::Relaxed);
-    // a client with a window: its output, as native's frame asks for it
-    // (EngineLoop.OnClientOutput: every view drawn to its swap chain), then shown
-    if win::window_of_swap_chain(MAIN_SWAP_CHAIN.load(Ordering::Relaxed) as usize) != 0 {
+    // everything but a server and a headless player draws: native's frame asks for
+    // it (EngineLoop.OnClientOutput: the game's cameras, on Borealis), then for it
+    // to be shown. How fast is managed's to say (its FrameRateLimit, or the display)
+    if unsafe { CMtrlSystm2ppSys_IsConsoleApp(0) } == 0 {
         for (slot, stage) in [(crate::slots::M_Sandbox_EngineLoop_OnClientOutput, "output after"), (crate::slots::M_SandboxEngine_GameWindow_Present, "present")] {
             let f = crate::managed(slot);
             if f != 0 {
@@ -106,10 +107,6 @@ pub unsafe fn global_SourceEngineFrame(_app_system: usize, _time: f64, _previous
             }
             crate::trace::mark(stage);
         }
-        // a frame shown is paced by the display; one that wasn't (a minimized
-        // window), as a server's is
-        if !win::take_presented() { pace_60hz(); }
-        crate::trace::mark("pacing");
         crate::trace::frame_done();
         return 1;
     }
@@ -124,9 +121,6 @@ fn pace_60hz() {
     if let Some(rest) = last.and_then(|l| std::time::Duration::from_micros(16_667).checked_sub(l.elapsed())) { std::thread::sleep(rest) }
     *last = Some(std::time::Instant::now());
 }
-
-/// The swap chain the scene system draws its main views to (SetMainSwapChain).
-static MAIN_SWAP_CHAIN: AtomicU64 = AtomicU64::new(0);
 
 // ---- images
 

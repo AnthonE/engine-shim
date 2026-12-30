@@ -188,6 +188,19 @@ index 53c830024..b0ee0950e 100644
  		ConnectionInfo = new( this );
  
  		log = new( $"NetworkSystem/{debugName}" );
+diff --git a/engine/Sandbox.Engine/Systems/Render/Graphics.Hooks.cs b/engine/Sandbox.Engine/Systems/Render/Graphics.Hooks.cs
+index bea9eb1a1..36c3a37dc 100644
+--- a/engine/Sandbox.Engine/Systems/Render/Graphics.Hooks.cs
++++ b/engine/Sandbox.Engine/Systems/Render/Graphics.Hooks.cs
+@@ -42,7 +42,7 @@ public static partial class Graphics
+ 			return;
+ 
+ 		using var _ = GlobalContext.MenuScope();
+-		GlobalContext.Current.UISystem.Render();
++		GlobalContext.Current.UISystem?.Render(); // engine-shim: no menu, no UI of its
+ 	}
+ 
+ }
 diff --git a/engine/Sandbox.GameInstance/GameInstance.cs b/engine/Sandbox.GameInstance/GameInstance.cs
 index 3e26f66b6..bd7c5a707 100644
 --- a/engine/Sandbox.GameInstance/GameInstance.cs

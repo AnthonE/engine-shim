@@ -1,3 +1,5 @@
 target/
 gen/bin/
 gen/obj/
+tools/content/bin/
+tools/content/obj/

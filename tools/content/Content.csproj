@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- dotnet build -p:Sbox=<sbox-public>: against its managed engine, as built by tools/setup.sh -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>shimcontent</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Sbox Condition="'$(Sbox)' == ''">../../../sbox-public</Sbox>
+    <Managed>$(Sbox)/game/bin/managed</Managed>
+    <NoWarn>MSB3277</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Borealis.Slang"><HintPath>$(Managed)/Borealis.Slang.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Borealis.Shaders"><HintPath>$(Managed)/Borealis.Shaders.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sandbox.Graphics"><HintPath>$(Managed)/Sandbox.Graphics.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Sandbox.System"><HintPath>$(Managed)/Sandbox.System.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
