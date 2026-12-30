@@ -1,7 +1,7 @@
 #!/bin/sh
 # Ape Tavern's Grubs (github.com/apetavern/grubs, MIT) made ready to host
-# here: its two asset folders made one (Assets/ and assets/ are one folder
-# on Windows, two on Linux), its compiled content fetched from its package
+# here: its two asset folders made one, and its two of code (Assets/ and
+# assets/ are one folder on Windows, two on Linux), its compiled content fetched from its package
 # on sbox.game (models, materials, textures: its creator's, under their
 # terms, never committed here), its JSON resources compiled, and
 # tools/grubs/ShimWatch.cs in its startup scene, which starts a match once
@@ -15,7 +15,10 @@ set -e
 dir=${1:?a Grubs checkout}; content=${2:?a folder for its compiled content}
 here=$(cd "$(dirname "$0")" && pwd)
 watch=${SHIMWATCH:-1}
-[ -d "$dir/assets" ] && cp -R -n "$dir/assets/." "$dir/Assets/" 2>/dev/null
+for two in "assets Assets" "code Code"; do
+	set -- $two
+	[ -d "$dir/$1" ] && cp -R -n "$dir/$1/." "$dir/$2/" 2>/dev/null
+done
 [ -d "$content/models" ] || {
 	sh "$here/package.sh" apetavern.grubs "$content" '(_c|\.vpk)$'
 	sh "$here/package.sh" apetavern.gr_beach "$content" '(_c|\.vpk)$'

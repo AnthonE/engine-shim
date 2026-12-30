@@ -52,6 +52,13 @@ const CLOSE: u8 = 4;
 pub const MAX_FRAME: usize = 64 * 1024 * 1024;
 /// k_nSteamNetworkingSend_Reliable
 pub const SEND_RELIABLE: i32 = 8;
+/// Managed's NetFlags.Reliable (Unreliable is 1, and its 8 is DiscardOnDelay).
+const NET_FLAGS_RELIABLE: i64 = 2;
+
+/// A message's NetFlags, as it's sent: reliably and in order, or not.
+pub fn send_flags(net_flags: i64) -> i32 {
+    if net_flags & NET_FLAGS_RELIABLE != 0 { SEND_RELIABLE } else { 0 }
+}
 
 /// NETCODE.md §2.2: the server keeps connections alive; a silent one ends.
 const KEEP_ALIVE: Duration = Duration::from_secs(10);
@@ -970,6 +977,15 @@ mod tests {
     fn only_loopback_goes_unchecked() {
         for a in ["127.0.0.1:27015", "localhost:27015", "[::1]:27015", "127.4.5.6:1"] { assert!(loopback(a), "{a}"); }
         for a in ["10.0.0.2:27015", "shard.example:27015", "[2001:db8::1]:27015", "localhost.evil.example:1"] { assert!(!loopback(a), "{a}"); }
+    }
+
+    #[test]
+    fn what_managed_calls_reliable_is() {
+        let (unreliable, reliable, immediate, discard) = (1, 2, 4, 8);
+        assert_eq!(send_flags(reliable), SEND_RELIABLE);
+        assert_eq!(send_flags(reliable | immediate), SEND_RELIABLE);
+        assert_eq!(send_flags(unreliable), 0);
+        assert_eq!(send_flags(unreliable | immediate | discard), 0);
     }
 
     #[test]

@@ -809,7 +809,7 @@ pub unsafe fn StmNtwrkng_Sockets_DropConnection(conn: Conn, reason: i32, text: u
 /// A message to send, managed's bytes copied into it.
 pub unsafe fn StmNtwrkng_Utils_AllocateMessage(conn: Conn, payload: Data, flags: i64) -> usize {
     let bytes = if payload.f_data == 0 || payload.f_byteLength <= 0 { Vec::new() } else { unsafe { core::slice::from_raw_parts(payload.f_data as *const u8, payload.f_byteLength as usize) }.to_vec() };
-    net::message(conn.f_Id, flags as i32, 0, bytes) as usize
+    net::message(conn.f_Id, net::send_flags(flags), 0, bytes) as usize
 }
 /// A message's bytes, their number, its connection and who it is from.
 pub unsafe fn StmNtwrkng_Messages_GetMessageData(message: usize, size: usize, conn: usize, from: usize) -> usize {

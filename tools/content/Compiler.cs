@@ -19,25 +19,34 @@ static class Compiler
 		// the root's own files first, then the engine's
 		string[] roots = [root, Path.Combine( game, "core" )];
 		var (made, refused) = (0, 0);
-		var queue = new Queue<string>( files );
-		var seen = new HashSet<string>( files );
-		while ( queue.TryDequeue( out var file ) )
+		var seen = new System.Collections.Concurrent.ConcurrentDictionary<string, bool>( files.Select( f => KeyValuePair.Create( f, true ) ) );
+		foreach ( var r in roots ) Files( r ); // listed before what's made here is among them
+		// every file, then the materials those turned out to wear
+		for ( var wave = seen.Keys.Order().ToList(); wave.Count > 0; )
+		{
+			var next = new System.Collections.Concurrent.ConcurrentQueue<string>();
+			Parallel.ForEach( wave, new ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, file => One( file, f => { if ( seen.TryAdd( f, true ) ) next.Enqueue( f ); } ) );
+			wave = next.Order().ToList();
+		}
+		Console.WriteLine( $"{made} compiled, {refused} not" );
+		return refused == 0 ? 0 : 1;
+
+		void One( string file, Action<string> also )
 		{
 			var path = Path.GetRelativePath( root, file ).Replace( '\\', '/' );
 			string why;
 			try
 			{
-				why = file.EndsWith( ".vmdl" ) ? Model( file, path, f => { if ( File.Exists( f ) && seen.Add( f ) ) queue.Enqueue( f ); }, roots ) : Material( file, path, roots );
+				why = file.EndsWith( ".vmdl" ) ? Model( file, path, also, roots ) : Material( file, path, roots );
 			}
 			catch ( Exception e ) when ( e is FormatException or IOException or InvalidDataException or ArgumentException or KeyNotFoundException )
 			{
 				why = e.Message;
 			}
-			if ( why is null ) made++;
-			else { refused++; Console.WriteLine( $"{path}: not compiled: {why}" ); }
+			if ( why is null ) { Interlocked.Increment( ref made ); return; }
+			Interlocked.Increment( ref refused );
+			Console.WriteLine( $"{path}: not compiled: {why}" );
 		}
-		Console.WriteLine( $"{made} compiled, {refused} not" );
-		return refused == 0 ? 0 : 1;
 	}
 
 	static string Model( string file, string path, Action<string> also, string[] roots )
@@ -85,6 +94,8 @@ static class Compiler
 	}
 
 	static readonly Dictionary<string, PassModule> modules = new();
+	// textures made this run: a name has its definition's hash in it, so the same name is the same texture
+	static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> generatedNow = new();
 
 	static string Material( string file, string path, string[] roots )
 	{
@@ -94,7 +105,8 @@ static class Compiler
 		if ( MaterialCompile.ShaderName( material.Shader ) is not { } named ) return $"it names no shader (\"{material.Shader}\")";
 		var shader = ShaderAliases.Resolve( named );
 		if ( Find( shader ) is not { } source ) return $"no shader {shader}";
-		if ( !modules.TryGetValue( source, out var module ) )
+		PassModule module;
+		lock ( modules ) if ( !modules.TryGetValue( source, out module ) )
 			modules[source] = module = PassModule.FromText( source, File.ReadAllText( source ), roots.SelectMany( r => new[] { Path.Combine( r, "shaders" ), r } ).ToList() );
 		var inputs = MaterialInputs.Read( module, material.Features );
 		var compiled = MaterialCompile.Compile( material, path, shader, inputs, f => Find( f ) is not null );
@@ -104,8 +116,10 @@ static class Compiler
 		foreach ( var generated in compiled.Generated )
 		{
 			var to = Compiled( roots[0], generated.Path );
+			if ( generatedNow.ContainsKey( to ) ) continue;
 			var name = compiled.Variables.First( v => v.Path == generated.Path ).Name;
 			if ( textures.Make( inputs.Textures.First( t => t.Name == name ), inputs, material, out var refused ) is not { } bytes ) return $"{name}: {refused}";
+			if ( !generatedNow.TryAdd( to, true ) ) continue; // another material's, made meanwhile
 			File.WriteAllBytes( to, bytes );
 		}
 		foreach ( var missing in textures.Missing ) Console.WriteLine( $"{path}: {missing} isn't there or doesn't decode: its default colour instead" );
