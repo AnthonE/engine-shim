@@ -83,422 +83,150 @@ pub const M_Sandbox_VideoPlayer_OnPlanesInternal: usize = 72;
 pub const M_Sandbox_VideoPlayer_OnFinishedInternal: usize = 73;
 pub const M_Sandbox_VideoPlayer_OnRepeatedInternal: usize = 74;
 
-pub const PROP__CAimIKNode_Definition_m_childNodeIdx: u32 = 1;
-pub const PROP__CAimIKNode_Definition_m_targetNodeIdx: u32 = 2;
-pub const PROP__CnmtnPsNd_Definition_m_dataSlotIdx: u32 = 3;
-pub const PROP__CnmtnPsNd_Definition_m_poseTimeValueNodeIdx: u32 = 4;
-pub const PROP__CnmtnPsNd_Definition_m_useFramesAsInput: u32 = 5;
-pub const PROP__CnmtnPsNd_Definition_m_userSpecifiedTime: u32 = 6;
-pub const PROP__CAttachment_m_nInfluences: u32 = 7;
-pub const PROP__CAttachment_m_bIgnoreRotation: u32 = 8;
-pub const PROP__CBlend1DNode_Definition_m_allowLooping: u32 = 9;
-pub const PROP__CBlend1DNode_Definition_m_parameterValueNodeIdx: u32 = 10;
-pub const PROP__CBlend2DNode_Definition_m_allowLooping: u32 = 11;
-pub const PROP__CBlend2DNode_Definition_m_inputParameterNodeIdx0: u32 = 12;
-pub const PROP__CBlend2DNode_Definition_m_inputParameterNodeIdx1: u32 = 13;
-pub const PROP__CBnMskBlndNd_Definition_m_blendWeightValueNodeIdx: u32 = 14;
-pub const PROP__CBnMskBlndNd_Definition_m_sourceMaskNodeIdx: u32 = 15;
-pub const PROP__CBnMskBlndNd_Definition_m_targetMaskNodeIdx: u32 = 16;
-pub const PROP__CBnMskSlctrNd_Definition_m_blendTime: u32 = 17;
-pub const PROP__CBnMskSlctrNd_Definition_m_defaultMaskNodeIdx: u32 = 18;
-pub const PROP__CBnMskSlctrNd_Definition_m_parameterValueNodeIdx: u32 = 19;
-pub const PROP__CBnMskSlctrNd_Definition_m_switchDynamically: u32 = 20;
-pub const PROP__CBnMskSwtchNd_Definition_m_blendTime: u32 = 21;
-pub const PROP__CBnMskSwtchNd_Definition_m_falseMaskNodeIdx: u32 = 22;
-pub const PROP__CBnMskSwtchNd_Definition_m_switchDynamically: u32 = 23;
-pub const PROP__CBnMskSwtchNd_Definition_m_switchValueNodeIdx: u32 = 24;
-pub const PROP__CBnMskSwtchNd_Definition_m_trueMaskNodeIdx: u32 = 25;
-pub const PROP__CCachedBoolNode_Definition_m_cacheOnInit: u32 = 26;
-pub const PROP__CCachedBoolNode_Definition_m_sourceNodeIdx: u32 = 27;
-pub const PROP__CCachedFloatNode_Definition_m_cacheOnInit: u32 = 28;
-pub const PROP__CCachedFloatNode_Definition_m_sourceNodeIdx: u32 = 29;
-pub const PROP__CCachedIDNode_Definition_m_cacheOnInit: u32 = 30;
-pub const PROP__CCachedIDNode_Definition_m_sourceNodeIdx: u32 = 31;
-pub const PROP__CCchdTrgtNd_Definition_m_cacheOnInit: u32 = 32;
-pub const PROP__CCchdTrgtNd_Definition_m_sourceNodeIdx: u32 = 33;
-pub const PROP__CCchdVctrNd_Definition_m_cacheOnInit: u32 = 34;
-pub const PROP__CCchdVctrNd_Definition_m_sourceNodeIdx: u32 = 35;
-pub const PROP__CClipNode_Definition_m_allowLooping: u32 = 36;
-pub const PROP__CClipNode_Definition_m_dataSlotIdx: u32 = 37;
-pub const PROP__CClipNode_Definition_m_playInReverseValueNodeIdx: u32 = 38;
-pub const PROP__CClipNode_Definition_m_resetTimeValueNodeIdx: u32 = 39;
-pub const PROP__CClipNode_Definition_m_sampleRootMotion: u32 = 40;
-pub const PROP__CClipNode_Definition_m_speedMultiplier: u32 = 41;
-pub const PROP__CClipNode_Definition_m_startSyncEventOffset: u32 = 42;
-pub const PROP__CConstBoolNode_Definition_m_value: u32 = 43;
-pub const PROP__CConstFloatNode_Definition_m_value: u32 = 44;
-pub const PROP__CConstTargetNode_Definition_m_isBoneTarget: u32 = 45;
-pub const PROP__CConstTargetNode_Definition_m_isSet: u32 = 46;
-pub const PROP__CConstTargetNode_Definition_m_rotation: u32 = 47;
-pub const PROP__CConstTargetNode_Definition_m_translation: u32 = 48;
-pub const PROP__CConstVectorNode_Definition_m_value: u32 = 49;
-pub const PROP__CCntrlPrmtrBlNd_Definition_m_defaultValue: u32 = 50;
-pub const PROP__CCntrlPrmtrFltNd_Definition_m_defaultValue: u32 = 51;
-pub const PROP__CCntrlPrmtrVctrN_Definition_m_defaultValue: u32 = 52;
-pub const PROP__CCrrntSyncvntDNd_Definition_m_sourceStateNodeIdx: u32 = 53;
-pub const PROP__CCrrntSyncvntNd_Definition_m_sourceStateNodeIdx: u32 = 54;
-pub const PROP__CDrtnSclNd_Definition_m_childNodeIdx: u32 = 55;
-pub const PROP__CDrtnSclNd_Definition_m_defaultInputValue: u32 = 56;
-pub const PROP__CDrtnSclNd_Definition_m_inputValueNodeIdx: u32 = 57;
-pub const PROP__CFxdWghtBnMskNd_Definition_m_boneWeight: u32 = 58;
-pub const PROP__CFltnglMthNd_Definition_m_inputValueNodeIdx: u32 = 59;
-pub const PROP__CFloatClampNode_Definition_m_clampMax: u32 = 60;
-pub const PROP__CFloatClampNode_Definition_m_clampMin: u32 = 61;
-pub const PROP__CFloatClampNode_Definition_m_inputValueNodeIdx: u32 = 62;
-pub const PROP__CFltCmprsnNd_Definition_m_comparandValueNodeIdx: u32 = 63;
-pub const PROP__CFltCmprsnNd_Definition_m_comparisonValue: u32 = 64;
-pub const PROP__CFltCmprsnNd_Definition_m_epsilon: u32 = 65;
-pub const PROP__CFltCmprsnNd_Definition_m_inputValueNodeIdx: u32 = 66;
-pub const PROP__CFltCrvvntNd_Definition_m_defaultValue: u32 = 67;
-pub const PROP__CFltCrvvntNd_Definition_m_defaultValueNodeIdx: u32 = 68;
-pub const PROP__CFloatCurveNode_Definition_m_inputValueNodeIdx: u32 = 69;
-pub const PROP__CFloatEaseNode_Definition_m_easeTime: u32 = 70;
-pub const PROP__CFloatEaseNode_Definition_m_inputValueNodeIdx: u32 = 71;
-pub const PROP__CFloatEaseNode_Definition_m_startValue: u32 = 72;
-pub const PROP__CFloatEaseNode_Definition_m_useStartValue: u32 = 73;
-pub const PROP__CFloatMathNode_Definition_m_inputValueNodeIdxA: u32 = 74;
-pub const PROP__CFloatMathNode_Definition_m_inputValueNodeIdxB: u32 = 75;
-pub const PROP__CFloatMathNode_Definition_m_returnAbsoluteResult: u32 = 76;
-pub const PROP__CFloatMathNode_Definition_m_returnNegatedResult: u32 = 77;
-pub const PROP__CFloatMathNode_Definition_m_valueB: u32 = 78;
-pub const PROP__CFloatRandomNode_Definition_m_max: u32 = 79;
-pub const PROP__CFloatRandomNode_Definition_m_min: u32 = 80;
-pub const PROP__CFltRngCmprsnNd_Definition_m_inputValueNodeIdx: u32 = 81;
-pub const PROP__CFltRngCmprsnNd_Definition_m_isInclusiveCheck: u32 = 82;
-pub const PROP__CFltRngCmprsnNd_Definition_m_rangeMax: u32 = 83;
-pub const PROP__CFltRngCmprsnNd_Definition_m_rangeMin: u32 = 84;
-pub const PROP__CFloatRemapNode_Definition_m_inputRangeMax: u32 = 85;
-pub const PROP__CFloatRemapNode_Definition_m_inputRangeMin: u32 = 86;
-pub const PROP__CFloatRemapNode_Definition_m_inputValueNodeIdx: u32 = 87;
-pub const PROP__CFloatRemapNode_Definition_m_outputRangeMax: u32 = 88;
-pub const PROP__CFloatRemapNode_Definition_m_outputRangeMin: u32 = 89;
-pub const PROP__CFltSlctrNd_Definition_m_defaultValue: u32 = 90;
-pub const PROP__CFltSlctrNd_Definition_m_easeTime: u32 = 91;
-pub const PROP__CFloatSpringNode_Definition_m_dampingRatio: u32 = 92;
-pub const PROP__CFloatSpringNode_Definition_m_hertz: u32 = 93;
-pub const PROP__CFloatSpringNode_Definition_m_inputValueNodeIdx: u32 = 94;
-pub const PROP__CFloatSpringNode_Definition_m_startValue: u32 = 95;
-pub const PROP__CFloatSpringNode_Definition_m_useStartValue: u32 = 96;
-pub const PROP__CFloatSwitchNode_Definition_m_falseValue: u32 = 97;
-pub const PROP__CFloatSwitchNode_Definition_m_falseValueNodeIdx: u32 = 98;
-pub const PROP__CFloatSwitchNode_Definition_m_switchValueNodeIdx: u32 = 99;
-pub const PROP__CFloatSwitchNode_Definition_m_trueValue: u32 = 100;
-pub const PROP__CFloatSwitchNode_Definition_m_trueValueNodeIdx: u32 = 101;
-pub const PROP__CFtvntCndtnNd_Definition_m_sourceStateNodeIdx: u32 = 102;
-pub const PROP__CFootIKNode_Definition_m_blendTime: u32 = 103;
-pub const PROP__CFootIKNode_Definition_m_childNodeIdx: u32 = 104;
-pub const PROP__CFootIKNode_Definition_m_enableNodeIdx: u32 = 105;
-pub const PROP__CFootIKNode_Definition_m_isTargetInWorldSpace: u32 = 106;
-pub const PROP__CFootIKNode_Definition_m_swivelOffset: u32 = 107;
-pub const PROP__CFootIKNode_Definition_m_leftPoleNodeIdx: u32 = 108;
-pub const PROP__CFootIKNode_Definition_m_rightPoleNodeIdx: u32 = 109;
-pub const PROP__CFootIKNode_Definition_m_leftTargetNodeIdx: u32 = 110;
-pub const PROP__CFootIKNode_Definition_m_rightTargetNodeIdx: u32 = 111;
-pub const PROP__CFtstpvntDNd_Definition_m_sourceStateNodeIdx: u32 = 112;
-pub const PROP__CFtstpvntPrcntgT_Definition_m_sourceStateNodeIdx: u32 = 113;
-pub const PROP__CGrphvntCndtnNd_Definition_m_sourceStateNodeIdx: u32 = 114;
-pub const PROP__CHitBox_m_vMinBounds: u32 = 115;
-pub const PROP__CHitBox_m_vMaxBounds: u32 = 116;
-pub const PROP__CHitBox_m_flShapeRadius: u32 = 117;
-pub const PROP__CHitBox_m_nBoneNameHash: u32 = 118;
-pub const PROP__CHitBox_m_cRenderColor: u32 = 119;
-pub const PROP__CHitBox_m_nHitBoxIndex: u32 = 120;
-pub const PROP__CHitBox_m_nShapeType: u32 = 121;
-pub const PROP__CHitBox_m_bForcedTransform: u32 = 122;
-pub const PROP__CHitBox_m_bTranslationOnly: u32 = 123;
-pub const PROP__CHitBox_m_bVisible: u32 = 124;
-pub const PROP__CHitBox_m_bSelected: u32 = 125;
-pub const PROP__CDBsdClpSlctrNd_Definition_m_fallbackNodeIdx: u32 = 126;
-pub const PROP__CDBsdClpSlctrNd_Definition_m_ignoreInvalidOptions: u32 = 127;
-pub const PROP__CDBsdClpSlctrNd_Definition_m_parameterNodeIdx: u32 = 128;
-pub const PROP__CDBsdSlctrNd_Definition_m_fallbackNodeIdx: u32 = 129;
-pub const PROP__CDBsdSlctrNd_Definition_m_ignoreInvalidOptions: u32 = 130;
-pub const PROP__CDBsdSlctrNd_Definition_m_parameterNodeIdx: u32 = 131;
-pub const PROP__CDCmprsnNd_Definition_m_inputValueNodeIdx: u32 = 132;
-pub const PROP__CDvntCndtnNd_Definition_m_sourceStateNodeIdx: u32 = 133;
-pub const PROP__CIDEventNode_Definition_m_sourceStateNodeIdx: u32 = 134;
-pub const PROP__CDvntPrcntgThrgh_Definition_m_sourceStateNodeIdx: u32 = 135;
-pub const PROP__CIDSwitchNode_Definition_m_falseValueNodeIdx: u32 = 136;
-pub const PROP__CIDSwitchNode_Definition_m_switchValueNodeIdx: u32 = 137;
-pub const PROP__CIDSwitchNode_Definition_m_trueValueNodeIdx: u32 = 138;
-pub const PROP__CIDToFloatNode_Definition_m_defaultValue: u32 = 139;
-pub const PROP__CIDToFloatNode_Definition_m_inputValueNodeIdx: u32 = 140;
-pub const PROP__CsxtrnlGrphSltFl_Definition_m_externalGraphNodeIdx: u32 = 141;
-pub const PROP__CIsTargetSetNode_Definition_m_inputValueNodeIdx: u32 = 142;
-pub const PROP__CLayerBlendNode_Definition_m_baseNodeIdx: u32 = 143;
-pub const PROP__CLayerBlendNode_Definition_m_onlySampleBaseRootMotion: u32 = 144;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_boneMaskValueNodeIdx: u32 = 145;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_ignoreEvents: u32 = 146;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_inputNodeIdx: u32 = 147;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_isStateMachineLayer: u32 = 148;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_isSynchronized: u32 = 149;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_rootMotionWeightValueNodeIdx: u32 = 150;
-pub const PROP__CLayerBlendNode_LayerDefinition_m_weightValueNodeIdx: u32 = 151;
-pub const PROP__CLookAtChainNode_Definition_m_childNodeIdx: u32 = 152;
-pub const PROP__CLookAtChainNode_Definition_m_pitchLimit: u32 = 153;
-pub const PROP__CLookAtChainNode_Definition_m_pitchNodeIdx: u32 = 154;
-pub const PROP__CLookAtChainNode_Definition_m_targetNodeIdx: u32 = 155;
-pub const PROP__CLookAtChainNode_Definition_m_positionNodeIdx: u32 = 156;
-pub const PROP__CLookAtChainNode_Definition_m_isWorldSpaceTarget: u32 = 157;
-pub const PROP__CLookAtChainNode_Definition_m_referenceRotation: u32 = 158;
-pub const PROP__CLookAtChainNode_Definition_m_weightNodeIdx: u32 = 159;
-pub const PROP__CLookAtChainNode_Definition_m_yawLimit: u32 = 160;
-pub const PROP__CLookAtChainNode_Definition_m_yawNodeIdx: u32 = 161;
-pub const PROP_InitializationPhase: u32 = 162;
-pub const PROP_SteamAppId: u32 = 163;
-pub const PROP_DefaultMeshGroupMask: u32 = 164;
-pub const PROP_Transform: u32 = 165;
-pub const PROP_SequenceCycle: u32 = 166;
-pub const PROP_ShouldUseAnimGraph: u32 = 167;
-pub const PROP_PlaybackRate: u32 = 168;
-pub const PROP_Mass: u32 = 169;
-pub const PROP__CNotNode_Definition_m_inputValueNodeIdx: u32 = 170;
-pub const PROP__CrnttnWrpNd_Definition_m_clipReferenceNodeIdx: u32 = 171;
-pub const PROP__CrnttnWrpNd_Definition_m_isOffsetNode: u32 = 172;
-pub const PROP__CrnttnWrpNd_Definition_m_isOffsetRelativeToCharacter: u32 = 173;
-pub const PROP__CrnttnWrpNd_Definition_m_targetValueNodeIdx: u32 = 174;
-pub const PROP__CPrmtrzdBlndNd_BlendRange_m_inputIdx0: u32 = 175;
-pub const PROP__CPrmtrzdBlndNd_BlendRange_m_inputIdx1: u32 = 176;
-pub const PROP__CPrmtrzdBlndNd_BlendRange_m_paramRangeEnd: u32 = 177;
-pub const PROP__CPrmtrzdBlndNd_BlendRange_m_paramRangeStart: u32 = 178;
-pub const PROP__CPrmtrzdClpSlctr_Definition_m_hasWeightsSet: u32 = 179;
-pub const PROP__CPrmtrzdClpSlctr_Definition_m_ignoreInvalidOptions: u32 = 180;
-pub const PROP__CPrmtrzdClpSlctr_Definition_m_parameterNodeIdx: u32 = 181;
-pub const PROP__CPrmtrzdSlctrNd_Definition_m_hasWeightsSet: u32 = 182;
-pub const PROP__CPrmtrzdSlctrNd_Definition_m_ignoreInvalidOptions: u32 = 183;
-pub const PROP__CPrmtrzdSlctrNd_Definition_m_parameterNodeIdx: u32 = 184;
-pub const PROP__CPassthroughNode_Definition_m_childNodeIdx: u32 = 185;
-pub const PROP__CPhysBodyDesc_m_flMass: u32 = 186;
-pub const PROP__CPhysBodyDesc_m_flInertiaScale: u32 = 187;
-pub const PROP__CPhysBodyDesc_m_flLinearDamping: u32 = 188;
-pub const PROP__CPhysBodyDesc_m_flAngularDamping: u32 = 189;
-pub const PROP__CPhysSrfcPrprts_m_nameHash: u32 = 190;
-pub const PROP__CPhysSrfcPrprts_m_baseNameHash: u32 = 191;
-pub const PROP__CPhysSrfcPrprts_m_nIndex: u32 = 192;
-pub const PROP__CPhysSrfcPrprts_m_nBaseIndex: u32 = 193;
-pub const PROP__CPhysSrfcPrprts_m_AudioSurface: u32 = 194;
-pub const PROP__CPhysSrfcPrprts_m_bHasScrapeSounds: u32 = 195;
-pub const PROP__CPhysSrfcPrprts_m_bHidden: u32 = 196;
-pub const PROP__CPhysicsData_m_nFlags: u32 = 197;
-pub const PROP__CRfrncdGrphNd_Definition_m_fallbackNodeIdx: u32 = 198;
-pub const PROP__CRfrncdGrphNd_Definition_m_referencedGraphIdx: u32 = 199;
-pub const PROP__CRtMtnvrrdNd_Definition_m_angularVelocityLimitNodeIdx: u32 = 200;
-pub const PROP__CRtMtnvrrdNd_Definition_m_childNodeIdx: u32 = 201;
-pub const PROP__CRtMtnvrrdNd_Definition_m_desiredFacingDirectionNodeIdx: u32 = 202;
-pub const PROP__CRtMtnvrrdNd_Definition_m_desiredMovingVelocityNodeIdx: u32 = 203;
-pub const PROP__CRtMtnvrrdNd_Definition_m_linearVelocityLimitNodeIdx: u32 = 204;
-pub const PROP__CRtMtnvrrdNd_Definition_m_maxAngularVelocity: u32 = 205;
-pub const PROP__CRtMtnvrrdNd_Definition_m_maxLinearVelocity: u32 = 206;
-pub const PROP__CRtMtnvrrdNd_Definition_m_overrideFlags: u32 = 207;
-pub const PROP__CScaleNode_Definition_m_childNodeIdx: u32 = 208;
-pub const PROP__CScaleNode_Definition_m_enableNodeIdx: u32 = 209;
-pub const PROP__CScaleNode_Definition_m_maskNodeIdx: u32 = 210;
-pub const PROP__CSmplPCMWvDt_m_nFormat: u32 = 211;
-pub const PROP__CSmplPCMWvDt_m_nSampleRate: u32 = 212;
-pub const PROP__CSmplPCMWvDt_m_nChannels: u32 = 213;
-pub const PROP__CSmplPCMWvDt_m_nSampleCount: u32 = 214;
-pub const PROP__CSmplPCMWvDt_m_nBits: u32 = 215;
-pub const PROP__CSmplPCMWvDt_m_flDuration: u32 = 216;
-pub const PROP__CSpeedScaleNode_Definition_m_childNodeIdx: u32 = 217;
-pub const PROP__CSpeedScaleNode_Definition_m_inputValueNodeIdx: u32 = 218;
-pub const PROP__CSttCmpltdCndtnN_Definition_m_sourceStateNodeIdx: u32 = 219;
-pub const PROP__CSttCmpltdCndtnN_Definition_m_transitionDuration: u32 = 220;
-pub const PROP__CSttCmpltdCndtnN_Definition_m_transitionDurationOverrideNodeIdx: u32 = 221;
-pub const PROP__CSttCmpltdCndtnN_Definition_m_requireFullyInState: u32 = 222;
-pub const PROP__CSttMchnNd_Definition_m_defaultStateIndex: u32 = 223;
-pub const PROP__CSttMchnNd_StateDefinition_m_entryConditionNodeIdx: u32 = 224;
-pub const PROP__CSttMchnNd_StateDefinition_m_stateNodeIdx: u32 = 225;
-pub const PROP__CSttMchnNd_TrnstnDfntn_m_canBeForced: u32 = 226;
-pub const PROP__CSttMchnNd_TrnstnDfntn_m_conditionNodeIdx: u32 = 227;
-pub const PROP__CSttMchnNd_TrnstnDfntn_m_targetStateIdx: u32 = 228;
-pub const PROP__CSttMchnNd_TrnstnDfntn_m_transitionNodeIdx: u32 = 229;
-pub const PROP__CStateNode_Definition_m_childNodeIdx: u32 = 230;
-pub const PROP__CStateNode_Definition_m_isOffState: u32 = 231;
-pub const PROP__CStateNode_Definition_m_layerBoneMaskNodeIdx: u32 = 232;
-pub const PROP__CStateNode_Definition_m_layerRootMotionWeightNodeIdx: u32 = 233;
-pub const PROP__CStateNode_Definition_m_layerWeightNodeIdx: u32 = 234;
-pub const PROP__CStateNode_Definition_m_useActualElapsedTimeInStateForTimedEvents: u32 = 235;
-pub const PROP__CStateNode_TimedEvent_m_timeValue: u32 = 236;
-pub const PROP__CSyncvntndxCndtn_Definition_m_sourceStateNodeIdx: u32 = 237;
-pub const PROP__CSyncvntndxCndtn_Definition_m_syncEventIdx: u32 = 238;
-pub const PROP__CTargetInfoNode_Definition_m_inputValueNodeIdx: u32 = 239;
-pub const PROP__CTargetInfoNode_Definition_m_relativeToNodeIdx: u32 = 240;
-pub const PROP__CTargetInfoNode_Definition_m_isWorldSpaceTarget: u32 = 241;
-pub const PROP__CTrgtffstNd_Definition_m_inputValueNodeIdx: u32 = 242;
-pub const PROP__CTrgtffstNd_Definition_m_isBoneSpaceOffset: u32 = 243;
-pub const PROP__CTrgtffstNd_Definition_m_followTargetRotation: u32 = 244;
-pub const PROP__CTrgtffstNd_Definition_m_rotationOffset: u32 = 245;
-pub const PROP__CTrgtffstNd_Definition_m_translationOffset: u32 = 246;
-pub const PROP__CTrgtffstNd_Definition_m_translationOffsetNodeIdx: u32 = 247;
-pub const PROP__CTargetPointNode_Definition_m_inputValueNodeIdx: u32 = 248;
-pub const PROP__CTargetPointNode_Definition_m_isWorldSpaceTarget: u32 = 249;
-pub const PROP__CTrgtSlctrNd_Definition_m_ignoreInvalidOptions: u32 = 250;
-pub const PROP__CTrgtSlctrNd_Definition_m_isWorldSpaceTarget: u32 = 251;
-pub const PROP__CTrgtSlctrNd_Definition_m_orientationScoreWeight: u32 = 252;
-pub const PROP__CTrgtSlctrNd_Definition_m_parameterNodeIdx: u32 = 253;
-pub const PROP__CTrgtSlctrNd_Definition_m_positionScoreWeight: u32 = 254;
-pub const PROP__CTargetWarpNode_Definition_m_alignWithTargetAtLastWarpEvent: u32 = 255;
-pub const PROP__CTargetWarpNode_Definition_m_allowTargetUpdate: u32 = 256;
-pub const PROP__CTargetWarpNode_Definition_m_clipReferenceNodeIdx: u32 = 257;
-pub const PROP__CTargetWarpNode_Definition_m_lerpFallbackDistanceThreshold: u32 = 258;
-pub const PROP__CTargetWarpNode_Definition_m_maxTangentLength: u32 = 259;
-pub const PROP__CTargetWarpNode_Definition_m_samplingPositionErrorThresholdSq: u32 = 260;
-pub const PROP__CTargetWarpNode_Definition_m_targetUpdateAngleThresholdRadians: u32 = 261;
-pub const PROP__CTargetWarpNode_Definition_m_targetUpdateDistanceThreshold: u32 = 262;
-pub const PROP__CTargetWarpNode_Definition_m_targetValueNodeIdx: u32 = 263;
-pub const PROP__CTmCndtnNd_Definition_m_comparand: u32 = 264;
-pub const PROP__CTmCndtnNd_Definition_m_inputValueNodeIdx: u32 = 265;
-pub const PROP__CTmCndtnNd_Definition_m_sourceStateNodeIdx: u32 = 266;
-pub const PROP__CTmCntrlldClpNd_Definition_m_dataSlotIdx: u32 = 267;
-pub const PROP__CTmCntrlldClpNd_Definition_m_playInReverseValueNodeIdx: u32 = 268;
-pub const PROP__CTmCntrlldClpNd_Definition_m_sampleRootMotion: u32 = 269;
-pub const PROP__CTmCntrlldClpNd_Definition_m_timeValueNodeIdx: u32 = 270;
-pub const PROP__CTrnstnvntCndtnN_Definition_m_sourceStateNodeIdx: u32 = 271;
-pub const PROP__CTransitionNode_Definition_m_boneMaskBlendInTimePercentage: u32 = 272;
-pub const PROP__CTransitionNode_Definition_m_duration: u32 = 273;
-pub const PROP__CTransitionNode_Definition_m_durationOverrideNodeIdx: u32 = 274;
-pub const PROP__CTransitionNode_Definition_m_startBoneMaskNodeIdx: u32 = 275;
-pub const PROP__CTransitionNode_Definition_m_targetStateNodeIdx: u32 = 276;
-pub const PROP__CTransitionNode_Definition_m_targetSyncIDNodeIdx: u32 = 277;
-pub const PROP__CTransitionNode_Definition_m_timeOffset: u32 = 278;
-pub const PROP__CTransitionNode_Definition_m_timeOffsetOverrideNodeIdx: u32 = 279;
-pub const PROP__CTransitionNode_Definition_m_transitionOptions: u32 = 280;
-pub const PROP__CTwoBoneIKNode_Definition_m_blendTime: u32 = 281;
-pub const PROP__CTwoBoneIKNode_Definition_m_chainRotationWeight: u32 = 282;
-pub const PROP__CTwoBoneIKNode_Definition_m_poleTargetNodeIdx: u32 = 283;
-pub const PROP__CTwoBoneIKNode_Definition_m_swivelOffset: u32 = 284;
-pub const PROP__CTwoBoneIKNode_Definition_m_childNodeIdx: u32 = 285;
-pub const PROP__CTwoBoneIKNode_Definition_m_effectorTargetNodeIdx: u32 = 286;
-pub const PROP__CTwoBoneIKNode_Definition_m_enableNodeIdx: u32 = 287;
-pub const PROP__CTwoBoneIKNode_Definition_m_isTargetInWorldSpace: u32 = 288;
-pub const PROP__CTwoBoneIKNode_Definition_m_weightNodeIdx: u32 = 289;
-pub const PROP__CVctrCrtNd_Definition_m_inputValueXNodeIdx: u32 = 290;
-pub const PROP__CVctrCrtNd_Definition_m_inputValueYNodeIdx: u32 = 291;
-pub const PROP__CVctrCrtNd_Definition_m_inputValueZNodeIdx: u32 = 292;
-pub const PROP__CVctrCrtNd_Definition_m_inputVectorValueNodeIdx: u32 = 293;
-pub const PROP__CVectorInfoNode_Definition_m_inputValueNodeIdx: u32 = 294;
-pub const PROP__CVctrNgtNd_Definition_m_inputValueNodeIdx: u32 = 295;
-pub const PROP__CVlctyBsdSpdSclN_Definition_m_childNodeIdx: u32 = 296;
-pub const PROP__CVlctyBsdSpdSclN_Definition_m_defaultInputValue: u32 = 297;
-pub const PROP__CVlctyBsdSpdSclN_Definition_m_inputValueNodeIdx: u32 = 298;
-pub const PROP__CVlctyBlndNd_Definition_m_parameterValueNodeIdx: u32 = 299;
-pub const PROP_Repeat: u32 = 300;
-pub const PROP__CVrtlPrmtrBnMskN_Definition_m_childNodeIdx: u32 = 301;
-pub const PROP__CVrtlPrmtrBlNd_Definition_m_childNodeIdx: u32 = 302;
-pub const PROP__CVrtlPrmtrFltNd_Definition_m_childNodeIdx: u32 = 303;
-pub const PROP__CVrtlPrmtrDNd_Definition_m_childNodeIdx: u32 = 304;
-pub const PROP__CVrtlPrmtrTrgtNd_Definition_m_childNodeIdx: u32 = 305;
-pub const PROP__CVrtlPrmtrVctrNd_Definition_m_childNodeIdx: u32 = 306;
-pub const PROP__FloatCurve_t_Point_m_inTangent: u32 = 307;
-pub const PROP__FloatCurve_t_Point_m_outTangent: u32 = 308;
-pub const PROP__FloatCurve_t_Point_m_parameter: u32 = 309;
-pub const PROP__FloatCurve_t_Point_m_value: u32 = 310;
-pub const PROP__FloatRange_t_m_begin: u32 = 311;
-pub const PROP__FloatRange_t_m_end: u32 = 312;
-pub const PROP_Value: u32 = 313;
-pub const PROP_AngularVelocity: u32 = 314;
-pub const PROP_TotalMass: u32 = 315;
-pub const PROP_LinearDamping: u32 = 316;
-pub const PROP_AngularDamping: u32 = 317;
-pub const PROP_GravityScale: u32 = 318;
-pub const PROP_LocalMassCenter: u32 = 319;
-pub const PROP_OverrideMassCenter: u32 = 320;
-pub const PROP_Position: u32 = 321;
-pub const PROP_Orientation: u32 = 322;
-pub const PROP_LinearVelocity: u32 = 323;
-pub const PROP_SleepThreshold: u32 = 324;
-pub const PROP_Type: u32 = 325;
-pub const PROP_LinearSpring: u32 = 326;
-pub const PROP_AngularSpring: u32 = 327;
-pub const PROP_MinLength: u32 = 328;
-pub const PROP_MaxLength: u32 = 329;
-pub const PROP_MinForce: u32 = 330;
-pub const PROP_MaxForce: u32 = 331;
-pub const PROP_Friction: u32 = 332;
-pub const PROP_MaxLinearImpulse: u32 = 333;
-pub const PROP_MaxAngularImpulse: u32 = 334;
-pub const PROP_MaxVelocityForce: u32 = 335;
-pub const PROP_MaxVelocityTorque: u32 = 336;
-pub const PROP_LinearHertz: u32 = 337;
-pub const PROP_LinearDampingRatio: u32 = 338;
-pub const PROP_AngularHertz: u32 = 339;
-pub const PROP_AngularDampingRatio: u32 = 340;
-pub const PROP_MaxSpringForce: u32 = 341;
-pub const PROP_MaxSpringTorque: u32 = 342;
-pub const PROP_SuspensionHertz: u32 = 343;
-pub const PROP_SuspensionDampingRatio: u32 = 344;
-pub const PROP_SpinMotorSpeed: u32 = 345;
-pub const PROP_MaxSpinTorque: u32 = 346;
-pub const PROP_SteeringHertz: u32 = 347;
-pub const PROP_SteeringDampingRatio: u32 = 348;
-pub const PROP_MaxSteeringTorque: u32 = 349;
-pub const PROP_TargetSteeringAngle: u32 = 350;
-pub const PROP_Hertz: u32 = 351;
-pub const PROP_DampingRatio: u32 = 352;
-pub const PROP_MaxTorque: u32 = 353;
-pub const PROP_LocalVelocity: u32 = 354;
-pub const PROP_Gravity: u32 = 355;
-pub const PROP_Simulation: u32 = 356;
-pub const PROP_ValueBool: u32 = 357;
-pub const PROP_ValueInt: u32 = 358;
-pub const PROP_ValueInt64: u32 = 359;
-pub const PROP_ValueUint64: u32 = 360;
-pub const PROP_ValueFloat: u32 = 361;
-pub const PROP_ValueDouble: u32 = 362;
-pub const PROP__RnCapsuleDesc_t_m_Capsule: u32 = 363;
-pub const PROP__RnCapsuleDesc_t_m_nCollisionAttributeIndex: u32 = 364;
-pub const PROP__RnCapsuleDesc_t_m_nSurfacePropertyIndex: u32 = 365;
-pub const PROP__RnHullDesc_t_m_nCollisionAttributeIndex: u32 = 366;
-pub const PROP__RnHullDesc_t_m_nSurfacePropertyIndex: u32 = 367;
-pub const PROP__RnMeshDesc_t_m_nCollisionAttributeIndex: u32 = 368;
-pub const PROP__RnMeshDesc_t_m_nSurfacePropertyIndex: u32 = 369;
-pub const PROP__RnSphereDesc_t_m_Sphere: u32 = 370;
-pub const PROP__RnSphereDesc_t_m_nCollisionAttributeIndex: u32 = 371;
-pub const PROP__RnSphereDesc_t_m_nSurfacePropertyIndex: u32 = 372;
-pub const PROP__VPhysXBodyPart_t_m_nFlags: u32 = 373;
-pub const PROP__VPhysXBodyPart_t_m_flMass: u32 = 374;
-pub const PROP__VPhysXBodyPart_t_m_nCollisionAttributeIndex: u32 = 375;
-pub const PROP__VPhysXBodyPart_t_m_flInertiaScale: u32 = 376;
-pub const PROP__VPhysXBodyPart_t_m_flLinearDamping: u32 = 377;
-pub const PROP__VPhysXBodyPart_t_m_flAngularDamping: u32 = 378;
-pub const PROP__VPhysXBodyPart_t_m_flGravityScale: u32 = 379;
-pub const PROP__VPhysXBodyPart_t_m_bOverrideMassCenter: u32 = 380;
-pub const PROP__VPhysXBodyPart_t_m_vMassCenterOverride: u32 = 381;
-pub const PROP_LinearLimitMin: u32 = 382;
-pub const PROP_LinearLimitMax: u32 = 383;
-pub const PROP_SwingLimitMin: u32 = 384;
-pub const PROP_SwingLimitMax: u32 = 385;
-pub const PROP_TwistLimitMin: u32 = 386;
-pub const PROP_TwistLimitMax: u32 = 387;
-pub const PROP__VPhysXJoint_t_m_nType: u32 = 388;
-pub const PROP__VPhysXJoint_t_m_nBody1: u32 = 389;
-pub const PROP__VPhysXJoint_t_m_nBody2: u32 = 390;
-pub const PROP__VPhysXJoint_t_m_nFlags: u32 = 391;
-pub const PROP__VPhysXJoint_t_m_bEnableCollision: u32 = 392;
-pub const PROP__VPhysXJoint_t_m_bEnableLinearLimit: u32 = 393;
-pub const PROP__VPhysXJoint_t_m_bEnableLinearMotor: u32 = 394;
-pub const PROP__VPhysXJoint_t_m_vLinearTargetVelocity: u32 = 395;
-pub const PROP__VPhysXJoint_t_m_flMaxForce: u32 = 396;
-pub const PROP__VPhysXJoint_t_m_bEnableSwingLimit: u32 = 397;
-pub const PROP__VPhysXJoint_t_m_bEnableTwistLimit: u32 = 398;
-pub const PROP__VPhysXJoint_t_m_bEnableAngularMotor: u32 = 399;
-pub const PROP__VPhysXJoint_t_m_vAngularTargetVelocity: u32 = 400;
-pub const PROP__VPhysXJoint_t_m_flMaxTorque: u32 = 401;
-pub const PROP__VPhysXJoint_t_m_flLinearFrequency: u32 = 402;
-pub const PROP__VPhysXJoint_t_m_flLinearDampingRatio: u32 = 403;
-pub const PROP__VPhysXJoint_t_m_flAngularFrequency: u32 = 404;
-pub const PROP__VPhysXJoint_t_m_flAngularDampingRatio: u32 = 405;
-pub const PROP__VPhysXJoint_t_m_flLinearStrength: u32 = 406;
-pub const PROP__VPhysXJoint_t_m_flAngularStrength: u32 = 407;
-pub const PROP__VPhysXJoint_t_m_bLinearMotorIsSpring: u32 = 408;
-pub const PROP__VPhysXJoint_t_m_bAngularMotorIsSpring: u32 = 409;
-pub const PROP__VPhysXJoint_t_m_flLinearTargetPosition: u32 = 410;
-pub const PROP__VPhysXJoint_t_m_flAngularTargetAngle: u32 = 411;
-pub const PROP__VPhysXJoint_t_m_qAngularTargetRotation: u32 = 412;
-pub const PROP__VPhysXJoint_t_m_bOverrideFriction: u32 = 413;
-pub const PROP__VPhysXJoint_t_m_flFriction: u32 = 414;
-pub const PROP__VPhysXJoint_t_m_Frame1: u32 = 415;
-pub const PROP__VPhysXJoint_t_m_Frame2: u32 = 416;
+pub const PROP__CAttachment_m_nInfluences: u32 = 1;
+pub const PROP__CAttachment_m_bIgnoreRotation: u32 = 2;
+pub const PROP__CHitBox_m_vMinBounds: u32 = 3;
+pub const PROP__CHitBox_m_vMaxBounds: u32 = 4;
+pub const PROP__CHitBox_m_flShapeRadius: u32 = 5;
+pub const PROP__CHitBox_m_nBoneNameHash: u32 = 6;
+pub const PROP__CHitBox_m_cRenderColor: u32 = 7;
+pub const PROP__CHitBox_m_nHitBoxIndex: u32 = 8;
+pub const PROP__CHitBox_m_nShapeType: u32 = 9;
+pub const PROP__CHitBox_m_bForcedTransform: u32 = 10;
+pub const PROP__CHitBox_m_bTranslationOnly: u32 = 11;
+pub const PROP__CHitBox_m_bVisible: u32 = 12;
+pub const PROP__CHitBox_m_bSelected: u32 = 13;
+pub const PROP_InitializationPhase: u32 = 14;
+pub const PROP_SteamAppId: u32 = 15;
+pub const PROP_DefaultMeshGroupMask: u32 = 16;
+pub const PROP_Transform: u32 = 17;
+pub const PROP_SequenceCycle: u32 = 18;
+pub const PROP_ShouldUseAnimGraph: u32 = 19;
+pub const PROP_PlaybackRate: u32 = 20;
+pub const PROP_Mass: u32 = 21;
+pub const PROP__CPhysBodyDesc_m_flMass: u32 = 22;
+pub const PROP__CPhysBodyDesc_m_flInertiaScale: u32 = 23;
+pub const PROP__CPhysBodyDesc_m_flLinearDamping: u32 = 24;
+pub const PROP__CPhysBodyDesc_m_flAngularDamping: u32 = 25;
+pub const PROP__CPhysSrfcPrprts_m_nameHash: u32 = 26;
+pub const PROP__CPhysSrfcPrprts_m_baseNameHash: u32 = 27;
+pub const PROP__CPhysSrfcPrprts_m_nIndex: u32 = 28;
+pub const PROP__CPhysSrfcPrprts_m_nBaseIndex: u32 = 29;
+pub const PROP__CPhysSrfcPrprts_m_AudioSurface: u32 = 30;
+pub const PROP__CPhysSrfcPrprts_m_bHasScrapeSounds: u32 = 31;
+pub const PROP__CPhysSrfcPrprts_m_bHidden: u32 = 32;
+pub const PROP__CPhysicsData_m_nFlags: u32 = 33;
+pub const PROP__CSmplPCMWvDt_m_nFormat: u32 = 34;
+pub const PROP__CSmplPCMWvDt_m_nSampleRate: u32 = 35;
+pub const PROP__CSmplPCMWvDt_m_nChannels: u32 = 36;
+pub const PROP__CSmplPCMWvDt_m_nSampleCount: u32 = 37;
+pub const PROP__CSmplPCMWvDt_m_nBits: u32 = 38;
+pub const PROP__CSmplPCMWvDt_m_flDuration: u32 = 39;
+pub const PROP_Repeat: u32 = 40;
+pub const PROP_Value: u32 = 41;
+pub const PROP_AngularVelocity: u32 = 42;
+pub const PROP_TotalMass: u32 = 43;
+pub const PROP_LinearDamping: u32 = 44;
+pub const PROP_AngularDamping: u32 = 45;
+pub const PROP_GravityScale: u32 = 46;
+pub const PROP_LocalMassCenter: u32 = 47;
+pub const PROP_OverrideMassCenter: u32 = 48;
+pub const PROP_Position: u32 = 49;
+pub const PROP_Orientation: u32 = 50;
+pub const PROP_LinearVelocity: u32 = 51;
+pub const PROP_SleepThreshold: u32 = 52;
+pub const PROP_Type: u32 = 53;
+pub const PROP_LinearSpring: u32 = 54;
+pub const PROP_AngularSpring: u32 = 55;
+pub const PROP_MinLength: u32 = 56;
+pub const PROP_MaxLength: u32 = 57;
+pub const PROP_MinForce: u32 = 58;
+pub const PROP_MaxForce: u32 = 59;
+pub const PROP_Friction: u32 = 60;
+pub const PROP_MaxLinearImpulse: u32 = 61;
+pub const PROP_MaxAngularImpulse: u32 = 62;
+pub const PROP_MaxVelocityForce: u32 = 63;
+pub const PROP_MaxVelocityTorque: u32 = 64;
+pub const PROP_LinearHertz: u32 = 65;
+pub const PROP_LinearDampingRatio: u32 = 66;
+pub const PROP_AngularHertz: u32 = 67;
+pub const PROP_AngularDampingRatio: u32 = 68;
+pub const PROP_MaxSpringForce: u32 = 69;
+pub const PROP_MaxSpringTorque: u32 = 70;
+pub const PROP_SuspensionHertz: u32 = 71;
+pub const PROP_SuspensionDampingRatio: u32 = 72;
+pub const PROP_SpinMotorSpeed: u32 = 73;
+pub const PROP_MaxSpinTorque: u32 = 74;
+pub const PROP_SteeringHertz: u32 = 75;
+pub const PROP_SteeringDampingRatio: u32 = 76;
+pub const PROP_MaxSteeringTorque: u32 = 77;
+pub const PROP_TargetSteeringAngle: u32 = 78;
+pub const PROP_Hertz: u32 = 79;
+pub const PROP_DampingRatio: u32 = 80;
+pub const PROP_MaxTorque: u32 = 81;
+pub const PROP_LocalVelocity: u32 = 82;
+pub const PROP_Gravity: u32 = 83;
+pub const PROP_Simulation: u32 = 84;
+pub const PROP_ValueBool: u32 = 85;
+pub const PROP_ValueInt: u32 = 86;
+pub const PROP_ValueInt64: u32 = 87;
+pub const PROP_ValueUint64: u32 = 88;
+pub const PROP_ValueFloat: u32 = 89;
+pub const PROP_ValueDouble: u32 = 90;
+pub const PROP__RnCapsuleDesc_t_m_Capsule: u32 = 91;
+pub const PROP__RnCapsuleDesc_t_m_nCollisionAttributeIndex: u32 = 92;
+pub const PROP__RnCapsuleDesc_t_m_nSurfacePropertyIndex: u32 = 93;
+pub const PROP__RnHullDesc_t_m_nCollisionAttributeIndex: u32 = 94;
+pub const PROP__RnHullDesc_t_m_nSurfacePropertyIndex: u32 = 95;
+pub const PROP__RnMeshDesc_t_m_nCollisionAttributeIndex: u32 = 96;
+pub const PROP__RnMeshDesc_t_m_nSurfacePropertyIndex: u32 = 97;
+pub const PROP__RnSphereDesc_t_m_Sphere: u32 = 98;
+pub const PROP__RnSphereDesc_t_m_nCollisionAttributeIndex: u32 = 99;
+pub const PROP__RnSphereDesc_t_m_nSurfacePropertyIndex: u32 = 100;
+pub const PROP__VPhysXBodyPart_t_m_nFlags: u32 = 101;
+pub const PROP__VPhysXBodyPart_t_m_flMass: u32 = 102;
+pub const PROP__VPhysXBodyPart_t_m_nCollisionAttributeIndex: u32 = 103;
+pub const PROP__VPhysXBodyPart_t_m_flInertiaScale: u32 = 104;
+pub const PROP__VPhysXBodyPart_t_m_flLinearDamping: u32 = 105;
+pub const PROP__VPhysXBodyPart_t_m_flAngularDamping: u32 = 106;
+pub const PROP__VPhysXBodyPart_t_m_flGravityScale: u32 = 107;
+pub const PROP__VPhysXBodyPart_t_m_bOverrideMassCenter: u32 = 108;
+pub const PROP__VPhysXBodyPart_t_m_vMassCenterOverride: u32 = 109;
+pub const PROP_LinearLimitMin: u32 = 110;
+pub const PROP_LinearLimitMax: u32 = 111;
+pub const PROP_SwingLimitMin: u32 = 112;
+pub const PROP_SwingLimitMax: u32 = 113;
+pub const PROP_TwistLimitMin: u32 = 114;
+pub const PROP_TwistLimitMax: u32 = 115;
+pub const PROP__VPhysXJoint_t_m_nType: u32 = 116;
+pub const PROP__VPhysXJoint_t_m_nBody1: u32 = 117;
+pub const PROP__VPhysXJoint_t_m_nBody2: u32 = 118;
+pub const PROP__VPhysXJoint_t_m_nFlags: u32 = 119;
+pub const PROP__VPhysXJoint_t_m_bEnableCollision: u32 = 120;
+pub const PROP__VPhysXJoint_t_m_bEnableLinearLimit: u32 = 121;
+pub const PROP__VPhysXJoint_t_m_bEnableLinearMotor: u32 = 122;
+pub const PROP__VPhysXJoint_t_m_vLinearTargetVelocity: u32 = 123;
+pub const PROP__VPhysXJoint_t_m_flMaxForce: u32 = 124;
+pub const PROP__VPhysXJoint_t_m_bEnableSwingLimit: u32 = 125;
+pub const PROP__VPhysXJoint_t_m_bEnableTwistLimit: u32 = 126;
+pub const PROP__VPhysXJoint_t_m_bEnableAngularMotor: u32 = 127;
+pub const PROP__VPhysXJoint_t_m_vAngularTargetVelocity: u32 = 128;
+pub const PROP__VPhysXJoint_t_m_flMaxTorque: u32 = 129;
+pub const PROP__VPhysXJoint_t_m_flLinearFrequency: u32 = 130;
+pub const PROP__VPhysXJoint_t_m_flLinearDampingRatio: u32 = 131;
+pub const PROP__VPhysXJoint_t_m_flAngularFrequency: u32 = 132;
+pub const PROP__VPhysXJoint_t_m_flAngularDampingRatio: u32 = 133;
+pub const PROP__VPhysXJoint_t_m_flLinearStrength: u32 = 134;
+pub const PROP__VPhysXJoint_t_m_flAngularStrength: u32 = 135;
+pub const PROP__VPhysXJoint_t_m_bLinearMotorIsSpring: u32 = 136;
+pub const PROP__VPhysXJoint_t_m_bAngularMotorIsSpring: u32 = 137;
+pub const PROP__VPhysXJoint_t_m_flLinearTargetPosition: u32 = 138;
+pub const PROP__VPhysXJoint_t_m_flAngularTargetAngle: u32 = 139;
+pub const PROP__VPhysXJoint_t_m_qAngularTargetRotation: u32 = 140;
+pub const PROP__VPhysXJoint_t_m_bOverrideFriction: u32 = 141;
+pub const PROP__VPhysXJoint_t_m_flFriction: u32 = 142;
+pub const PROP__VPhysXJoint_t_m_Frame1: u32 = 143;
+pub const PROP__VPhysXJoint_t_m_Frame2: u32 = 144;
 
 /// Sandbox.InteropData, 16 bytes
 #[repr(C)] #[derive(Clone, Copy)]
@@ -1409,80 +1137,80 @@ unsafe extern "C" fn s20(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(20); uns
 unsafe extern "C" fn s21(_a0: usize) { hit(21);  }
 unsafe extern "C" fn s22(_a0: usize) -> usize { hit(22); _a0 }
 unsafe extern "C" fn s23(_a0: usize) -> usize { hit(23); _a0 }
-unsafe extern "C" fn s24(_a0: usize) -> usize { hit(24); crate::trace::object(24) }
-unsafe extern "C" fn s25(_a0: usize) -> i16 { hit(25); crate::state::get::<i16>(_a0, 1) }
-unsafe extern "C" fn s26(_a0: usize, _a1: i16) { hit(26); crate::state::set(_a0, 1, _a1) }
-unsafe extern "C" fn s27(_a0: usize) -> i16 { hit(27); crate::state::get::<i16>(_a0, 2) }
-unsafe extern "C" fn s28(_a0: usize, _a1: i16) { hit(28); crate::state::set(_a0, 2, _a1) }
+unsafe extern "C" fn s24(_a0: usize) -> usize { hit(24); crate::anim2::builder::node(_a0, "CAimIKNode") }
+unsafe extern "C" fn s25(_a0: usize) -> i16 { hit(25); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s26(_a0: usize, _a1: i16) { hit(26); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s27(_a0: usize) -> i16 { hit(27); crate::anim2::builder::get::<i16>(_a0, "m_targetNodeIdx") }
+unsafe extern "C" fn s28(_a0: usize, _a1: i16) { hit(28); crate::anim2::builder::set(_a0, "m_targetNodeIdx", _a1) }
 unsafe extern "C" fn s29(_a0: usize) -> usize { hit(29); _a0 }
 unsafe extern "C" fn s30(_a0: usize) -> usize { hit(30); _a0 }
-unsafe extern "C" fn s31(_a0: usize) -> usize { hit(31); crate::trace::object(31) }
-unsafe extern "C" fn s32(_a0: usize) -> usize { hit(32); crate::trace::object(32) }
-unsafe extern "C" fn s33(_a0: usize) -> usize { hit(33); crate::trace::object(33) }
-unsafe extern "C" fn s34(_a0: usize) { hit(34);  }
+unsafe extern "C" fn s31(_a0: usize) -> usize { hit(31); crate::anim2::builder::node(_a0, "CAndNode") }
+unsafe extern "C" fn s32(_a0: usize) -> usize { hit(32); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
+unsafe extern "C" fn s33(_a0: usize) -> usize { hit(33); unsafe { crate::impls::CAnimClipBuilder_Create(_a0) } }
+unsafe extern "C" fn s34(_a0: usize) { hit(34); unsafe { crate::impls::CAnimClipBuilder_DeleteThis(_a0) } }
 unsafe extern "C" fn s35(_a0: usize, _a1: usize, _a2: usize) -> i32 { hit(35); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s36(_a0: usize, _a1: usize, _a2: i32, _a3: usize) -> i32 { hit(36); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s37(_a0: usize, _a1: usize, _a2: usize, _a3: usize, _a4: i32) -> i32 { hit(37); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s38(_a0: usize, _a1: f32, _a2: usize) { hit(38);  }
-unsafe extern "C" fn s39(_a0: usize, _a1: f32, _a2: f32, _a3: usize, _a4: usize) { hit(39);  }
-unsafe extern "C" fn s40(_a0: usize, _a1: usize, _a2: usize, _a3: f32, _a4: i32, _a5: i32, _a6: usize) -> usize { hit(40); crate::trace::object(40) }
-unsafe extern "C" fn s41(_a0: usize) { hit(41);  }
-unsafe extern "C" fn s42(_a0: usize) -> i32 { hit(42); 1 }
-unsafe extern "C" fn s43(_a0: usize) -> i32 { hit(43); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s44(_a0: usize) -> i32 { hit(44); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s45(_a0: usize) -> usize { hit(45); crate::trace::object(45) }
-unsafe extern "C" fn s46(_a0: usize) -> usize { hit(46); crate::trace::object(46) }
+unsafe extern "C" fn s36(_a0: usize, _a1: usize, _a2: i32, _a3: usize) -> i32 { hit(36); unsafe { crate::impls::CAnimClipBuilder_AddFrame(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s37(_a0: usize, _a1: usize, _a2: usize, _a3: usize, _a4: i32) -> i32 { hit(37); unsafe { crate::impls::CAnimClipBuilder_AddFloatChannelTrack(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s38(_a0: usize, _a1: f32, _a2: usize) { hit(38); unsafe { crate::impls::CAnimClipBuilder_AddSyncEvent(_a0, _a1, _a2) } }
+unsafe extern "C" fn s39(_a0: usize, _a1: f32, _a2: f32, _a3: usize, _a4: usize) { hit(39); unsafe { crate::impls::CAnimClipBuilder_AddManagedEvent(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s40(_a0: usize, _a1: usize, _a2: usize, _a3: f32, _a4: i32, _a5: i32, _a6: usize) -> usize { hit(40); unsafe { crate::impls::CAnimClipBuilder_CreateResource(_a0, _a1, _a2, _a3, _a4, _a5, _a6) } }
+unsafe extern "C" fn s41(_a0: usize) { hit(41); unsafe { crate::impls::CnmClpRsrc_DestroyStrongHandle(_a0) } }
+unsafe extern "C" fn s42(_a0: usize) -> i32 { hit(42); unsafe { crate::impls::CnmClpRsrc_IsStrongHandleValid(_a0) } }
+unsafe extern "C" fn s43(_a0: usize) -> i32 { hit(43); unsafe { crate::impls::CnmClpRsrc_IsError(_a0) } }
+unsafe extern "C" fn s44(_a0: usize) -> i32 { hit(44); unsafe { crate::impls::CnmClpRsrc_IsStrongHandleLoaded(_a0) } }
+unsafe extern "C" fn s45(_a0: usize) -> usize { hit(45); unsafe { crate::impls::CnmClpRsrc_CopyStrongHandle(_a0) } }
+unsafe extern "C" fn s46(_a0: usize) -> usize { hit(46); unsafe { crate::impls::CnmClpRsrc_GetBindingPtr(_a0) } }
 unsafe extern "C" fn s47(_a0: usize) -> S_System_Guid { hit(47); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s48(_a0: usize) -> i32 { hit(48); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s49(_a0: usize) -> f32 { hit(49); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s50(_a0: usize) -> f32 { hit(50); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s51(_a0: usize) -> i32 { hit(51); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s52(_a0: usize) -> i32 { hit(52); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s53(_a0: usize) -> i32 { hit(53); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s54(_a0: usize) -> i32 { hit(54); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s55(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(55); crate::trace::text(0) }
-unsafe extern "C" fn s56(_a0: usize, _a1: i32, _a2: usize, _a3: usize) -> usize { hit(56); crate::trace::object(56) }
-unsafe extern "C" fn s57(_a0: usize) -> S_Sandbox_InteropData { hit(57); crate::trace::text(0) }
-unsafe extern "C" fn s58(_a0: usize) -> usize { hit(58); crate::trace::object(58) }
-unsafe extern "C" fn s59(_a0: usize) -> i32 { hit(59); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s60(_a0: usize, _a1: f32, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(60); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s61(_a0: usize, _a1: f32, _a2: i32) -> S_Transform { hit(61); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s62(_a0: usize, _a1: f32) -> S_Transform { hit(62); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s63(_a0: usize) -> f32 { hit(63); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s64(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(64); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s65(_a0: usize, _a1: i32) -> i64 { hit(65); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s66(_a0: usize, _a1: i32) -> u32 { hit(66); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s67(_a0: usize, _a1: S_Sandbox_StringToken, _a2: f32) -> i32 { hit(67); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s68(_a0: usize, _a1: S_Sandbox_StringToken, _a2: i32) -> i32 { hit(68); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s69(_a0: usize, _a1: S_Sandbox_StringToken, _a2: S_Sandbox_StringToken) -> i32 { hit(69); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s70(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(70); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s71(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize, _a3: i32, _a4: i32, _a5: S_Sandbox_StringToken) -> i32 { hit(71); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s72(_a0: usize, _a1: S_Sandbox_StringToken) -> f32 { hit(72); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s73(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(73); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s74(_a0: usize, _a1: S_Sandbox_StringToken) -> S_Vector3 { hit(74); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s75(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(75); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s76(_a0: usize) { hit(76);  }
-unsafe extern "C" fn s77(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(77); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s78(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(78); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s79(_a0: usize, _a1: S_Sandbox_StringToken, _a2: S_Sandbox_StringToken, _a3: usize) -> i32 { hit(79); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s80(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(80); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s81(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(81); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s82(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(82); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s83(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(83); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s84(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(84); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s85(_a0: usize, _a1: i32) -> i32 { hit(85); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s86(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize, _a7: usize, _a8: usize, _a9: usize) -> i32 { hit(86); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s87(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize, _a7: usize, _a8: usize) -> i32 { hit(87); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s88(_a0: usize, _a1: S_Sandbox_StringToken) -> S_Sandbox_InteropData { hit(88); crate::trace::text(0) }
-unsafe extern "C" fn s89(_a0: usize, _a1: i32, _a2: i32, _a3: usize, _a4: usize, _a5: usize) -> i32 { hit(89); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s90(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize) -> i32 { hit(90); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s91(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(91); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s92(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(92); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s93(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(93); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s94(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(94); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s95(_a0: usize, _a1: i32, _a2: i32, _a3: usize) -> i32 { hit(95); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s96(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(96); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s97(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(97); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s48(_a0: usize) -> i32 { hit(48); unsafe { crate::impls::CnmClpRsrc_GetNumFrames(_a0) } }
+unsafe extern "C" fn s49(_a0: usize) -> f32 { hit(49); unsafe { crate::impls::CnmClpRsrc_GetDuration(_a0) } }
+unsafe extern "C" fn s50(_a0: usize) -> f32 { hit(50); unsafe { crate::impls::CnmClpRsrc_GetFPS(_a0) } }
+unsafe extern "C" fn s51(_a0: usize) -> i32 { hit(51); unsafe { crate::impls::CnmClpRsrc_IsAdditive(_a0) } }
+unsafe extern "C" fn s52(_a0: usize) -> i32 { hit(52); unsafe { crate::impls::CnmClpRsrc_GetNumTracks(_a0) } }
+unsafe extern "C" fn s53(_a0: usize) -> i32 { hit(53); unsafe { crate::impls::CnmClpRsrc_GetNumSyncEvents(_a0) } }
+unsafe extern "C" fn s54(_a0: usize) -> i32 { hit(54); unsafe { crate::impls::CnmClpRsrc_GetNumEvents(_a0) } }
+unsafe extern "C" fn s55(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(55); unsafe { crate::impls::CnmClpRsrc_GetEventName(_a0, _a1) } }
+unsafe extern "C" fn s56(_a0: usize, _a1: i32, _a2: usize, _a3: usize) -> usize { hit(56); unsafe { crate::impls::CnmClpRsrc_GetEventData(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s57(_a0: usize) -> S_Sandbox_InteropData { hit(57); unsafe { crate::impls::CnmClpRsrc_GetSkeletonName(_a0) } }
+unsafe extern "C" fn s58(_a0: usize) -> usize { hit(58); unsafe { crate::impls::CnmClpRsrc_GetSkeleton(_a0) } }
+unsafe extern "C" fn s59(_a0: usize) -> i32 { hit(59); unsafe { crate::impls::CnmClpRsrc_IsBound(_a0) } }
+unsafe extern "C" fn s60(_a0: usize, _a1: f32, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(60); unsafe { crate::impls::CnmClpRsrc_GetFloatChannelValue(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s61(_a0: usize, _a1: f32, _a2: i32) -> S_Transform { hit(61); unsafe { crate::impls::CnmClpRsrc_GetBoneParentSpaceTransformS2(_a0, _a1, _a2) } }
+unsafe extern "C" fn s62(_a0: usize, _a1: f32) -> S_Transform { hit(62); unsafe { crate::impls::CnmClpRsrc_GetRootMotionTransformS2(_a0, _a1) } }
+unsafe extern "C" fn s63(_a0: usize) -> f32 { hit(63); unsafe { crate::impls::CnmClpRsrc_GetAverageLinearVelocity(_a0) } }
+unsafe extern "C" fn s64(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(64); unsafe { crate::impls::CnmGrph2Cntrllr_GetControlParameterIndex(_a0, _a1) } }
+unsafe extern "C" fn s65(_a0: usize, _a1: i32) -> i64 { hit(65); unsafe { crate::impls::CnmGrph2Cntrllr_GetControlParameterType(_a0, _a1) } }
+unsafe extern "C" fn s66(_a0: usize, _a1: i32) -> u32 { hit(66); unsafe { crate::impls::CnmGrph2Cntrllr_GetControlParameterIDHash(_a0, _a1) } }
+unsafe extern "C" fn s67(_a0: usize, _a1: S_Sandbox_StringToken, _a2: f32) -> i32 { hit(67); unsafe { crate::impls::CnmGrph2Cntrllr_SetParamFloat(_a0, _a1, _a2) } }
+unsafe extern "C" fn s68(_a0: usize, _a1: S_Sandbox_StringToken, _a2: i32) -> i32 { hit(68); unsafe { crate::impls::CnmGrph2Cntrllr_SetParamBool(_a0, _a1, _a2) } }
+unsafe extern "C" fn s69(_a0: usize, _a1: S_Sandbox_StringToken, _a2: S_Sandbox_StringToken) -> i32 { hit(69); unsafe { crate::impls::CnmGrph2Cntrllr_SetParamID(_a0, _a1, _a2) } }
+unsafe extern "C" fn s70(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(70); unsafe { crate::impls::CnmGrph2Cntrllr_SetParamVector(_a0, _a1, _a2) } }
+unsafe extern "C" fn s71(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize, _a3: i32, _a4: i32, _a5: S_Sandbox_StringToken) -> i32 { hit(71); unsafe { crate::impls::CnmGrph2Cntrllr_SetParamTarget(_a0, _a1, _a2, _a3, _a4, _a5) } }
+unsafe extern "C" fn s72(_a0: usize, _a1: S_Sandbox_StringToken) -> f32 { hit(72); unsafe { crate::impls::CnmGrph2Cntrllr_GetParamFloat(_a0, _a1) } }
+unsafe extern "C" fn s73(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(73); unsafe { crate::impls::CnmGrph2Cntrllr_GetParamBool(_a0, _a1) } }
+unsafe extern "C" fn s74(_a0: usize, _a1: S_Sandbox_StringToken) -> S_Vector3 { hit(74); unsafe { crate::impls::CnmGrph2Cntrllr_GetParamVector(_a0, _a1) } }
+unsafe extern "C" fn s75(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(75); unsafe { crate::impls::CnmGrph2Cntrllr_GetParamTarget(_a0, _a1, _a2) } }
+unsafe extern "C" fn s76(_a0: usize) { hit(76); unsafe { crate::impls::CnmGrph2Cntrllr_ResetControlParameters(_a0) } }
+unsafe extern "C" fn s77(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(77); unsafe { crate::impls::CnmGrph2Cntrllr_ResetControlParameter(_a0, _a1) } }
+unsafe extern "C" fn s78(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(78); unsafe { crate::impls::CnmGrph2Cntrllr_IsTagActive(_a0, _a1) } }
+unsafe extern "C" fn s79(_a0: usize, _a1: S_Sandbox_StringToken, _a2: S_Sandbox_StringToken, _a3: usize) -> i32 { hit(79); unsafe { crate::impls::CnmGrph2Cntrllr_GetFloatChannelValue(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s80(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(80); unsafe { crate::impls::CnmGrph2Cntrllr_HasExternalGraphSlot(_a0, _a1) } }
+unsafe extern "C" fn s81(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(81); unsafe { crate::impls::CnmGrph2Cntrllr_IsExternalGraphSlotConnected(_a0, _a1) } }
+unsafe extern "C" fn s82(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize) -> i32 { hit(82); unsafe { crate::impls::CnmGrph2Cntrllr_ConnectExternalGraph(_a0, _a1, _a2) } }
+unsafe extern "C" fn s83(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(83); unsafe { crate::impls::CnmGrph2Cntrllr_DisconnectExternalGraph(_a0, _a1) } }
+unsafe extern "C" fn s84(_a0: usize, _a1: S_Sandbox_StringToken, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(84); unsafe { crate::impls::CnmGrph2Cntrllr_GetExternalGraphTiming(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s85(_a0: usize, _a1: i32) -> i32 { hit(85); unsafe { crate::impls::CnmGrph2Cntrllr_IsGraphNodeActive(_a0, _a1) } }
+unsafe extern "C" fn s86(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize, _a7: usize, _a8: usize, _a9: usize) -> i32 { hit(86); unsafe { crate::impls::CnmGrph2Cntrllr_GetNodeDebugInfo(_a0, _a1, _a2, _a3, _a4, _a5, _a6, _a7, _a8, _a9) } }
+unsafe extern "C" fn s87(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize, _a7: usize, _a8: usize) -> i32 { hit(87); unsafe { crate::impls::CnmGrph2Cntrllr_GetNodeDebugValue(_a0, _a1, _a2, _a3, _a4, _a5, _a6, _a7, _a8) } }
+unsafe extern "C" fn s88(_a0: usize, _a1: S_Sandbox_StringToken) -> S_Sandbox_InteropData { hit(88); unsafe { crate::impls::CnmGrph2Cntrllr_GetDebugIDName(_a0, _a1) } }
+unsafe extern "C" fn s89(_a0: usize, _a1: i32, _a2: i32, _a3: usize, _a4: usize, _a5: usize) -> i32 { hit(89); unsafe { crate::impls::CnmGrph2Cntrllr_GetSyncTrackEvent(_a0, _a1, _a2, _a3, _a4, _a5) } }
+unsafe extern "C" fn s90(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize) -> i32 { hit(90); unsafe { crate::impls::CnmGrph2Cntrllr_GetStateMachineTransitionState(_a0, _a1, _a2, _a3, _a4, _a5) } }
+unsafe extern "C" fn s91(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(91); unsafe { crate::impls::CnmGrph2Cntrllr_GetSelectorState(_a0, _a1, _a2) } }
+unsafe extern "C" fn s92(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(92); unsafe { crate::impls::CnmGrph2Cntrllr_GetTransitionProgressPercentage(_a0, _a1, _a2) } }
+unsafe extern "C" fn s93(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize) -> i32 { hit(93); unsafe { crate::impls::CnmGrph2Cntrllr_GetParameterizedBlendDebugInfo(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s94(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(94); unsafe { crate::impls::CnmGrph2Cntrllr_GetBlend2DParameter(_a0, _a1, _a2) } }
+unsafe extern "C" fn s95(_a0: usize, _a1: i32, _a2: i32, _a3: usize) -> i32 { hit(95); unsafe { crate::impls::CnmGrph2Cntrllr_GetLayerWeight(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s96(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(96); unsafe { crate::impls::CnmGrph2Cntrllr_GetIKWeight(_a0, _a1, _a2) } }
+unsafe extern "C" fn s97(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(97); unsafe { crate::impls::CnmGrph2Cntrllr_HasDebuggableGraphInstance(_a0, _a1, _a2) } }
 unsafe extern "C" fn s98(_a0: usize) { hit(98);  }
 unsafe extern "C" fn s99(_a0: usize) { hit(99);  }
 unsafe extern "C" fn s100(_a0: usize) { hit(100);  }
@@ -1497,54 +1225,54 @@ unsafe extern "C" fn s108(_a0: usize) -> i32 { hit(108); unsafe { core::mem::zer
 unsafe extern "C" fn s109(_a0: usize, _a1: usize, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize) -> i32 { hit(109); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s110(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize, _a5: usize, _a6: usize, _a7: usize) -> i32 { hit(110); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s111(_a0: usize) -> S_Transform { hit(111); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s112(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(112); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s113(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(113); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s114(_a0: usize) { hit(114);  }
-unsafe extern "C" fn s115(_a0: usize) -> i32 { hit(115); 1 }
-unsafe extern "C" fn s116(_a0: usize) -> i32 { hit(116); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s117(_a0: usize) -> i32 { hit(117); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s118(_a0: usize) -> usize { hit(118); crate::trace::object(118) }
-unsafe extern "C" fn s119(_a0: usize) -> usize { hit(119); crate::trace::object(119) }
+unsafe extern "C" fn s112(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(112); unsafe { crate::impls::CnmGrph2Cntrllr_TriggerParamBool(_a0, _a1) } }
+unsafe extern "C" fn s113(_a0: usize, _a1: S_Sandbox_StringToken) -> i32 { hit(113); unsafe { crate::impls::CnmGrph2Cntrllr_IsParamBoolTriggerPending(_a0, _a1) } }
+unsafe extern "C" fn s114(_a0: usize) { hit(114); unsafe { crate::impls::CnmGrph2Rsrc_DestroyStrongHandle(_a0) } }
+unsafe extern "C" fn s115(_a0: usize) -> i32 { hit(115); unsafe { crate::impls::CnmGrph2Rsrc_IsStrongHandleValid(_a0) } }
+unsafe extern "C" fn s116(_a0: usize) -> i32 { hit(116); unsafe { crate::impls::CnmGrph2Rsrc_IsError(_a0) } }
+unsafe extern "C" fn s117(_a0: usize) -> i32 { hit(117); unsafe { crate::impls::CnmGrph2Rsrc_IsStrongHandleLoaded(_a0) } }
+unsafe extern "C" fn s118(_a0: usize) -> usize { hit(118); unsafe { crate::impls::CnmGrph2Rsrc_CopyStrongHandle(_a0) } }
+unsafe extern "C" fn s119(_a0: usize) -> usize { hit(119); unsafe { crate::impls::CnmGrph2Rsrc_GetBindingPtr(_a0) } }
 unsafe extern "C" fn s120(_a0: usize) -> S_System_Guid { hit(120); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s121(_a0: usize) -> i32 { hit(121); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s122(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(122); crate::trace::text(0) }
-unsafe extern "C" fn s123(_a0: usize) -> S_Sandbox_InteropData { hit(123); crate::trace::text(0) }
-unsafe extern "C" fn s124(_a0: usize) -> S_Sandbox_InteropData { hit(124); crate::trace::text(0) }
-unsafe extern "C" fn s125(_a0: usize) -> i32 { hit(125); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s126(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(126); crate::trace::text(0) }
-unsafe extern "C" fn s127(_a0: usize, _a1: i32) -> i32 { hit(127); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s128(_a0: usize, _a1: i32) -> f32 { hit(128); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s129(_a0: usize, _a1: i32) -> f32 { hit(129); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s130(_a0: usize, _a1: i32) -> i32 { hit(130); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s131(_a0: usize, _a1: i32, _a2: i32) -> S_Sandbox_InteropData { hit(131); crate::trace::text(0) }
-unsafe extern "C" fn s132() -> usize { hit(132); crate::trace::object(132) }
-unsafe extern "C" fn s133(_a0: usize) { hit(133);  }
+unsafe extern "C" fn s121(_a0: usize) -> i32 { hit(121); unsafe { crate::impls::CnmGrph2Rsrc_GetNumAnimationSlots(_a0) } }
+unsafe extern "C" fn s122(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(122); unsafe { crate::impls::CnmGrph2Rsrc_GetAnimationSlotName(_a0, _a1) } }
+unsafe extern "C" fn s123(_a0: usize) -> S_Sandbox_InteropData { hit(123); unsafe { crate::impls::CnmGrph2Rsrc_GetVariationID(_a0) } }
+unsafe extern "C" fn s124(_a0: usize) -> S_Sandbox_InteropData { hit(124); unsafe { crate::impls::CnmGrph2Rsrc_GetModelName(_a0) } }
+unsafe extern "C" fn s125(_a0: usize) -> i32 { hit(125); unsafe { crate::impls::CnmGrph2Rsrc_GetNumParameters(_a0) } }
+unsafe extern "C" fn s126(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(126); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterName(_a0, _a1) } }
+unsafe extern "C" fn s127(_a0: usize, _a1: i32) -> i32 { hit(127); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterType(_a0, _a1) } }
+unsafe extern "C" fn s128(_a0: usize, _a1: i32) -> f32 { hit(128); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterMin(_a0, _a1) } }
+unsafe extern "C" fn s129(_a0: usize, _a1: i32) -> f32 { hit(129); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterMax(_a0, _a1) } }
+unsafe extern "C" fn s130(_a0: usize, _a1: i32) -> i32 { hit(130); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterOptionCount(_a0, _a1) } }
+unsafe extern "C" fn s131(_a0: usize, _a1: i32, _a2: i32) -> S_Sandbox_InteropData { hit(131); unsafe { crate::impls::CnmGrph2Rsrc_GetParameterOption(_a0, _a1, _a2) } }
+unsafe extern "C" fn s132() -> usize { hit(132); unsafe { crate::impls::CnmSkltnBldr_Create() } }
+unsafe extern "C" fn s133(_a0: usize) { hit(133); unsafe { crate::impls::CnmSkltnBldr_DeleteThis(_a0) } }
 unsafe extern "C" fn s134(_a0: usize, _a1: usize, _a2: usize, _a3: usize) -> i32 { hit(134); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s135(_a0: usize, _a1: usize, _a2: i32, _a3: usize) { hit(135);  }
-unsafe extern "C" fn s136(_a0: usize, _a1: usize) -> i32 { hit(136); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s137(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(137); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s138(_a0: usize, _a1: usize, _a2: usize, _a3: i32, _a4: f32) -> i32 { hit(138); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s139(_a0: usize, _a1: usize, _a2: i32, _a3: i32, _a4: usize) -> usize { hit(139); crate::trace::object(139) }
-unsafe extern "C" fn s140(_a0: usize) { hit(140);  }
-unsafe extern "C" fn s141(_a0: usize) -> i32 { hit(141); 1 }
-unsafe extern "C" fn s142(_a0: usize) -> i32 { hit(142); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s143(_a0: usize) -> i32 { hit(143); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s144(_a0: usize) -> usize { hit(144); crate::trace::object(144) }
-unsafe extern "C" fn s145(_a0: usize) -> usize { hit(145); crate::trace::object(145) }
+unsafe extern "C" fn s135(_a0: usize, _a1: usize, _a2: i32, _a3: usize) { hit(135); unsafe { crate::impls::CnmSkltnBldr_AddBone(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s136(_a0: usize, _a1: usize) -> i32 { hit(136); unsafe { crate::impls::CnmSkltnBldr_AddFloatChannelSet(_a0, _a1) } }
+unsafe extern "C" fn s137(_a0: usize, _a1: i32, _a2: usize) -> i32 { hit(137); unsafe { crate::impls::CnmSkltnBldr_AddFloatChannel(_a0, _a1, _a2) } }
+unsafe extern "C" fn s138(_a0: usize, _a1: usize, _a2: usize, _a3: i32, _a4: f32) -> i32 { hit(138); unsafe { crate::impls::CnmSkltnBldr_AddBoneMask(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s139(_a0: usize, _a1: usize, _a2: i32, _a3: i32, _a4: usize) -> usize { hit(139); unsafe { crate::impls::CnmSkltnBldr_CreateResource(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s140(_a0: usize) { hit(140); unsafe { crate::impls::CnmSkltnRsrc_DestroyStrongHandle(_a0) } }
+unsafe extern "C" fn s141(_a0: usize) -> i32 { hit(141); unsafe { crate::impls::CnmSkltnRsrc_IsStrongHandleValid(_a0) } }
+unsafe extern "C" fn s142(_a0: usize) -> i32 { hit(142); unsafe { crate::impls::CnmSkltnRsrc_IsError(_a0) } }
+unsafe extern "C" fn s143(_a0: usize) -> i32 { hit(143); unsafe { crate::impls::CnmSkltnRsrc_IsStrongHandleLoaded(_a0) } }
+unsafe extern "C" fn s144(_a0: usize) -> usize { hit(144); unsafe { crate::impls::CnmSkltnRsrc_CopyStrongHandle(_a0) } }
+unsafe extern "C" fn s145(_a0: usize) -> usize { hit(145); unsafe { crate::impls::CnmSkltnRsrc_GetBindingPtr(_a0) } }
 unsafe extern "C" fn s146(_a0: usize) -> S_System_Guid { hit(146); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s147(_a0: usize) -> i32 { hit(147); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s148(_a0: usize, _a1: usize, _a2: usize) -> i32 { hit(148); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s149(_a0: usize) -> i32 { hit(149); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s150(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(150); crate::trace::text(0) }
-unsafe extern "C" fn s151(_a0: usize, _a1: i32) -> i32 { hit(151); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s152(_a0: usize, _a1: i32) -> S_Transform { hit(152); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s153(_a0: usize, _a1: i32) -> S_Transform { hit(153); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s154(_a0: usize) -> i32 { hit(154); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s155(_a0: usize) -> i32 { hit(155); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s156(_a0: usize) -> i32 { hit(156); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s147(_a0: usize) -> i32 { hit(147); unsafe { crate::impls::CnmSkltnRsrc_GetNumBones(_a0) } }
+unsafe extern "C" fn s148(_a0: usize, _a1: usize, _a2: usize) -> i32 { hit(148); unsafe { crate::impls::CnmSkltnRsrc_HasFloatChannel(_a0, _a1, _a2) } }
+unsafe extern "C" fn s149(_a0: usize) -> i32 { hit(149); unsafe { crate::impls::CnmSkltnRsrc_GetLowLODBoneCount(_a0) } }
+unsafe extern "C" fn s150(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(150); unsafe { crate::impls::CnmSkltnRsrc_GetBoneName(_a0, _a1) } }
+unsafe extern "C" fn s151(_a0: usize, _a1: i32) -> i32 { hit(151); unsafe { crate::impls::CnmSkltnRsrc_GetParentBoneIndex(_a0, _a1) } }
+unsafe extern "C" fn s152(_a0: usize, _a1: i32) -> S_Transform { hit(152); unsafe { crate::impls::CnmSkltnRsrc_GetBoneParentSpaceTransformS2(_a0, _a1) } }
+unsafe extern "C" fn s153(_a0: usize, _a1: i32) -> S_Transform { hit(153); unsafe { crate::impls::CnmSkltnRsrc_GetBoneModelSpaceTransformS2(_a0, _a1) } }
+unsafe extern "C" fn s154(_a0: usize) -> i32 { hit(154); unsafe { crate::impls::CnmSkltnRsrc_IsPropSkeleton(_a0) } }
+unsafe extern "C" fn s155(_a0: usize) -> i32 { hit(155); unsafe { crate::impls::CnmSkltnRsrc_HasSyntheticRootBone(_a0) } }
+unsafe extern "C" fn s156(_a0: usize) -> i32 { hit(156); unsafe { crate::impls::CnmSkltnRsrc_GetNumSecondarySkeletons(_a0) } }
 unsafe extern "C" fn s157(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(157); crate::trace::text(0) }
-unsafe extern "C" fn s158(_a0: usize) -> i32 { hit(158); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s159(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(159); crate::trace::text(0) }
+unsafe extern "C" fn s158(_a0: usize) -> i32 { hit(158); unsafe { crate::impls::CnmSkltnRsrc_GetNumMaskDefinitions(_a0) } }
+unsafe extern "C" fn s159(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(159); unsafe { crate::impls::CnmSkltnRsrc_GetMaskDefinitionName(_a0, _a1) } }
 unsafe extern "C" fn s160(_a0: usize) { hit(160);  }
 unsafe extern "C" fn s161() -> usize { hit(161); crate::trace::object(161) }
 unsafe extern "C" fn s162(_a0: usize) -> i32 { hit(162); unsafe { core::mem::zeroed() } }
@@ -1556,89 +1284,89 @@ unsafe extern "C" fn s167(_a0: usize, _a1: i32, _a2: i32) { hit(167);  }
 unsafe extern "C" fn s168(_a0: usize, _a1: i32, _a2: i32) { hit(168);  }
 unsafe extern "C" fn s169(_a0: usize) -> usize { hit(169); _a0 }
 unsafe extern "C" fn s170(_a0: usize) -> usize { hit(170); _a0 }
-unsafe extern "C" fn s171(_a0: usize) -> usize { hit(171); crate::trace::object(171) }
-unsafe extern "C" fn s172(_a0: usize) -> usize { hit(172); crate::trace::object(172) }
-unsafe extern "C" fn s173(_a0: usize) -> i16 { hit(173); crate::state::get::<i16>(_a0, 3) }
-unsafe extern "C" fn s174(_a0: usize, _a1: i16) { hit(174); crate::state::set(_a0, 3, _a1) }
-unsafe extern "C" fn s175(_a0: usize) -> i16 { hit(175); crate::state::get::<i16>(_a0, 4) }
-unsafe extern "C" fn s176(_a0: usize, _a1: i16) { hit(176); crate::state::set(_a0, 4, _a1) }
-unsafe extern "C" fn s177(_a0: usize) -> i32 { hit(177); crate::state::get::<i32>(_a0, 5) }
-unsafe extern "C" fn s178(_a0: usize, _a1: i32) { hit(178); crate::state::set(_a0, 5, _a1) }
-unsafe extern "C" fn s179(_a0: usize) -> f32 { hit(179); crate::state::get::<f32>(_a0, 6) }
-unsafe extern "C" fn s180(_a0: usize, _a1: f32) { hit(180); crate::state::set(_a0, 6, _a1) }
+unsafe extern "C" fn s171(_a0: usize) -> usize { hit(171); crate::anim2::builder::node(_a0, "CAnimationPoseNode") }
+unsafe extern "C" fn s172(_a0: usize) -> usize { hit(172); crate::anim2::builder::part(_a0, "m_inputTimeRemapRange") }
+unsafe extern "C" fn s173(_a0: usize) -> i16 { hit(173); crate::anim2::builder::get::<i16>(_a0, "m_dataSlotIdx") }
+unsafe extern "C" fn s174(_a0: usize, _a1: i16) { hit(174); crate::anim2::builder::set(_a0, "m_dataSlotIdx", _a1) }
+unsafe extern "C" fn s175(_a0: usize) -> i16 { hit(175); crate::anim2::builder::get::<i16>(_a0, "m_poseTimeValueNodeIdx") }
+unsafe extern "C" fn s176(_a0: usize, _a1: i16) { hit(176); crate::anim2::builder::set(_a0, "m_poseTimeValueNodeIdx", _a1) }
+unsafe extern "C" fn s177(_a0: usize) -> i32 { hit(177); crate::anim2::builder::get::<i32>(_a0, "m_useFramesAsInput") }
+unsafe extern "C" fn s178(_a0: usize, _a1: i32) { hit(178); crate::anim2::builder::set(_a0, "m_useFramesAsInput", _a1) }
+unsafe extern "C" fn s179(_a0: usize) -> f32 { hit(179); crate::anim2::builder::get::<f32>(_a0, "m_userSpecifiedTime") }
+unsafe extern "C" fn s180(_a0: usize, _a1: f32) { hit(180); crate::anim2::builder::set(_a0, "m_userSpecifiedTime", _a1) }
 unsafe extern "C" fn s181(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(181); crate::trace::text(unsafe { crate::impls::CAttachment_GetInfluenceName(_a0, _a1) }) }
 unsafe extern "C" fn s182(_a0: usize, _a1: i32) -> S_Vector3 { hit(182); unsafe { crate::impls::CAttachment_GetInfluenceOffset(_a0, _a1) } }
 unsafe extern "C" fn s183(_a0: usize, _a1: i32) -> S_Rotation { hit(183); unsafe { crate::impls::CAttachment_GetInfluenceRotation(_a0, _a1) } }
 unsafe extern "C" fn s184(_a0: usize) -> S_Sandbox_InteropData { hit(184); crate::trace::text(unsafe { crate::impls::Get__CAttachment_m_name(_a0) }) }
 unsafe extern "C" fn s185(_a0: usize, _a1: usize) { hit(185);  }
 unsafe extern "C" fn s186(_a0: usize) -> u8 { hit(186); unsafe { crate::impls::Get__CAttachment_m_nInfluences(_a0) } }
-unsafe extern "C" fn s187(_a0: usize, _a1: u8) { hit(187); crate::state::set(_a0, 7, _a1) }
+unsafe extern "C" fn s187(_a0: usize, _a1: u8) { hit(187); crate::state::set(_a0, 1, _a1) }
 unsafe extern "C" fn s188(_a0: usize) -> i32 { hit(188); unsafe { crate::impls::Get__CAttachment_m_bIgnoreRotation(_a0) } }
-unsafe extern "C" fn s189(_a0: usize, _a1: i32) { hit(189); crate::state::set(_a0, 8, _a1) }
+unsafe extern "C" fn s189(_a0: usize, _a1: i32) { hit(189); crate::state::set(_a0, 2, _a1) }
 unsafe extern "C" fn s190() -> usize { hit(190); unsafe { crate::impls::CBinauralEffect_Create() } }
 unsafe extern "C" fn s191(_a0: usize) { hit(191); unsafe { crate::impls::CBinauralEffect_Dispose(_a0) } }
 unsafe extern "C" fn s192(_a0: usize, _a1: usize, _a2: f32, _a3: i32, _a4: usize, _a5: usize) { hit(192); unsafe { crate::impls::CBinauralEffect_Apply(_a0, _a1, _a2, _a3, _a4, _a5) } }
 unsafe extern "C" fn s193(_a0: usize) -> usize { hit(193); _a0 }
 unsafe extern "C" fn s194(_a0: usize) -> usize { hit(194); _a0 }
-unsafe extern "C" fn s195(_a0: usize) -> usize { hit(195); crate::trace::object(195) }
-unsafe extern "C" fn s196(_a0: usize) -> usize { hit(196); crate::trace::object(196) }
-unsafe extern "C" fn s197(_a0: usize) -> usize { hit(197); crate::trace::object(197) }
-unsafe extern "C" fn s198(_a0: usize) -> i32 { hit(198); crate::state::get::<i32>(_a0, 9) }
-unsafe extern "C" fn s199(_a0: usize, _a1: i32) { hit(199); crate::state::set(_a0, 9, _a1) }
-unsafe extern "C" fn s200(_a0: usize) -> i16 { hit(200); crate::state::get::<i16>(_a0, 10) }
-unsafe extern "C" fn s201(_a0: usize, _a1: i16) { hit(201); crate::state::set(_a0, 10, _a1) }
+unsafe extern "C" fn s195(_a0: usize) -> usize { hit(195); crate::anim2::builder::node(_a0, "CBlend1DNode") }
+unsafe extern "C" fn s196(_a0: usize) -> usize { hit(196); crate::anim2::builder::part(_a0, "m_blendRanges") }
+unsafe extern "C" fn s197(_a0: usize) -> usize { hit(197); crate::anim2::builder::part(_a0, "m_sourceNodeIndices") }
+unsafe extern "C" fn s198(_a0: usize) -> i32 { hit(198); crate::anim2::builder::get::<i32>(_a0, "m_allowLooping") }
+unsafe extern "C" fn s199(_a0: usize, _a1: i32) { hit(199); crate::anim2::builder::set(_a0, "m_allowLooping", _a1) }
+unsafe extern "C" fn s200(_a0: usize) -> i16 { hit(200); crate::anim2::builder::get::<i16>(_a0, "m_parameterValueNodeIdx") }
+unsafe extern "C" fn s201(_a0: usize, _a1: i16) { hit(201); crate::anim2::builder::set(_a0, "m_parameterValueNodeIdx", _a1) }
 unsafe extern "C" fn s202(_a0: usize) -> usize { hit(202); _a0 }
 unsafe extern "C" fn s203(_a0: usize) -> usize { hit(203); _a0 }
-unsafe extern "C" fn s204(_a0: usize) -> usize { hit(204); crate::trace::object(204) }
-unsafe extern "C" fn s205(_a0: usize) -> usize { hit(205); crate::trace::object(205) }
-unsafe extern "C" fn s206(_a0: usize) -> usize { hit(206); crate::trace::object(206) }
-unsafe extern "C" fn s207(_a0: usize) -> usize { hit(207); crate::trace::object(207) }
-unsafe extern "C" fn s208(_a0: usize) -> usize { hit(208); crate::trace::object(208) }
-unsafe extern "C" fn s209(_a0: usize) -> i32 { hit(209); crate::state::get::<i32>(_a0, 11) }
-unsafe extern "C" fn s210(_a0: usize, _a1: i32) { hit(210); crate::state::set(_a0, 11, _a1) }
-unsafe extern "C" fn s211(_a0: usize) -> i16 { hit(211); crate::state::get::<i16>(_a0, 12) }
-unsafe extern "C" fn s212(_a0: usize, _a1: i16) { hit(212); crate::state::set(_a0, 12, _a1) }
-unsafe extern "C" fn s213(_a0: usize) -> i16 { hit(213); crate::state::get::<i16>(_a0, 13) }
-unsafe extern "C" fn s214(_a0: usize, _a1: i16) { hit(214); crate::state::set(_a0, 13, _a1) }
+unsafe extern "C" fn s204(_a0: usize) -> usize { hit(204); crate::anim2::builder::node(_a0, "CBlend2DNode") }
+unsafe extern "C" fn s205(_a0: usize) -> usize { hit(205); crate::anim2::builder::part(_a0, "m_hullIndices") }
+unsafe extern "C" fn s206(_a0: usize) -> usize { hit(206); crate::anim2::builder::part(_a0, "m_indices") }
+unsafe extern "C" fn s207(_a0: usize) -> usize { hit(207); crate::anim2::builder::part(_a0, "m_sourceNodeIndices") }
+unsafe extern "C" fn s208(_a0: usize) -> usize { hit(208); crate::anim2::builder::part(_a0, "m_values") }
+unsafe extern "C" fn s209(_a0: usize) -> i32 { hit(209); crate::anim2::builder::get::<i32>(_a0, "m_allowLooping") }
+unsafe extern "C" fn s210(_a0: usize, _a1: i32) { hit(210); crate::anim2::builder::set(_a0, "m_allowLooping", _a1) }
+unsafe extern "C" fn s211(_a0: usize) -> i16 { hit(211); crate::anim2::builder::get::<i16>(_a0, "m_inputParameterNodeIdx0") }
+unsafe extern "C" fn s212(_a0: usize, _a1: i16) { hit(212); crate::anim2::builder::set(_a0, "m_inputParameterNodeIdx0", _a1) }
+unsafe extern "C" fn s213(_a0: usize) -> i16 { hit(213); crate::anim2::builder::get::<i16>(_a0, "m_inputParameterNodeIdx1") }
+unsafe extern "C" fn s214(_a0: usize, _a1: i16) { hit(214); crate::anim2::builder::set(_a0, "m_inputParameterNodeIdx1", _a1) }
 unsafe extern "C" fn s215(_a0: usize) -> usize { hit(215); _a0 }
 unsafe extern "C" fn s216(_a0: usize) -> usize { hit(216); _a0 }
-unsafe extern "C" fn s217(_a0: usize) -> usize { hit(217); crate::trace::object(217) }
-unsafe extern "C" fn s218(_a0: usize) -> i16 { hit(218); crate::state::get::<i16>(_a0, 14) }
-unsafe extern "C" fn s219(_a0: usize, _a1: i16) { hit(219); crate::state::set(_a0, 14, _a1) }
-unsafe extern "C" fn s220(_a0: usize) -> i16 { hit(220); crate::state::get::<i16>(_a0, 15) }
-unsafe extern "C" fn s221(_a0: usize, _a1: i16) { hit(221); crate::state::set(_a0, 15, _a1) }
-unsafe extern "C" fn s222(_a0: usize) -> i16 { hit(222); crate::state::get::<i16>(_a0, 16) }
-unsafe extern "C" fn s223(_a0: usize, _a1: i16) { hit(223); crate::state::set(_a0, 16, _a1) }
+unsafe extern "C" fn s217(_a0: usize) -> usize { hit(217); crate::anim2::builder::node(_a0, "CBoneMaskBlendNode") }
+unsafe extern "C" fn s218(_a0: usize) -> i16 { hit(218); crate::anim2::builder::get::<i16>(_a0, "m_blendWeightValueNodeIdx") }
+unsafe extern "C" fn s219(_a0: usize, _a1: i16) { hit(219); crate::anim2::builder::set(_a0, "m_blendWeightValueNodeIdx", _a1) }
+unsafe extern "C" fn s220(_a0: usize) -> i16 { hit(220); crate::anim2::builder::get::<i16>(_a0, "m_sourceMaskNodeIdx") }
+unsafe extern "C" fn s221(_a0: usize, _a1: i16) { hit(221); crate::anim2::builder::set(_a0, "m_sourceMaskNodeIdx", _a1) }
+unsafe extern "C" fn s222(_a0: usize) -> i16 { hit(222); crate::anim2::builder::get::<i16>(_a0, "m_targetMaskNodeIdx") }
+unsafe extern "C" fn s223(_a0: usize, _a1: i16) { hit(223); crate::anim2::builder::set(_a0, "m_targetMaskNodeIdx", _a1) }
 unsafe extern "C" fn s224(_a0: usize) -> usize { hit(224); _a0 }
 unsafe extern "C" fn s225(_a0: usize) -> usize { hit(225); _a0 }
-unsafe extern "C" fn s226(_a0: usize) -> usize { hit(226); crate::trace::object(226) }
-unsafe extern "C" fn s227(_a0: usize, _a1: u32) { hit(227);  }
+unsafe extern "C" fn s226(_a0: usize) -> usize { hit(226); crate::anim2::builder::node(_a0, "CBoneMaskNode") }
+unsafe extern "C" fn s227(_a0: usize, _a1: u32) { hit(227); crate::anim2::builder::set_id(_a0, "m_boneMaskID", _a1) }
 unsafe extern "C" fn s228(_a0: usize) -> usize { hit(228); _a0 }
 unsafe extern "C" fn s229(_a0: usize) -> usize { hit(229); _a0 }
-unsafe extern "C" fn s230(_a0: usize) -> usize { hit(230); crate::trace::object(230) }
-unsafe extern "C" fn s231(_a0: usize) -> usize { hit(231); crate::trace::object(231) }
-unsafe extern "C" fn s232(_a0: usize) -> usize { hit(232); crate::trace::object(232) }
-unsafe extern "C" fn s233(_a0: usize) -> f32 { hit(233); crate::state::get::<f32>(_a0, 17) }
-unsafe extern "C" fn s234(_a0: usize, _a1: f32) { hit(234); crate::state::set(_a0, 17, _a1) }
-unsafe extern "C" fn s235(_a0: usize) -> i16 { hit(235); crate::state::get::<i16>(_a0, 18) }
-unsafe extern "C" fn s236(_a0: usize, _a1: i16) { hit(236); crate::state::set(_a0, 18, _a1) }
-unsafe extern "C" fn s237(_a0: usize) -> i16 { hit(237); crate::state::get::<i16>(_a0, 19) }
-unsafe extern "C" fn s238(_a0: usize, _a1: i16) { hit(238); crate::state::set(_a0, 19, _a1) }
-unsafe extern "C" fn s239(_a0: usize) -> i32 { hit(239); crate::state::get::<i32>(_a0, 20) }
-unsafe extern "C" fn s240(_a0: usize, _a1: i32) { hit(240); crate::state::set(_a0, 20, _a1) }
+unsafe extern "C" fn s230(_a0: usize) -> usize { hit(230); crate::anim2::builder::node(_a0, "CBoneMaskSelectorNode") }
+unsafe extern "C" fn s231(_a0: usize) -> usize { hit(231); crate::anim2::builder::part(_a0, "m_maskNodeIndices") }
+unsafe extern "C" fn s232(_a0: usize) -> usize { hit(232); crate::anim2::builder::part(_a0, "m_parameterValues") }
+unsafe extern "C" fn s233(_a0: usize) -> f32 { hit(233); crate::anim2::builder::get::<f32>(_a0, "m_blendTime") }
+unsafe extern "C" fn s234(_a0: usize, _a1: f32) { hit(234); crate::anim2::builder::set(_a0, "m_blendTime", _a1) }
+unsafe extern "C" fn s235(_a0: usize) -> i16 { hit(235); crate::anim2::builder::get::<i16>(_a0, "m_defaultMaskNodeIdx") }
+unsafe extern "C" fn s236(_a0: usize, _a1: i16) { hit(236); crate::anim2::builder::set(_a0, "m_defaultMaskNodeIdx", _a1) }
+unsafe extern "C" fn s237(_a0: usize) -> i16 { hit(237); crate::anim2::builder::get::<i16>(_a0, "m_parameterValueNodeIdx") }
+unsafe extern "C" fn s238(_a0: usize, _a1: i16) { hit(238); crate::anim2::builder::set(_a0, "m_parameterValueNodeIdx", _a1) }
+unsafe extern "C" fn s239(_a0: usize) -> i32 { hit(239); crate::anim2::builder::get::<i32>(_a0, "m_switchDynamically") }
+unsafe extern "C" fn s240(_a0: usize, _a1: i32) { hit(240); crate::anim2::builder::set(_a0, "m_switchDynamically", _a1) }
 unsafe extern "C" fn s241(_a0: usize) -> usize { hit(241); _a0 }
 unsafe extern "C" fn s242(_a0: usize) -> usize { hit(242); _a0 }
-unsafe extern "C" fn s243(_a0: usize) -> usize { hit(243); crate::trace::object(243) }
-unsafe extern "C" fn s244(_a0: usize) -> f32 { hit(244); crate::state::get::<f32>(_a0, 21) }
-unsafe extern "C" fn s245(_a0: usize, _a1: f32) { hit(245); crate::state::set(_a0, 21, _a1) }
-unsafe extern "C" fn s246(_a0: usize) -> i16 { hit(246); crate::state::get::<i16>(_a0, 22) }
-unsafe extern "C" fn s247(_a0: usize, _a1: i16) { hit(247); crate::state::set(_a0, 22, _a1) }
-unsafe extern "C" fn s248(_a0: usize) -> i32 { hit(248); crate::state::get::<i32>(_a0, 23) }
-unsafe extern "C" fn s249(_a0: usize, _a1: i32) { hit(249); crate::state::set(_a0, 23, _a1) }
-unsafe extern "C" fn s250(_a0: usize) -> i16 { hit(250); crate::state::get::<i16>(_a0, 24) }
-unsafe extern "C" fn s251(_a0: usize, _a1: i16) { hit(251); crate::state::set(_a0, 24, _a1) }
-unsafe extern "C" fn s252(_a0: usize) -> i16 { hit(252); crate::state::get::<i16>(_a0, 25) }
-unsafe extern "C" fn s253(_a0: usize, _a1: i16) { hit(253); crate::state::set(_a0, 25, _a1) }
+unsafe extern "C" fn s243(_a0: usize) -> usize { hit(243); crate::anim2::builder::node(_a0, "CBoneMaskSwitchNode") }
+unsafe extern "C" fn s244(_a0: usize) -> f32 { hit(244); crate::anim2::builder::get::<f32>(_a0, "m_blendTime") }
+unsafe extern "C" fn s245(_a0: usize, _a1: f32) { hit(245); crate::anim2::builder::set(_a0, "m_blendTime", _a1) }
+unsafe extern "C" fn s246(_a0: usize) -> i16 { hit(246); crate::anim2::builder::get::<i16>(_a0, "m_falseMaskNodeIdx") }
+unsafe extern "C" fn s247(_a0: usize, _a1: i16) { hit(247); crate::anim2::builder::set(_a0, "m_falseMaskNodeIdx", _a1) }
+unsafe extern "C" fn s248(_a0: usize) -> i32 { hit(248); crate::anim2::builder::get::<i32>(_a0, "m_switchDynamically") }
+unsafe extern "C" fn s249(_a0: usize, _a1: i32) { hit(249); crate::anim2::builder::set(_a0, "m_switchDynamically", _a1) }
+unsafe extern "C" fn s250(_a0: usize) -> i16 { hit(250); crate::anim2::builder::get::<i16>(_a0, "m_switchValueNodeIdx") }
+unsafe extern "C" fn s251(_a0: usize, _a1: i16) { hit(251); crate::anim2::builder::set(_a0, "m_switchValueNodeIdx", _a1) }
+unsafe extern "C" fn s252(_a0: usize) -> i16 { hit(252); crate::anim2::builder::get::<i16>(_a0, "m_trueMaskNodeIdx") }
+unsafe extern "C" fn s253(_a0: usize, _a1: i16) { hit(253); crate::anim2::builder::set(_a0, "m_trueMaskNodeIdx", _a1) }
 unsafe extern "C" fn s254(_a0: usize, _a1: usize) { hit(254); unsafe { crate::impls::CBuilderHitBox_SetBoneName(_a0, _a1) } }
 unsafe extern "C" fn s255(_a0: usize, _a1: usize) { hit(255); unsafe { crate::impls::CBuilderHitBox_SetSurface(_a0, _a1) } }
 unsafe extern "C" fn s256(_a0: usize, _a1: usize) { hit(256); unsafe { crate::impls::CBuilderHitBox_AddTag(_a0, _a1) } }
@@ -1650,326 +1378,326 @@ unsafe extern "C" fn s261(_a0: usize, _a1: usize) { hit(261);  }
 unsafe extern "C" fn s262(_a0: usize, _a1: usize) { hit(262);  }
 unsafe extern "C" fn s263(_a0: usize) -> usize { hit(263); _a0 }
 unsafe extern "C" fn s264(_a0: usize) -> usize { hit(264); _a0 }
-unsafe extern "C" fn s265(_a0: usize) -> usize { hit(265); crate::trace::object(265) }
-unsafe extern "C" fn s266(_a0: usize) -> i32 { hit(266); crate::state::get::<i32>(_a0, 26) }
-unsafe extern "C" fn s267(_a0: usize, _a1: i32) { hit(267); crate::state::set(_a0, 26, _a1) }
-unsafe extern "C" fn s268(_a0: usize) -> i16 { hit(268); crate::state::get::<i16>(_a0, 27) }
-unsafe extern "C" fn s269(_a0: usize, _a1: i16) { hit(269); crate::state::set(_a0, 27, _a1) }
+unsafe extern "C" fn s265(_a0: usize) -> usize { hit(265); crate::anim2::builder::node(_a0, "CCachedBoolNode") }
+unsafe extern "C" fn s266(_a0: usize) -> i32 { hit(266); crate::anim2::builder::get::<i32>(_a0, "m_cacheOnInit") }
+unsafe extern "C" fn s267(_a0: usize, _a1: i32) { hit(267); crate::anim2::builder::set(_a0, "m_cacheOnInit", _a1) }
+unsafe extern "C" fn s268(_a0: usize) -> i16 { hit(268); crate::anim2::builder::get::<i16>(_a0, "m_sourceNodeIdx") }
+unsafe extern "C" fn s269(_a0: usize, _a1: i16) { hit(269); crate::anim2::builder::set(_a0, "m_sourceNodeIdx", _a1) }
 unsafe extern "C" fn s270(_a0: usize) -> usize { hit(270); _a0 }
 unsafe extern "C" fn s271(_a0: usize) -> usize { hit(271); _a0 }
-unsafe extern "C" fn s272(_a0: usize) -> usize { hit(272); crate::trace::object(272) }
-unsafe extern "C" fn s273(_a0: usize) -> i32 { hit(273); crate::state::get::<i32>(_a0, 28) }
-unsafe extern "C" fn s274(_a0: usize, _a1: i32) { hit(274); crate::state::set(_a0, 28, _a1) }
-unsafe extern "C" fn s275(_a0: usize) -> i16 { hit(275); crate::state::get::<i16>(_a0, 29) }
-unsafe extern "C" fn s276(_a0: usize, _a1: i16) { hit(276); crate::state::set(_a0, 29, _a1) }
+unsafe extern "C" fn s272(_a0: usize) -> usize { hit(272); crate::anim2::builder::node(_a0, "CCachedFloatNode") }
+unsafe extern "C" fn s273(_a0: usize) -> i32 { hit(273); crate::anim2::builder::get::<i32>(_a0, "m_cacheOnInit") }
+unsafe extern "C" fn s274(_a0: usize, _a1: i32) { hit(274); crate::anim2::builder::set(_a0, "m_cacheOnInit", _a1) }
+unsafe extern "C" fn s275(_a0: usize) -> i16 { hit(275); crate::anim2::builder::get::<i16>(_a0, "m_sourceNodeIdx") }
+unsafe extern "C" fn s276(_a0: usize, _a1: i16) { hit(276); crate::anim2::builder::set(_a0, "m_sourceNodeIdx", _a1) }
 unsafe extern "C" fn s277(_a0: usize) -> usize { hit(277); _a0 }
 unsafe extern "C" fn s278(_a0: usize) -> usize { hit(278); _a0 }
-unsafe extern "C" fn s279(_a0: usize) -> usize { hit(279); crate::trace::object(279) }
-unsafe extern "C" fn s280(_a0: usize) -> i32 { hit(280); crate::state::get::<i32>(_a0, 30) }
-unsafe extern "C" fn s281(_a0: usize, _a1: i32) { hit(281); crate::state::set(_a0, 30, _a1) }
-unsafe extern "C" fn s282(_a0: usize) -> i16 { hit(282); crate::state::get::<i16>(_a0, 31) }
-unsafe extern "C" fn s283(_a0: usize, _a1: i16) { hit(283); crate::state::set(_a0, 31, _a1) }
+unsafe extern "C" fn s279(_a0: usize) -> usize { hit(279); crate::anim2::builder::node(_a0, "CCachedIDNode") }
+unsafe extern "C" fn s280(_a0: usize) -> i32 { hit(280); crate::anim2::builder::get::<i32>(_a0, "m_cacheOnInit") }
+unsafe extern "C" fn s281(_a0: usize, _a1: i32) { hit(281); crate::anim2::builder::set(_a0, "m_cacheOnInit", _a1) }
+unsafe extern "C" fn s282(_a0: usize) -> i16 { hit(282); crate::anim2::builder::get::<i16>(_a0, "m_sourceNodeIdx") }
+unsafe extern "C" fn s283(_a0: usize, _a1: i16) { hit(283); crate::anim2::builder::set(_a0, "m_sourceNodeIdx", _a1) }
 unsafe extern "C" fn s284(_a0: usize) -> usize { hit(284); _a0 }
 unsafe extern "C" fn s285(_a0: usize) -> usize { hit(285); _a0 }
-unsafe extern "C" fn s286(_a0: usize) -> usize { hit(286); crate::trace::object(286) }
-unsafe extern "C" fn s287(_a0: usize) -> i32 { hit(287); crate::state::get::<i32>(_a0, 32) }
-unsafe extern "C" fn s288(_a0: usize, _a1: i32) { hit(288); crate::state::set(_a0, 32, _a1) }
-unsafe extern "C" fn s289(_a0: usize) -> i16 { hit(289); crate::state::get::<i16>(_a0, 33) }
-unsafe extern "C" fn s290(_a0: usize, _a1: i16) { hit(290); crate::state::set(_a0, 33, _a1) }
+unsafe extern "C" fn s286(_a0: usize) -> usize { hit(286); crate::anim2::builder::node(_a0, "CCachedTargetNode") }
+unsafe extern "C" fn s287(_a0: usize) -> i32 { hit(287); crate::anim2::builder::get::<i32>(_a0, "m_cacheOnInit") }
+unsafe extern "C" fn s288(_a0: usize, _a1: i32) { hit(288); crate::anim2::builder::set(_a0, "m_cacheOnInit", _a1) }
+unsafe extern "C" fn s289(_a0: usize) -> i16 { hit(289); crate::anim2::builder::get::<i16>(_a0, "m_sourceNodeIdx") }
+unsafe extern "C" fn s290(_a0: usize, _a1: i16) { hit(290); crate::anim2::builder::set(_a0, "m_sourceNodeIdx", _a1) }
 unsafe extern "C" fn s291(_a0: usize) -> usize { hit(291); _a0 }
 unsafe extern "C" fn s292(_a0: usize) -> usize { hit(292); _a0 }
-unsafe extern "C" fn s293(_a0: usize) -> usize { hit(293); crate::trace::object(293) }
-unsafe extern "C" fn s294(_a0: usize) -> i32 { hit(294); crate::state::get::<i32>(_a0, 34) }
-unsafe extern "C" fn s295(_a0: usize, _a1: i32) { hit(295); crate::state::set(_a0, 34, _a1) }
-unsafe extern "C" fn s296(_a0: usize) -> i16 { hit(296); crate::state::get::<i16>(_a0, 35) }
-unsafe extern "C" fn s297(_a0: usize, _a1: i16) { hit(297); crate::state::set(_a0, 35, _a1) }
+unsafe extern "C" fn s293(_a0: usize) -> usize { hit(293); crate::anim2::builder::node(_a0, "CCachedVectorNode") }
+unsafe extern "C" fn s294(_a0: usize) -> i32 { hit(294); crate::anim2::builder::get::<i32>(_a0, "m_cacheOnInit") }
+unsafe extern "C" fn s295(_a0: usize, _a1: i32) { hit(295); crate::anim2::builder::set(_a0, "m_cacheOnInit", _a1) }
+unsafe extern "C" fn s296(_a0: usize) -> i16 { hit(296); crate::anim2::builder::get::<i16>(_a0, "m_sourceNodeIdx") }
+unsafe extern "C" fn s297(_a0: usize, _a1: i16) { hit(297); crate::anim2::builder::set(_a0, "m_sourceNodeIdx", _a1) }
 unsafe extern "C" fn s298(_a0: usize) -> usize { hit(298); _a0 }
 unsafe extern "C" fn s299(_a0: usize) -> usize { hit(299); _a0 }
-unsafe extern "C" fn s300(_a0: usize) -> usize { hit(300); crate::trace::object(300) }
-unsafe extern "C" fn s301(_a0: usize) -> usize { hit(301); crate::trace::object(301) }
-unsafe extern "C" fn s302(_a0: usize) -> i32 { hit(302); crate::state::get::<i32>(_a0, 36) }
-unsafe extern "C" fn s303(_a0: usize, _a1: i32) { hit(303); crate::state::set(_a0, 36, _a1) }
-unsafe extern "C" fn s304(_a0: usize) -> i16 { hit(304); crate::state::get::<i16>(_a0, 37) }
-unsafe extern "C" fn s305(_a0: usize, _a1: i16) { hit(305); crate::state::set(_a0, 37, _a1) }
-unsafe extern "C" fn s306(_a0: usize) -> i16 { hit(306); crate::state::get::<i16>(_a0, 38) }
-unsafe extern "C" fn s307(_a0: usize, _a1: i16) { hit(307); crate::state::set(_a0, 38, _a1) }
-unsafe extern "C" fn s308(_a0: usize) -> i16 { hit(308); crate::state::get::<i16>(_a0, 39) }
-unsafe extern "C" fn s309(_a0: usize, _a1: i16) { hit(309); crate::state::set(_a0, 39, _a1) }
-unsafe extern "C" fn s310(_a0: usize) -> i32 { hit(310); crate::state::get::<i32>(_a0, 40) }
-unsafe extern "C" fn s311(_a0: usize, _a1: i32) { hit(311); crate::state::set(_a0, 40, _a1) }
-unsafe extern "C" fn s312(_a0: usize) -> f32 { hit(312); crate::state::get::<f32>(_a0, 41) }
-unsafe extern "C" fn s313(_a0: usize, _a1: f32) { hit(313); crate::state::set(_a0, 41, _a1) }
-unsafe extern "C" fn s314(_a0: usize) -> i32 { hit(314); crate::state::get::<i32>(_a0, 42) }
-unsafe extern "C" fn s315(_a0: usize, _a1: i32) { hit(315); crate::state::set(_a0, 42, _a1) }
+unsafe extern "C" fn s300(_a0: usize) -> usize { hit(300); crate::anim2::builder::node(_a0, "CClipNode") }
+unsafe extern "C" fn s301(_a0: usize) -> usize { hit(301); crate::anim2::builder::part(_a0, "m_graphEvents") }
+unsafe extern "C" fn s302(_a0: usize) -> i32 { hit(302); crate::anim2::builder::get::<i32>(_a0, "m_allowLooping") }
+unsafe extern "C" fn s303(_a0: usize, _a1: i32) { hit(303); crate::anim2::builder::set(_a0, "m_allowLooping", _a1) }
+unsafe extern "C" fn s304(_a0: usize) -> i16 { hit(304); crate::anim2::builder::get::<i16>(_a0, "m_dataSlotIdx") }
+unsafe extern "C" fn s305(_a0: usize, _a1: i16) { hit(305); crate::anim2::builder::set(_a0, "m_dataSlotIdx", _a1) }
+unsafe extern "C" fn s306(_a0: usize) -> i16 { hit(306); crate::anim2::builder::get::<i16>(_a0, "m_playInReverseValueNodeIdx") }
+unsafe extern "C" fn s307(_a0: usize, _a1: i16) { hit(307); crate::anim2::builder::set(_a0, "m_playInReverseValueNodeIdx", _a1) }
+unsafe extern "C" fn s308(_a0: usize) -> i16 { hit(308); crate::anim2::builder::get::<i16>(_a0, "m_resetTimeValueNodeIdx") }
+unsafe extern "C" fn s309(_a0: usize, _a1: i16) { hit(309); crate::anim2::builder::set(_a0, "m_resetTimeValueNodeIdx", _a1) }
+unsafe extern "C" fn s310(_a0: usize) -> i32 { hit(310); crate::anim2::builder::get::<i32>(_a0, "m_sampleRootMotion") }
+unsafe extern "C" fn s311(_a0: usize, _a1: i32) { hit(311); crate::anim2::builder::set(_a0, "m_sampleRootMotion", _a1) }
+unsafe extern "C" fn s312(_a0: usize) -> f32 { hit(312); crate::anim2::builder::get::<f32>(_a0, "m_speedMultiplier") }
+unsafe extern "C" fn s313(_a0: usize, _a1: f32) { hit(313); crate::anim2::builder::set(_a0, "m_speedMultiplier", _a1) }
+unsafe extern "C" fn s314(_a0: usize) -> i32 { hit(314); crate::anim2::builder::get::<i32>(_a0, "m_startSyncEventOffset") }
+unsafe extern "C" fn s315(_a0: usize, _a1: i32) { hit(315); crate::anim2::builder::set(_a0, "m_startSyncEventOffset", _a1) }
 unsafe extern "C" fn s316(_a0: usize) -> usize { hit(316); _a0 }
 unsafe extern "C" fn s317(_a0: usize) -> usize { hit(317); _a0 }
-unsafe extern "C" fn s318(_a0: usize) -> usize { hit(318); crate::trace::object(318) }
-unsafe extern "C" fn s319(_a0: usize) -> usize { hit(319); crate::trace::object(319) }
-unsafe extern "C" fn s320(_a0: usize) -> usize { hit(320); crate::trace::object(320) }
+unsafe extern "C" fn s318(_a0: usize) -> usize { hit(318); crate::anim2::builder::node(_a0, "CClipSelectorNode") }
+unsafe extern "C" fn s319(_a0: usize) -> usize { hit(319); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
+unsafe extern "C" fn s320(_a0: usize) -> usize { hit(320); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
 unsafe extern "C" fn s321(_a0: usize) -> usize { hit(321); _a0 }
 unsafe extern "C" fn s322(_a0: usize) -> usize { hit(322); _a0 }
-unsafe extern "C" fn s323(_a0: usize) -> usize { hit(323); crate::trace::object(323) }
-unsafe extern "C" fn s324(_a0: usize) -> i32 { hit(324); crate::state::get::<i32>(_a0, 43) }
-unsafe extern "C" fn s325(_a0: usize, _a1: i32) { hit(325); crate::state::set(_a0, 43, _a1) }
+unsafe extern "C" fn s323(_a0: usize) -> usize { hit(323); crate::anim2::builder::node(_a0, "CConstBoolNode") }
+unsafe extern "C" fn s324(_a0: usize) -> i32 { hit(324); crate::anim2::builder::get::<i32>(_a0, "m_value") }
+unsafe extern "C" fn s325(_a0: usize, _a1: i32) { hit(325); crate::anim2::builder::set(_a0, "m_value", _a1) }
 unsafe extern "C" fn s326(_a0: usize) -> usize { hit(326); _a0 }
 unsafe extern "C" fn s327(_a0: usize) -> usize { hit(327); _a0 }
-unsafe extern "C" fn s328(_a0: usize) -> usize { hit(328); crate::trace::object(328) }
-unsafe extern "C" fn s329(_a0: usize) -> f32 { hit(329); crate::state::get::<f32>(_a0, 44) }
-unsafe extern "C" fn s330(_a0: usize, _a1: f32) { hit(330); crate::state::set(_a0, 44, _a1) }
+unsafe extern "C" fn s328(_a0: usize) -> usize { hit(328); crate::anim2::builder::node(_a0, "CConstFloatNode") }
+unsafe extern "C" fn s329(_a0: usize) -> f32 { hit(329); crate::anim2::builder::get::<f32>(_a0, "m_value") }
+unsafe extern "C" fn s330(_a0: usize, _a1: f32) { hit(330); crate::anim2::builder::set(_a0, "m_value", _a1) }
 unsafe extern "C" fn s331(_a0: usize) -> usize { hit(331); _a0 }
 unsafe extern "C" fn s332(_a0: usize) -> usize { hit(332); _a0 }
-unsafe extern "C" fn s333(_a0: usize) -> usize { hit(333); crate::trace::object(333) }
-unsafe extern "C" fn s334(_a0: usize, _a1: u32) { hit(334);  }
+unsafe extern "C" fn s333(_a0: usize) -> usize { hit(333); crate::anim2::builder::node(_a0, "CConstIDNode") }
+unsafe extern "C" fn s334(_a0: usize, _a1: u32) { hit(334); crate::anim2::builder::set_id(_a0, "m_value", _a1) }
 unsafe extern "C" fn s335(_a0: usize) -> usize { hit(335); _a0 }
 unsafe extern "C" fn s336(_a0: usize) -> usize { hit(336); _a0 }
-unsafe extern "C" fn s337(_a0: usize) -> usize { hit(337); crate::trace::object(337) }
-unsafe extern "C" fn s338(_a0: usize, _a1: u32) { hit(338);  }
-unsafe extern "C" fn s339(_a0: usize) -> i32 { hit(339); crate::state::get::<i32>(_a0, 45) }
-unsafe extern "C" fn s340(_a0: usize, _a1: i32) { hit(340); crate::state::set(_a0, 45, _a1) }
-unsafe extern "C" fn s341(_a0: usize) -> i32 { hit(341); crate::state::get::<i32>(_a0, 46) }
-unsafe extern "C" fn s342(_a0: usize, _a1: i32) { hit(342); crate::state::set(_a0, 46, _a1) }
-unsafe extern "C" fn s343(_a0: usize) -> S_Rotation { hit(343); crate::state::get::<S_Rotation>(_a0, 47) }
-unsafe extern "C" fn s344(_a0: usize, _a1: usize) { hit(344); unsafe { crate::state::set_from::<S_Rotation>(_a0, 47, _a1) } }
-unsafe extern "C" fn s345(_a0: usize) -> S_Vector3 { hit(345); crate::state::get::<S_Vector3>(_a0, 48) }
-unsafe extern "C" fn s346(_a0: usize, _a1: usize) { hit(346); unsafe { crate::state::set_from::<S_Vector3>(_a0, 48, _a1) } }
+unsafe extern "C" fn s337(_a0: usize) -> usize { hit(337); crate::anim2::builder::node(_a0, "CConstTargetNode") }
+unsafe extern "C" fn s338(_a0: usize, _a1: u32) { hit(338); crate::anim2::builder::set_id(_a0, "m_boneID", _a1) }
+unsafe extern "C" fn s339(_a0: usize) -> i32 { hit(339); crate::anim2::builder::get::<i32>(_a0, "m_isBoneTarget") }
+unsafe extern "C" fn s340(_a0: usize, _a1: i32) { hit(340); crate::anim2::builder::set(_a0, "m_isBoneTarget", _a1) }
+unsafe extern "C" fn s341(_a0: usize) -> i32 { hit(341); crate::anim2::builder::get::<i32>(_a0, "m_isSet") }
+unsafe extern "C" fn s342(_a0: usize, _a1: i32) { hit(342); crate::anim2::builder::set(_a0, "m_isSet", _a1) }
+unsafe extern "C" fn s343(_a0: usize) -> S_Rotation { hit(343); crate::anim2::builder::get::<S_Rotation>(_a0, "m_rotation") }
+unsafe extern "C" fn s344(_a0: usize, _a1: usize) { hit(344); unsafe { crate::anim2::builder::set_from::<S_Rotation>(_a0, "m_rotation", _a1) } }
+unsafe extern "C" fn s345(_a0: usize) -> S_Vector3 { hit(345); crate::anim2::builder::get::<S_Vector3>(_a0, "m_translation") }
+unsafe extern "C" fn s346(_a0: usize, _a1: usize) { hit(346); unsafe { crate::anim2::builder::set_from::<S_Vector3>(_a0, "m_translation", _a1) } }
 unsafe extern "C" fn s347(_a0: usize) -> usize { hit(347); _a0 }
 unsafe extern "C" fn s348(_a0: usize) -> usize { hit(348); _a0 }
-unsafe extern "C" fn s349(_a0: usize) -> usize { hit(349); crate::trace::object(349) }
-unsafe extern "C" fn s350(_a0: usize) -> S_Vector3 { hit(350); crate::state::get::<S_Vector3>(_a0, 49) }
-unsafe extern "C" fn s351(_a0: usize, _a1: usize) { hit(351); unsafe { crate::state::set_from::<S_Vector3>(_a0, 49, _a1) } }
+unsafe extern "C" fn s349(_a0: usize) -> usize { hit(349); crate::anim2::builder::node(_a0, "CConstVectorNode") }
+unsafe extern "C" fn s350(_a0: usize) -> S_Vector3 { hit(350); crate::anim2::builder::get::<S_Vector3>(_a0, "m_value") }
+unsafe extern "C" fn s351(_a0: usize, _a1: usize) { hit(351); unsafe { crate::anim2::builder::set_from::<S_Vector3>(_a0, "m_value", _a1) } }
 unsafe extern "C" fn s352(_a0: usize) -> usize { hit(352); _a0 }
 unsafe extern "C" fn s353(_a0: usize) -> usize { hit(353); _a0 }
-unsafe extern "C" fn s354(_a0: usize) -> usize { hit(354); crate::trace::object(354) }
-unsafe extern "C" fn s355(_a0: usize) -> i32 { hit(355); crate::state::get::<i32>(_a0, 50) }
-unsafe extern "C" fn s356(_a0: usize, _a1: i32) { hit(356); crate::state::set(_a0, 50, _a1) }
+unsafe extern "C" fn s354(_a0: usize) -> usize { hit(354); crate::anim2::builder::node(_a0, "CControlParameterBoolNode") }
+unsafe extern "C" fn s355(_a0: usize) -> i32 { hit(355); crate::anim2::builder::get::<i32>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s356(_a0: usize, _a1: i32) { hit(356); crate::anim2::builder::set(_a0, "m_defaultValue", _a1) }
 unsafe extern "C" fn s357(_a0: usize) -> usize { hit(357); _a0 }
 unsafe extern "C" fn s358(_a0: usize) -> usize { hit(358); _a0 }
-unsafe extern "C" fn s359(_a0: usize) -> usize { hit(359); crate::trace::object(359) }
-unsafe extern "C" fn s360(_a0: usize) -> f32 { hit(360); crate::state::get::<f32>(_a0, 51) }
-unsafe extern "C" fn s361(_a0: usize, _a1: f32) { hit(361); crate::state::set(_a0, 51, _a1) }
+unsafe extern "C" fn s359(_a0: usize) -> usize { hit(359); crate::anim2::builder::node(_a0, "CControlParameterFloatNode") }
+unsafe extern "C" fn s360(_a0: usize) -> f32 { hit(360); crate::anim2::builder::get::<f32>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s361(_a0: usize, _a1: f32) { hit(361); crate::anim2::builder::set(_a0, "m_defaultValue", _a1) }
 unsafe extern "C" fn s362(_a0: usize) -> usize { hit(362); _a0 }
 unsafe extern "C" fn s363(_a0: usize) -> usize { hit(363); _a0 }
-unsafe extern "C" fn s364(_a0: usize) -> usize { hit(364); crate::trace::object(364) }
-unsafe extern "C" fn s365(_a0: usize, _a1: u32) { hit(365);  }
+unsafe extern "C" fn s364(_a0: usize) -> usize { hit(364); crate::anim2::builder::node(_a0, "CControlParameterIDNode") }
+unsafe extern "C" fn s365(_a0: usize, _a1: u32) { hit(365); crate::anim2::builder::set_id(_a0, "m_defaultValue", _a1) }
 unsafe extern "C" fn s366(_a0: usize) -> usize { hit(366); _a0 }
 unsafe extern "C" fn s367(_a0: usize) -> usize { hit(367); _a0 }
-unsafe extern "C" fn s368(_a0: usize) -> usize { hit(368); crate::trace::object(368) }
+unsafe extern "C" fn s368(_a0: usize) -> usize { hit(368); crate::anim2::builder::node(_a0, "CControlParameterTargetNode") }
 unsafe extern "C" fn s369(_a0: usize) -> usize { hit(369); _a0 }
 unsafe extern "C" fn s370(_a0: usize) -> usize { hit(370); _a0 }
-unsafe extern "C" fn s371(_a0: usize) -> usize { hit(371); crate::trace::object(371) }
-unsafe extern "C" fn s372(_a0: usize) -> S_Vector3 { hit(372); crate::state::get::<S_Vector3>(_a0, 52) }
-unsafe extern "C" fn s373(_a0: usize, _a1: usize) { hit(373); unsafe { crate::state::set_from::<S_Vector3>(_a0, 52, _a1) } }
+unsafe extern "C" fn s371(_a0: usize) -> usize { hit(371); crate::anim2::builder::node(_a0, "CControlParameterVectorNode") }
+unsafe extern "C" fn s372(_a0: usize) -> S_Vector3 { hit(372); crate::anim2::builder::get::<S_Vector3>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s373(_a0: usize, _a1: usize) { hit(373); unsafe { crate::anim2::builder::set_from::<S_Vector3>(_a0, "m_defaultValue", _a1) } }
 unsafe extern "C" fn s374(_a0: usize) -> usize { hit(374); _a0 }
 unsafe extern "C" fn s375(_a0: usize) -> usize { hit(375); _a0 }
-unsafe extern "C" fn s376(_a0: usize) -> usize { hit(376); crate::trace::object(376) }
-unsafe extern "C" fn s377(_a0: usize) -> i16 { hit(377); crate::state::get::<i16>(_a0, 53) }
-unsafe extern "C" fn s378(_a0: usize, _a1: i16) { hit(378); crate::state::set(_a0, 53, _a1) }
+unsafe extern "C" fn s376(_a0: usize) -> usize { hit(376); crate::anim2::builder::node(_a0, "CCurrentSyncEventIDNode") }
+unsafe extern "C" fn s377(_a0: usize) -> i16 { hit(377); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s378(_a0: usize, _a1: i16) { hit(378); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s379(_a0: usize) -> usize { hit(379); _a0 }
 unsafe extern "C" fn s380(_a0: usize) -> usize { hit(380); _a0 }
-unsafe extern "C" fn s381(_a0: usize) -> usize { hit(381); crate::trace::object(381) }
-unsafe extern "C" fn s382(_a0: usize, _a1: i32) { hit(382);  }
-unsafe extern "C" fn s383(_a0: usize) -> i16 { hit(383); crate::state::get::<i16>(_a0, 54) }
-unsafe extern "C" fn s384(_a0: usize, _a1: i16) { hit(384); crate::state::set(_a0, 54, _a1) }
+unsafe extern "C" fn s381(_a0: usize) -> usize { hit(381); crate::anim2::builder::node(_a0, "CCurrentSyncEventNode") }
+unsafe extern "C" fn s382(_a0: usize, _a1: i32) { hit(382); crate::anim2::builder::set(_a0, "m_infoType", _a1) }
+unsafe extern "C" fn s383(_a0: usize) -> i16 { hit(383); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s384(_a0: usize, _a1: i16) { hit(384); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s385() -> usize { hit(385); unsafe { crate::impls::CDirectEffect_Create() } }
 unsafe extern "C" fn s386(_a0: usize) { hit(386); unsafe { crate::impls::CDirectEffect_Dispose(_a0) } }
 unsafe extern "C" fn s387(_a0: usize, _a1: f32, _a2: f32, _a3: f32, _a4: f32, _a5: f32, _a6: f32, _a7: f32, _a8: f32, _a9: usize, _a10: usize) { hit(387); unsafe { crate::impls::CDirectEffect_Apply(_a0, _a1, _a2, _a3, _a4, _a5, _a6, _a7, _a8, _a9, _a10) } }
 unsafe extern "C" fn s388(_a0: usize) -> usize { hit(388); _a0 }
 unsafe extern "C" fn s389(_a0: usize) -> usize { hit(389); _a0 }
-unsafe extern "C" fn s390(_a0: usize) -> usize { hit(390); crate::trace::object(390) }
-unsafe extern "C" fn s391(_a0: usize) -> i16 { hit(391); crate::state::get::<i16>(_a0, 55) }
-unsafe extern "C" fn s392(_a0: usize, _a1: i16) { hit(392); crate::state::set(_a0, 55, _a1) }
-unsafe extern "C" fn s393(_a0: usize) -> f32 { hit(393); crate::state::get::<f32>(_a0, 56) }
-unsafe extern "C" fn s394(_a0: usize, _a1: f32) { hit(394); crate::state::set(_a0, 56, _a1) }
-unsafe extern "C" fn s395(_a0: usize) -> i16 { hit(395); crate::state::get::<i16>(_a0, 57) }
-unsafe extern "C" fn s396(_a0: usize, _a1: i16) { hit(396); crate::state::set(_a0, 57, _a1) }
+unsafe extern "C" fn s390(_a0: usize) -> usize { hit(390); crate::anim2::builder::node(_a0, "CDurationScaleNode") }
+unsafe extern "C" fn s391(_a0: usize) -> i16 { hit(391); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s392(_a0: usize, _a1: i16) { hit(392); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s393(_a0: usize) -> f32 { hit(393); crate::anim2::builder::get::<f32>(_a0, "m_defaultInputValue") }
+unsafe extern "C" fn s394(_a0: usize, _a1: f32) { hit(394); crate::anim2::builder::set(_a0, "m_defaultInputValue", _a1) }
+unsafe extern "C" fn s395(_a0: usize) -> i16 { hit(395); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s396(_a0: usize, _a1: i16) { hit(396); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s397(_a0: usize) -> usize { hit(397); _a0 }
 unsafe extern "C" fn s398(_a0: usize) -> usize { hit(398); _a0 }
-unsafe extern "C" fn s399(_a0: usize) -> usize { hit(399); crate::trace::object(399) }
+unsafe extern "C" fn s399(_a0: usize) -> usize { hit(399); crate::anim2::builder::node(_a0, "CExternalPoseNode") }
 unsafe extern "C" fn s400(_a0: usize) -> usize { hit(400); _a0 }
 unsafe extern "C" fn s401(_a0: usize) -> usize { hit(401); _a0 }
-unsafe extern "C" fn s402(_a0: usize) -> usize { hit(402); crate::trace::object(402) }
-unsafe extern "C" fn s403(_a0: usize) -> f32 { hit(403); crate::state::get::<f32>(_a0, 58) }
-unsafe extern "C" fn s404(_a0: usize, _a1: f32) { hit(404); crate::state::set(_a0, 58, _a1) }
+unsafe extern "C" fn s402(_a0: usize) -> usize { hit(402); crate::anim2::builder::node(_a0, "CFixedWeightBoneMaskNode") }
+unsafe extern "C" fn s403(_a0: usize) -> f32 { hit(403); crate::anim2::builder::get::<f32>(_a0, "m_boneWeight") }
+unsafe extern "C" fn s404(_a0: usize, _a1: f32) { hit(404); crate::anim2::builder::set(_a0, "m_boneWeight", _a1) }
 unsafe extern "C" fn s405(_a0: usize) -> usize { hit(405); _a0 }
 unsafe extern "C" fn s406(_a0: usize) -> usize { hit(406); _a0 }
-unsafe extern "C" fn s407(_a0: usize) -> usize { hit(407); crate::trace::object(407) }
-unsafe extern "C" fn s408(_a0: usize, _a1: i32) { hit(408);  }
-unsafe extern "C" fn s409(_a0: usize) -> i16 { hit(409); crate::state::get::<i16>(_a0, 59) }
-unsafe extern "C" fn s410(_a0: usize, _a1: i16) { hit(410); crate::state::set(_a0, 59, _a1) }
+unsafe extern "C" fn s407(_a0: usize) -> usize { hit(407); crate::anim2::builder::node(_a0, "CFloatAngleMathNode") }
+unsafe extern "C" fn s408(_a0: usize, _a1: i32) { hit(408); crate::anim2::builder::set(_a0, "m_operation", _a1) }
+unsafe extern "C" fn s409(_a0: usize) -> i16 { hit(409); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s410(_a0: usize, _a1: i16) { hit(410); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s411(_a0: usize) -> usize { hit(411); _a0 }
 unsafe extern "C" fn s412(_a0: usize) -> usize { hit(412); _a0 }
-unsafe extern "C" fn s413(_a0: usize) -> usize { hit(413); crate::trace::object(413) }
-unsafe extern "C" fn s414(_a0: usize) -> f32 { hit(414); crate::state::get::<f32>(_a0, 60) }
-unsafe extern "C" fn s415(_a0: usize, _a1: f32) { hit(415); crate::state::set(_a0, 60, _a1) }
-unsafe extern "C" fn s416(_a0: usize) -> f32 { hit(416); crate::state::get::<f32>(_a0, 61) }
-unsafe extern "C" fn s417(_a0: usize, _a1: f32) { hit(417); crate::state::set(_a0, 61, _a1) }
-unsafe extern "C" fn s418(_a0: usize) -> i16 { hit(418); crate::state::get::<i16>(_a0, 62) }
-unsafe extern "C" fn s419(_a0: usize, _a1: i16) { hit(419); crate::state::set(_a0, 62, _a1) }
+unsafe extern "C" fn s413(_a0: usize) -> usize { hit(413); crate::anim2::builder::node(_a0, "CFloatClampNode") }
+unsafe extern "C" fn s414(_a0: usize) -> f32 { hit(414); crate::anim2::builder::get::<f32>(_a0, "m_clampMax") }
+unsafe extern "C" fn s415(_a0: usize, _a1: f32) { hit(415); crate::anim2::builder::set(_a0, "m_clampMax", _a1) }
+unsafe extern "C" fn s416(_a0: usize) -> f32 { hit(416); crate::anim2::builder::get::<f32>(_a0, "m_clampMin") }
+unsafe extern "C" fn s417(_a0: usize, _a1: f32) { hit(417); crate::anim2::builder::set(_a0, "m_clampMin", _a1) }
+unsafe extern "C" fn s418(_a0: usize) -> i16 { hit(418); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s419(_a0: usize, _a1: i16) { hit(419); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s420(_a0: usize) -> usize { hit(420); _a0 }
 unsafe extern "C" fn s421(_a0: usize) -> usize { hit(421); _a0 }
-unsafe extern "C" fn s422(_a0: usize) -> usize { hit(422); crate::trace::object(422) }
-unsafe extern "C" fn s423(_a0: usize, _a1: i32) { hit(423);  }
-unsafe extern "C" fn s424(_a0: usize) -> i16 { hit(424); crate::state::get::<i16>(_a0, 63) }
-unsafe extern "C" fn s425(_a0: usize, _a1: i16) { hit(425); crate::state::set(_a0, 63, _a1) }
-unsafe extern "C" fn s426(_a0: usize) -> f32 { hit(426); crate::state::get::<f32>(_a0, 64) }
-unsafe extern "C" fn s427(_a0: usize, _a1: f32) { hit(427); crate::state::set(_a0, 64, _a1) }
-unsafe extern "C" fn s428(_a0: usize) -> f32 { hit(428); crate::state::get::<f32>(_a0, 65) }
-unsafe extern "C" fn s429(_a0: usize, _a1: f32) { hit(429); crate::state::set(_a0, 65, _a1) }
-unsafe extern "C" fn s430(_a0: usize) -> i16 { hit(430); crate::state::get::<i16>(_a0, 66) }
-unsafe extern "C" fn s431(_a0: usize, _a1: i16) { hit(431); crate::state::set(_a0, 66, _a1) }
+unsafe extern "C" fn s422(_a0: usize) -> usize { hit(422); crate::anim2::builder::node(_a0, "CFloatComparisonNode") }
+unsafe extern "C" fn s423(_a0: usize, _a1: i32) { hit(423); crate::anim2::builder::set(_a0, "m_comparison", _a1) }
+unsafe extern "C" fn s424(_a0: usize) -> i16 { hit(424); crate::anim2::builder::get::<i16>(_a0, "m_comparandValueNodeIdx") }
+unsafe extern "C" fn s425(_a0: usize, _a1: i16) { hit(425); crate::anim2::builder::set(_a0, "m_comparandValueNodeIdx", _a1) }
+unsafe extern "C" fn s426(_a0: usize) -> f32 { hit(426); crate::anim2::builder::get::<f32>(_a0, "m_comparisonValue") }
+unsafe extern "C" fn s427(_a0: usize, _a1: f32) { hit(427); crate::anim2::builder::set(_a0, "m_comparisonValue", _a1) }
+unsafe extern "C" fn s428(_a0: usize) -> f32 { hit(428); crate::anim2::builder::get::<f32>(_a0, "m_epsilon") }
+unsafe extern "C" fn s429(_a0: usize, _a1: f32) { hit(429); crate::anim2::builder::set(_a0, "m_epsilon", _a1) }
+unsafe extern "C" fn s430(_a0: usize) -> i16 { hit(430); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s431(_a0: usize, _a1: i16) { hit(431); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s432(_a0: usize) -> usize { hit(432); _a0 }
 unsafe extern "C" fn s433(_a0: usize) -> usize { hit(433); _a0 }
-unsafe extern "C" fn s434(_a0: usize) -> usize { hit(434); crate::trace::object(434) }
-unsafe extern "C" fn s435(_a0: usize, _a1: u32) { hit(435);  }
-unsafe extern "C" fn s436(_a0: usize, _a1: u32) { hit(436);  }
-unsafe extern "C" fn s437(_a0: usize) -> f32 { hit(437); crate::state::get::<f32>(_a0, 67) }
-unsafe extern "C" fn s438(_a0: usize, _a1: f32) { hit(438); crate::state::set(_a0, 67, _a1) }
-unsafe extern "C" fn s439(_a0: usize) -> i16 { hit(439); crate::state::get::<i16>(_a0, 68) }
-unsafe extern "C" fn s440(_a0: usize, _a1: i16) { hit(440); crate::state::set(_a0, 68, _a1) }
+unsafe extern "C" fn s434(_a0: usize) -> usize { hit(434); crate::anim2::builder::node(_a0, "CFloatCurveEventNode") }
+unsafe extern "C" fn s435(_a0: usize, _a1: u32) { hit(435); crate::anim2::builder::set_id(_a0, "m_matchEventID", _a1) }
+unsafe extern "C" fn s436(_a0: usize, _a1: u32) { hit(436); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s437(_a0: usize) -> f32 { hit(437); crate::anim2::builder::get::<f32>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s438(_a0: usize, _a1: f32) { hit(438); crate::anim2::builder::set(_a0, "m_defaultValue", _a1) }
+unsafe extern "C" fn s439(_a0: usize) -> i16 { hit(439); crate::anim2::builder::get::<i16>(_a0, "m_defaultValueNodeIdx") }
+unsafe extern "C" fn s440(_a0: usize, _a1: i16) { hit(440); crate::anim2::builder::set(_a0, "m_defaultValueNodeIdx", _a1) }
 unsafe extern "C" fn s441(_a0: usize) -> usize { hit(441); _a0 }
 unsafe extern "C" fn s442(_a0: usize) -> usize { hit(442); _a0 }
-unsafe extern "C" fn s443(_a0: usize) -> usize { hit(443); crate::trace::object(443) }
-unsafe extern "C" fn s444(_a0: usize) -> usize { hit(444); crate::trace::object(444) }
-unsafe extern "C" fn s445(_a0: usize) -> i16 { hit(445); crate::state::get::<i16>(_a0, 69) }
-unsafe extern "C" fn s446(_a0: usize, _a1: i16) { hit(446); crate::state::set(_a0, 69, _a1) }
+unsafe extern "C" fn s443(_a0: usize) -> usize { hit(443); crate::anim2::builder::node(_a0, "CFloatCurveNode") }
+unsafe extern "C" fn s444(_a0: usize) -> usize { hit(444); crate::anim2::builder::part(_a0, "m_curve") }
+unsafe extern "C" fn s445(_a0: usize) -> i16 { hit(445); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s446(_a0: usize, _a1: i16) { hit(446); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s447(_a0: usize) -> usize { hit(447); _a0 }
 unsafe extern "C" fn s448(_a0: usize) -> usize { hit(448); _a0 }
-unsafe extern "C" fn s449(_a0: usize) -> usize { hit(449); crate::trace::object(449) }
-unsafe extern "C" fn s450(_a0: usize, _a1: i32) { hit(450);  }
-unsafe extern "C" fn s451(_a0: usize) -> f32 { hit(451); crate::state::get::<f32>(_a0, 70) }
-unsafe extern "C" fn s452(_a0: usize, _a1: f32) { hit(452); crate::state::set(_a0, 70, _a1) }
-unsafe extern "C" fn s453(_a0: usize) -> i16 { hit(453); crate::state::get::<i16>(_a0, 71) }
-unsafe extern "C" fn s454(_a0: usize, _a1: i16) { hit(454); crate::state::set(_a0, 71, _a1) }
-unsafe extern "C" fn s455(_a0: usize) -> f32 { hit(455); crate::state::get::<f32>(_a0, 72) }
-unsafe extern "C" fn s456(_a0: usize, _a1: f32) { hit(456); crate::state::set(_a0, 72, _a1) }
-unsafe extern "C" fn s457(_a0: usize) -> i32 { hit(457); crate::state::get::<i32>(_a0, 73) }
-unsafe extern "C" fn s458(_a0: usize, _a1: i32) { hit(458); crate::state::set(_a0, 73, _a1) }
+unsafe extern "C" fn s449(_a0: usize) -> usize { hit(449); crate::anim2::builder::node(_a0, "CFloatEaseNode") }
+unsafe extern "C" fn s450(_a0: usize, _a1: i32) { hit(450); crate::anim2::builder::set(_a0, "m_easingOp", _a1) }
+unsafe extern "C" fn s451(_a0: usize) -> f32 { hit(451); crate::anim2::builder::get::<f32>(_a0, "m_easeTime") }
+unsafe extern "C" fn s452(_a0: usize, _a1: f32) { hit(452); crate::anim2::builder::set(_a0, "m_easeTime", _a1) }
+unsafe extern "C" fn s453(_a0: usize) -> i16 { hit(453); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s454(_a0: usize, _a1: i16) { hit(454); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s455(_a0: usize) -> f32 { hit(455); crate::anim2::builder::get::<f32>(_a0, "m_startValue") }
+unsafe extern "C" fn s456(_a0: usize, _a1: f32) { hit(456); crate::anim2::builder::set(_a0, "m_startValue", _a1) }
+unsafe extern "C" fn s457(_a0: usize) -> i32 { hit(457); crate::anim2::builder::get::<i32>(_a0, "m_useStartValue") }
+unsafe extern "C" fn s458(_a0: usize, _a1: i32) { hit(458); crate::anim2::builder::set(_a0, "m_useStartValue", _a1) }
 unsafe extern "C" fn s459(_a0: usize) -> usize { hit(459); _a0 }
 unsafe extern "C" fn s460(_a0: usize) -> usize { hit(460); _a0 }
-unsafe extern "C" fn s461(_a0: usize) -> usize { hit(461); crate::trace::object(461) }
-unsafe extern "C" fn s462(_a0: usize, _a1: i32) { hit(462);  }
-unsafe extern "C" fn s463(_a0: usize) -> i16 { hit(463); crate::state::get::<i16>(_a0, 74) }
-unsafe extern "C" fn s464(_a0: usize, _a1: i16) { hit(464); crate::state::set(_a0, 74, _a1) }
-unsafe extern "C" fn s465(_a0: usize) -> i16 { hit(465); crate::state::get::<i16>(_a0, 75) }
-unsafe extern "C" fn s466(_a0: usize, _a1: i16) { hit(466); crate::state::set(_a0, 75, _a1) }
-unsafe extern "C" fn s467(_a0: usize) -> i32 { hit(467); crate::state::get::<i32>(_a0, 76) }
-unsafe extern "C" fn s468(_a0: usize, _a1: i32) { hit(468); crate::state::set(_a0, 76, _a1) }
-unsafe extern "C" fn s469(_a0: usize) -> i32 { hit(469); crate::state::get::<i32>(_a0, 77) }
-unsafe extern "C" fn s470(_a0: usize, _a1: i32) { hit(470); crate::state::set(_a0, 77, _a1) }
-unsafe extern "C" fn s471(_a0: usize) -> f32 { hit(471); crate::state::get::<f32>(_a0, 78) }
-unsafe extern "C" fn s472(_a0: usize, _a1: f32) { hit(472); crate::state::set(_a0, 78, _a1) }
+unsafe extern "C" fn s461(_a0: usize) -> usize { hit(461); crate::anim2::builder::node(_a0, "CFloatMathNode") }
+unsafe extern "C" fn s462(_a0: usize, _a1: i32) { hit(462); crate::anim2::builder::set(_a0, "m_operator", _a1) }
+unsafe extern "C" fn s463(_a0: usize) -> i16 { hit(463); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdxA") }
+unsafe extern "C" fn s464(_a0: usize, _a1: i16) { hit(464); crate::anim2::builder::set(_a0, "m_inputValueNodeIdxA", _a1) }
+unsafe extern "C" fn s465(_a0: usize) -> i16 { hit(465); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdxB") }
+unsafe extern "C" fn s466(_a0: usize, _a1: i16) { hit(466); crate::anim2::builder::set(_a0, "m_inputValueNodeIdxB", _a1) }
+unsafe extern "C" fn s467(_a0: usize) -> i32 { hit(467); crate::anim2::builder::get::<i32>(_a0, "m_returnAbsoluteResult") }
+unsafe extern "C" fn s468(_a0: usize, _a1: i32) { hit(468); crate::anim2::builder::set(_a0, "m_returnAbsoluteResult", _a1) }
+unsafe extern "C" fn s469(_a0: usize) -> i32 { hit(469); crate::anim2::builder::get::<i32>(_a0, "m_returnNegatedResult") }
+unsafe extern "C" fn s470(_a0: usize, _a1: i32) { hit(470); crate::anim2::builder::set(_a0, "m_returnNegatedResult", _a1) }
+unsafe extern "C" fn s471(_a0: usize) -> f32 { hit(471); crate::anim2::builder::get::<f32>(_a0, "m_valueB") }
+unsafe extern "C" fn s472(_a0: usize, _a1: f32) { hit(472); crate::anim2::builder::set(_a0, "m_valueB", _a1) }
 unsafe extern "C" fn s473(_a0: usize) -> usize { hit(473); _a0 }
 unsafe extern "C" fn s474(_a0: usize) -> usize { hit(474); _a0 }
-unsafe extern "C" fn s475(_a0: usize) -> usize { hit(475); crate::trace::object(475) }
-unsafe extern "C" fn s476(_a0: usize) -> f32 { hit(476); crate::state::get::<f32>(_a0, 79) }
-unsafe extern "C" fn s477(_a0: usize, _a1: f32) { hit(477); crate::state::set(_a0, 79, _a1) }
-unsafe extern "C" fn s478(_a0: usize) -> f32 { hit(478); crate::state::get::<f32>(_a0, 80) }
-unsafe extern "C" fn s479(_a0: usize, _a1: f32) { hit(479); crate::state::set(_a0, 80, _a1) }
+unsafe extern "C" fn s475(_a0: usize) -> usize { hit(475); crate::anim2::builder::node(_a0, "CFloatRandomNode") }
+unsafe extern "C" fn s476(_a0: usize) -> f32 { hit(476); crate::anim2::builder::get::<f32>(_a0, "m_max") }
+unsafe extern "C" fn s477(_a0: usize, _a1: f32) { hit(477); crate::anim2::builder::set(_a0, "m_max", _a1) }
+unsafe extern "C" fn s478(_a0: usize) -> f32 { hit(478); crate::anim2::builder::get::<f32>(_a0, "m_min") }
+unsafe extern "C" fn s479(_a0: usize, _a1: f32) { hit(479); crate::anim2::builder::set(_a0, "m_min", _a1) }
 unsafe extern "C" fn s480(_a0: usize) -> usize { hit(480); _a0 }
 unsafe extern "C" fn s481(_a0: usize) -> usize { hit(481); _a0 }
-unsafe extern "C" fn s482(_a0: usize) -> usize { hit(482); crate::trace::object(482) }
-unsafe extern "C" fn s483(_a0: usize) -> i16 { hit(483); crate::state::get::<i16>(_a0, 81) }
-unsafe extern "C" fn s484(_a0: usize, _a1: i16) { hit(484); crate::state::set(_a0, 81, _a1) }
-unsafe extern "C" fn s485(_a0: usize) -> i32 { hit(485); crate::state::get::<i32>(_a0, 82) }
-unsafe extern "C" fn s486(_a0: usize, _a1: i32) { hit(486); crate::state::set(_a0, 82, _a1) }
-unsafe extern "C" fn s487(_a0: usize) -> f32 { hit(487); crate::state::get::<f32>(_a0, 83) }
-unsafe extern "C" fn s488(_a0: usize, _a1: f32) { hit(488); crate::state::set(_a0, 83, _a1) }
-unsafe extern "C" fn s489(_a0: usize) -> f32 { hit(489); crate::state::get::<f32>(_a0, 84) }
-unsafe extern "C" fn s490(_a0: usize, _a1: f32) { hit(490); crate::state::set(_a0, 84, _a1) }
+unsafe extern "C" fn s482(_a0: usize) -> usize { hit(482); crate::anim2::builder::node(_a0, "CFloatRangeComparisonNode") }
+unsafe extern "C" fn s483(_a0: usize) -> i16 { hit(483); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s484(_a0: usize, _a1: i16) { hit(484); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s485(_a0: usize) -> i32 { hit(485); crate::anim2::builder::get::<i32>(_a0, "m_isInclusiveCheck") }
+unsafe extern "C" fn s486(_a0: usize, _a1: i32) { hit(486); crate::anim2::builder::set(_a0, "m_isInclusiveCheck", _a1) }
+unsafe extern "C" fn s487(_a0: usize) -> f32 { hit(487); crate::anim2::builder::get::<f32>(_a0, "m_rangeMax") }
+unsafe extern "C" fn s488(_a0: usize, _a1: f32) { hit(488); crate::anim2::builder::set(_a0, "m_rangeMax", _a1) }
+unsafe extern "C" fn s489(_a0: usize) -> f32 { hit(489); crate::anim2::builder::get::<f32>(_a0, "m_rangeMin") }
+unsafe extern "C" fn s490(_a0: usize, _a1: f32) { hit(490); crate::anim2::builder::set(_a0, "m_rangeMin", _a1) }
 unsafe extern "C" fn s491(_a0: usize) -> usize { hit(491); _a0 }
 unsafe extern "C" fn s492(_a0: usize) -> usize { hit(492); _a0 }
-unsafe extern "C" fn s493(_a0: usize) -> usize { hit(493); crate::trace::object(493) }
-unsafe extern "C" fn s494(_a0: usize) -> f32 { hit(494); crate::state::get::<f32>(_a0, 85) }
-unsafe extern "C" fn s495(_a0: usize, _a1: f32) { hit(495); crate::state::set(_a0, 85, _a1) }
-unsafe extern "C" fn s496(_a0: usize) -> f32 { hit(496); crate::state::get::<f32>(_a0, 86) }
-unsafe extern "C" fn s497(_a0: usize, _a1: f32) { hit(497); crate::state::set(_a0, 86, _a1) }
-unsafe extern "C" fn s498(_a0: usize) -> i16 { hit(498); crate::state::get::<i16>(_a0, 87) }
-unsafe extern "C" fn s499(_a0: usize, _a1: i16) { hit(499); crate::state::set(_a0, 87, _a1) }
-unsafe extern "C" fn s500(_a0: usize) -> f32 { hit(500); crate::state::get::<f32>(_a0, 88) }
-unsafe extern "C" fn s501(_a0: usize, _a1: f32) { hit(501); crate::state::set(_a0, 88, _a1) }
-unsafe extern "C" fn s502(_a0: usize) -> f32 { hit(502); crate::state::get::<f32>(_a0, 89) }
-unsafe extern "C" fn s503(_a0: usize, _a1: f32) { hit(503); crate::state::set(_a0, 89, _a1) }
+unsafe extern "C" fn s493(_a0: usize) -> usize { hit(493); crate::anim2::builder::node(_a0, "CFloatRemapNode") }
+unsafe extern "C" fn s494(_a0: usize) -> f32 { hit(494); crate::anim2::builder::get::<f32>(_a0, "m_inputRangeMax") }
+unsafe extern "C" fn s495(_a0: usize, _a1: f32) { hit(495); crate::anim2::builder::set(_a0, "m_inputRangeMax", _a1) }
+unsafe extern "C" fn s496(_a0: usize) -> f32 { hit(496); crate::anim2::builder::get::<f32>(_a0, "m_inputRangeMin") }
+unsafe extern "C" fn s497(_a0: usize, _a1: f32) { hit(497); crate::anim2::builder::set(_a0, "m_inputRangeMin", _a1) }
+unsafe extern "C" fn s498(_a0: usize) -> i16 { hit(498); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s499(_a0: usize, _a1: i16) { hit(499); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s500(_a0: usize) -> f32 { hit(500); crate::anim2::builder::get::<f32>(_a0, "m_outputRangeMax") }
+unsafe extern "C" fn s501(_a0: usize, _a1: f32) { hit(501); crate::anim2::builder::set(_a0, "m_outputRangeMax", _a1) }
+unsafe extern "C" fn s502(_a0: usize) -> f32 { hit(502); crate::anim2::builder::get::<f32>(_a0, "m_outputRangeMin") }
+unsafe extern "C" fn s503(_a0: usize, _a1: f32) { hit(503); crate::anim2::builder::set(_a0, "m_outputRangeMin", _a1) }
 unsafe extern "C" fn s504(_a0: usize) -> usize { hit(504); _a0 }
 unsafe extern "C" fn s505(_a0: usize) -> usize { hit(505); _a0 }
-unsafe extern "C" fn s506(_a0: usize) -> usize { hit(506); crate::trace::object(506) }
-unsafe extern "C" fn s507(_a0: usize) -> usize { hit(507); crate::trace::object(507) }
-unsafe extern "C" fn s508(_a0: usize, _a1: i32) { hit(508);  }
-unsafe extern "C" fn s509(_a0: usize) -> usize { hit(509); crate::trace::object(509) }
-unsafe extern "C" fn s510(_a0: usize) -> f32 { hit(510); crate::state::get::<f32>(_a0, 90) }
-unsafe extern "C" fn s511(_a0: usize, _a1: f32) { hit(511); crate::state::set(_a0, 90, _a1) }
-unsafe extern "C" fn s512(_a0: usize) -> f32 { hit(512); crate::state::get::<f32>(_a0, 91) }
-unsafe extern "C" fn s513(_a0: usize, _a1: f32) { hit(513); crate::state::set(_a0, 91, _a1) }
+unsafe extern "C" fn s506(_a0: usize) -> usize { hit(506); crate::anim2::builder::node(_a0, "CFloatSelectorNode") }
+unsafe extern "C" fn s507(_a0: usize) -> usize { hit(507); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
+unsafe extern "C" fn s508(_a0: usize, _a1: i32) { hit(508); crate::anim2::builder::set(_a0, "m_easingOp", _a1) }
+unsafe extern "C" fn s509(_a0: usize) -> usize { hit(509); crate::anim2::builder::part(_a0, "m_values") }
+unsafe extern "C" fn s510(_a0: usize) -> f32 { hit(510); crate::anim2::builder::get::<f32>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s511(_a0: usize, _a1: f32) { hit(511); crate::anim2::builder::set(_a0, "m_defaultValue", _a1) }
+unsafe extern "C" fn s512(_a0: usize) -> f32 { hit(512); crate::anim2::builder::get::<f32>(_a0, "m_easeTime") }
+unsafe extern "C" fn s513(_a0: usize, _a1: f32) { hit(513); crate::anim2::builder::set(_a0, "m_easeTime", _a1) }
 unsafe extern "C" fn s514(_a0: usize) -> usize { hit(514); _a0 }
 unsafe extern "C" fn s515(_a0: usize) -> usize { hit(515); _a0 }
-unsafe extern "C" fn s516(_a0: usize) -> usize { hit(516); crate::trace::object(516) }
-unsafe extern "C" fn s517(_a0: usize) -> f32 { hit(517); crate::state::get::<f32>(_a0, 92) }
-unsafe extern "C" fn s518(_a0: usize, _a1: f32) { hit(518); crate::state::set(_a0, 92, _a1) }
-unsafe extern "C" fn s519(_a0: usize) -> f32 { hit(519); crate::state::get::<f32>(_a0, 93) }
-unsafe extern "C" fn s520(_a0: usize, _a1: f32) { hit(520); crate::state::set(_a0, 93, _a1) }
-unsafe extern "C" fn s521(_a0: usize) -> i16 { hit(521); crate::state::get::<i16>(_a0, 94) }
-unsafe extern "C" fn s522(_a0: usize, _a1: i16) { hit(522); crate::state::set(_a0, 94, _a1) }
-unsafe extern "C" fn s523(_a0: usize) -> f32 { hit(523); crate::state::get::<f32>(_a0, 95) }
-unsafe extern "C" fn s524(_a0: usize, _a1: f32) { hit(524); crate::state::set(_a0, 95, _a1) }
-unsafe extern "C" fn s525(_a0: usize) -> i32 { hit(525); crate::state::get::<i32>(_a0, 96) }
-unsafe extern "C" fn s526(_a0: usize, _a1: i32) { hit(526); crate::state::set(_a0, 96, _a1) }
+unsafe extern "C" fn s516(_a0: usize) -> usize { hit(516); crate::anim2::builder::node(_a0, "CFloatSpringNode") }
+unsafe extern "C" fn s517(_a0: usize) -> f32 { hit(517); crate::anim2::builder::get::<f32>(_a0, "m_dampingRatio") }
+unsafe extern "C" fn s518(_a0: usize, _a1: f32) { hit(518); crate::anim2::builder::set(_a0, "m_dampingRatio", _a1) }
+unsafe extern "C" fn s519(_a0: usize) -> f32 { hit(519); crate::anim2::builder::get::<f32>(_a0, "m_hertz") }
+unsafe extern "C" fn s520(_a0: usize, _a1: f32) { hit(520); crate::anim2::builder::set(_a0, "m_hertz", _a1) }
+unsafe extern "C" fn s521(_a0: usize) -> i16 { hit(521); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s522(_a0: usize, _a1: i16) { hit(522); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s523(_a0: usize) -> f32 { hit(523); crate::anim2::builder::get::<f32>(_a0, "m_startValue") }
+unsafe extern "C" fn s524(_a0: usize, _a1: f32) { hit(524); crate::anim2::builder::set(_a0, "m_startValue", _a1) }
+unsafe extern "C" fn s525(_a0: usize) -> i32 { hit(525); crate::anim2::builder::get::<i32>(_a0, "m_useStartValue") }
+unsafe extern "C" fn s526(_a0: usize, _a1: i32) { hit(526); crate::anim2::builder::set(_a0, "m_useStartValue", _a1) }
 unsafe extern "C" fn s527(_a0: usize) -> usize { hit(527); _a0 }
 unsafe extern "C" fn s528(_a0: usize) -> usize { hit(528); _a0 }
-unsafe extern "C" fn s529(_a0: usize) -> usize { hit(529); crate::trace::object(529) }
-unsafe extern "C" fn s530(_a0: usize) -> f32 { hit(530); crate::state::get::<f32>(_a0, 97) }
-unsafe extern "C" fn s531(_a0: usize, _a1: f32) { hit(531); crate::state::set(_a0, 97, _a1) }
-unsafe extern "C" fn s532(_a0: usize) -> i16 { hit(532); crate::state::get::<i16>(_a0, 98) }
-unsafe extern "C" fn s533(_a0: usize, _a1: i16) { hit(533); crate::state::set(_a0, 98, _a1) }
-unsafe extern "C" fn s534(_a0: usize) -> i16 { hit(534); crate::state::get::<i16>(_a0, 99) }
-unsafe extern "C" fn s535(_a0: usize, _a1: i16) { hit(535); crate::state::set(_a0, 99, _a1) }
-unsafe extern "C" fn s536(_a0: usize) -> f32 { hit(536); crate::state::get::<f32>(_a0, 100) }
-unsafe extern "C" fn s537(_a0: usize, _a1: f32) { hit(537); crate::state::set(_a0, 100, _a1) }
-unsafe extern "C" fn s538(_a0: usize) -> i16 { hit(538); crate::state::get::<i16>(_a0, 101) }
-unsafe extern "C" fn s539(_a0: usize, _a1: i16) { hit(539); crate::state::set(_a0, 101, _a1) }
+unsafe extern "C" fn s529(_a0: usize) -> usize { hit(529); crate::anim2::builder::node(_a0, "CFloatSwitchNode") }
+unsafe extern "C" fn s530(_a0: usize) -> f32 { hit(530); crate::anim2::builder::get::<f32>(_a0, "m_falseValue") }
+unsafe extern "C" fn s531(_a0: usize, _a1: f32) { hit(531); crate::anim2::builder::set(_a0, "m_falseValue", _a1) }
+unsafe extern "C" fn s532(_a0: usize) -> i16 { hit(532); crate::anim2::builder::get::<i16>(_a0, "m_falseValueNodeIdx") }
+unsafe extern "C" fn s533(_a0: usize, _a1: i16) { hit(533); crate::anim2::builder::set(_a0, "m_falseValueNodeIdx", _a1) }
+unsafe extern "C" fn s534(_a0: usize) -> i16 { hit(534); crate::anim2::builder::get::<i16>(_a0, "m_switchValueNodeIdx") }
+unsafe extern "C" fn s535(_a0: usize, _a1: i16) { hit(535); crate::anim2::builder::set(_a0, "m_switchValueNodeIdx", _a1) }
+unsafe extern "C" fn s536(_a0: usize) -> f32 { hit(536); crate::anim2::builder::get::<f32>(_a0, "m_trueValue") }
+unsafe extern "C" fn s537(_a0: usize, _a1: f32) { hit(537); crate::anim2::builder::set(_a0, "m_trueValue", _a1) }
+unsafe extern "C" fn s538(_a0: usize) -> i16 { hit(538); crate::anim2::builder::get::<i16>(_a0, "m_trueValueNodeIdx") }
+unsafe extern "C" fn s539(_a0: usize, _a1: i16) { hit(539); crate::anim2::builder::set(_a0, "m_trueValueNodeIdx", _a1) }
 unsafe extern "C" fn s540(_a0: usize) -> usize { hit(540); _a0 }
 unsafe extern "C" fn s541(_a0: usize) -> usize { hit(541); _a0 }
-unsafe extern "C" fn s542(_a0: usize) -> usize { hit(542); crate::trace::object(542) }
-unsafe extern "C" fn s543(_a0: usize, _a1: i32) { hit(543);  }
-unsafe extern "C" fn s544(_a0: usize, _a1: u32) { hit(544);  }
-unsafe extern "C" fn s545(_a0: usize) -> i16 { hit(545); crate::state::get::<i16>(_a0, 102) }
-unsafe extern "C" fn s546(_a0: usize, _a1: i16) { hit(546); crate::state::set(_a0, 102, _a1) }
+unsafe extern "C" fn s542(_a0: usize) -> usize { hit(542); crate::anim2::builder::node(_a0, "CFootEventConditionNode") }
+unsafe extern "C" fn s543(_a0: usize, _a1: i32) { hit(543); crate::anim2::builder::set(_a0, "m_phaseCondition", _a1) }
+unsafe extern "C" fn s544(_a0: usize, _a1: u32) { hit(544); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s545(_a0: usize) -> i16 { hit(545); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s546(_a0: usize, _a1: i16) { hit(546); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s547(_a0: usize) -> usize { hit(547); _a0 }
 unsafe extern "C" fn s548(_a0: usize) -> usize { hit(548); _a0 }
-unsafe extern "C" fn s549(_a0: usize) -> usize { hit(549); crate::trace::object(549) }
-unsafe extern "C" fn s550(_a0: usize, _a1: i32) { hit(550);  }
-unsafe extern "C" fn s551(_a0: usize, _a1: u32) { hit(551);  }
-unsafe extern "C" fn s552(_a0: usize, _a1: i32) { hit(552);  }
-unsafe extern "C" fn s553(_a0: usize, _a1: u32) { hit(553);  }
-unsafe extern "C" fn s554(_a0: usize) -> f32 { hit(554); crate::state::get::<f32>(_a0, 103) }
-unsafe extern "C" fn s555(_a0: usize, _a1: f32) { hit(555); crate::state::set(_a0, 103, _a1) }
-unsafe extern "C" fn s556(_a0: usize) -> i16 { hit(556); crate::state::get::<i16>(_a0, 104) }
-unsafe extern "C" fn s557(_a0: usize, _a1: i16) { hit(557); crate::state::set(_a0, 104, _a1) }
-unsafe extern "C" fn s558(_a0: usize) -> i16 { hit(558); crate::state::get::<i16>(_a0, 105) }
-unsafe extern "C" fn s559(_a0: usize, _a1: i16) { hit(559); crate::state::set(_a0, 105, _a1) }
-unsafe extern "C" fn s560(_a0: usize) -> i32 { hit(560); crate::state::get::<i32>(_a0, 106) }
-unsafe extern "C" fn s561(_a0: usize, _a1: i32) { hit(561); crate::state::set(_a0, 106, _a1) }
-unsafe extern "C" fn s562(_a0: usize) -> f32 { hit(562); crate::state::get::<f32>(_a0, 107) }
-unsafe extern "C" fn s563(_a0: usize, _a1: f32) { hit(563); crate::state::set(_a0, 107, _a1) }
-unsafe extern "C" fn s564(_a0: usize) -> i16 { hit(564); crate::state::get::<i16>(_a0, 108) }
-unsafe extern "C" fn s565(_a0: usize, _a1: i16) { hit(565); crate::state::set(_a0, 108, _a1) }
-unsafe extern "C" fn s566(_a0: usize) -> i16 { hit(566); crate::state::get::<i16>(_a0, 109) }
-unsafe extern "C" fn s567(_a0: usize, _a1: i16) { hit(567); crate::state::set(_a0, 109, _a1) }
-unsafe extern "C" fn s568(_a0: usize) -> i16 { hit(568); crate::state::get::<i16>(_a0, 110) }
-unsafe extern "C" fn s569(_a0: usize, _a1: i16) { hit(569); crate::state::set(_a0, 110, _a1) }
-unsafe extern "C" fn s570(_a0: usize) -> i16 { hit(570); crate::state::get::<i16>(_a0, 111) }
-unsafe extern "C" fn s571(_a0: usize, _a1: i16) { hit(571); crate::state::set(_a0, 111, _a1) }
+unsafe extern "C" fn s549(_a0: usize) -> usize { hit(549); crate::anim2::builder::node(_a0, "CFootIKNode") }
+unsafe extern "C" fn s550(_a0: usize, _a1: i32) { hit(550); crate::anim2::builder::set(_a0, "m_blendMode", _a1) }
+unsafe extern "C" fn s551(_a0: usize, _a1: u32) { hit(551); crate::anim2::builder::set_id(_a0, "m_leftFootBoneID", _a1) }
+unsafe extern "C" fn s552(_a0: usize, _a1: i32) { hit(552); crate::anim2::builder::set(_a0, "m_swivelMode", _a1) }
+unsafe extern "C" fn s553(_a0: usize, _a1: u32) { hit(553); crate::anim2::builder::set_id(_a0, "m_rightFootBoneID", _a1) }
+unsafe extern "C" fn s554(_a0: usize) -> f32 { hit(554); crate::anim2::builder::get::<f32>(_a0, "m_blendTime") }
+unsafe extern "C" fn s555(_a0: usize, _a1: f32) { hit(555); crate::anim2::builder::set(_a0, "m_blendTime", _a1) }
+unsafe extern "C" fn s556(_a0: usize) -> i16 { hit(556); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s557(_a0: usize, _a1: i16) { hit(557); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s558(_a0: usize) -> i16 { hit(558); crate::anim2::builder::get::<i16>(_a0, "m_enableNodeIdx") }
+unsafe extern "C" fn s559(_a0: usize, _a1: i16) { hit(559); crate::anim2::builder::set(_a0, "m_enableNodeIdx", _a1) }
+unsafe extern "C" fn s560(_a0: usize) -> i32 { hit(560); crate::anim2::builder::get::<i32>(_a0, "m_isTargetInWorldSpace") }
+unsafe extern "C" fn s561(_a0: usize, _a1: i32) { hit(561); crate::anim2::builder::set(_a0, "m_isTargetInWorldSpace", _a1) }
+unsafe extern "C" fn s562(_a0: usize) -> f32 { hit(562); crate::anim2::builder::get::<f32>(_a0, "m_swivelOffset") }
+unsafe extern "C" fn s563(_a0: usize, _a1: f32) { hit(563); crate::anim2::builder::set(_a0, "m_swivelOffset", _a1) }
+unsafe extern "C" fn s564(_a0: usize) -> i16 { hit(564); crate::anim2::builder::get::<i16>(_a0, "m_leftPoleNodeIdx") }
+unsafe extern "C" fn s565(_a0: usize, _a1: i16) { hit(565); crate::anim2::builder::set(_a0, "m_leftPoleNodeIdx", _a1) }
+unsafe extern "C" fn s566(_a0: usize) -> i16 { hit(566); crate::anim2::builder::get::<i16>(_a0, "m_rightPoleNodeIdx") }
+unsafe extern "C" fn s567(_a0: usize, _a1: i16) { hit(567); crate::anim2::builder::set(_a0, "m_rightPoleNodeIdx", _a1) }
+unsafe extern "C" fn s568(_a0: usize) -> i16 { hit(568); crate::anim2::builder::get::<i16>(_a0, "m_leftTargetNodeIdx") }
+unsafe extern "C" fn s569(_a0: usize, _a1: i16) { hit(569); crate::anim2::builder::set(_a0, "m_leftTargetNodeIdx", _a1) }
+unsafe extern "C" fn s570(_a0: usize) -> i16 { hit(570); crate::anim2::builder::get::<i16>(_a0, "m_rightTargetNodeIdx") }
+unsafe extern "C" fn s571(_a0: usize, _a1: i16) { hit(571); crate::anim2::builder::set(_a0, "m_rightTargetNodeIdx", _a1) }
 unsafe extern "C" fn s572(_a0: usize) -> usize { hit(572); _a0 }
 unsafe extern "C" fn s573(_a0: usize) -> usize { hit(573); _a0 }
-unsafe extern "C" fn s574(_a0: usize) -> usize { hit(574); crate::trace::object(574) }
-unsafe extern "C" fn s575(_a0: usize, _a1: u32) { hit(575);  }
-unsafe extern "C" fn s576(_a0: usize) -> i16 { hit(576); crate::state::get::<i16>(_a0, 112) }
-unsafe extern "C" fn s577(_a0: usize, _a1: i16) { hit(577); crate::state::set(_a0, 112, _a1) }
+unsafe extern "C" fn s574(_a0: usize) -> usize { hit(574); crate::anim2::builder::node(_a0, "CFootstepEventIDNode") }
+unsafe extern "C" fn s575(_a0: usize, _a1: u32) { hit(575); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s576(_a0: usize) -> i16 { hit(576); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s577(_a0: usize, _a1: i16) { hit(577); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s578(_a0: usize) -> usize { hit(578); _a0 }
 unsafe extern "C" fn s579(_a0: usize) -> usize { hit(579); _a0 }
-unsafe extern "C" fn s580(_a0: usize) -> usize { hit(580); crate::trace::object(580) }
-unsafe extern "C" fn s581(_a0: usize, _a1: i32) { hit(581);  }
-unsafe extern "C" fn s582(_a0: usize, _a1: u32) { hit(582);  }
-unsafe extern "C" fn s583(_a0: usize) -> i16 { hit(583); crate::state::get::<i16>(_a0, 113) }
-unsafe extern "C" fn s584(_a0: usize, _a1: i16) { hit(584); crate::state::set(_a0, 113, _a1) }
+unsafe extern "C" fn s580(_a0: usize) -> usize { hit(580); crate::anim2::builder::node(_a0, "CFootstepEventPercentageThroughNode") }
+unsafe extern "C" fn s581(_a0: usize, _a1: i32) { hit(581); crate::anim2::builder::set(_a0, "m_phaseCondition", _a1) }
+unsafe extern "C" fn s582(_a0: usize, _a1: u32) { hit(582); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s583(_a0: usize) -> i16 { hit(583); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s584(_a0: usize, _a1: i16) { hit(584); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s585() -> usize { hit(585); crate::trace::object(585) }
 unsafe extern "C" fn s586(_a0: usize) { hit(586);  }
 unsafe extern "C" fn s587(_a0: usize, _a1: usize, _a2: usize, _a3: f32, _a4: f32, _a5: f32, _a6: f32, _a7: f32, _a8: f32, _a9: f32, _a10: f32) { hit(587);  }
@@ -2001,41 +1729,41 @@ unsafe extern "C" fn s612(_a0: usize) -> f32 { hit(612); unsafe { core::mem::zer
 unsafe extern "C" fn s613(_a0: usize) -> f32 { hit(613); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s614(_a0: usize, _a1: i32, _a2: usize, _a3: usize) { hit(614);  }
 unsafe extern "C" fn s615(_a0: usize, _a1: usize, _a2: f32) -> f32 { hit(615); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s616() -> usize { hit(616); crate::trace::object(616) }
-unsafe extern "C" fn s617(_a0: usize) { hit(617);  }
-unsafe extern "C" fn s618(_a0: usize) -> S_Sandbox_InteropData { hit(618); crate::trace::text(0) }
-unsafe extern "C" fn s619(_a0: usize, _a1: i32, _a2: usize, _a3: usize) -> S_Sandbox_InteropData { hit(619); crate::trace::text(0) }
-unsafe extern "C" fn s620(_a0: usize, _a1: usize, _a2: S_System_Guid) -> i32 { hit(620); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s621(_a0: usize, _a1: usize, _a2: S_System_Guid, _a3: usize) -> i32 { hit(621); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s622(_a0: usize, _a1: usize) -> u32 { hit(622); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s623(_a0: usize, _a1: usize, _a2: S_System_Guid) { hit(623);  }
-unsafe extern "C" fn s624(_a0: usize, _a1: usize) { hit(624);  }
-unsafe extern "C" fn s625(_a0: usize, _a1: i32, _a2: usize) { hit(625);  }
-unsafe extern "C" fn s626(_a0: usize, _a1: i32, _a2: usize) { hit(626);  }
-unsafe extern "C" fn s627(_a0: usize, _a1: i32) { hit(627);  }
-unsafe extern "C" fn s628(_a0: usize, _a1: usize) { hit(628);  }
-unsafe extern "C" fn s629(_a0: usize, _a1: usize, _a2: i64, _a3: f32, _a4: f32) { hit(629);  }
-unsafe extern "C" fn s630(_a0: usize, _a1: usize) { hit(630);  }
-unsafe extern "C" fn s631(_a0: usize, _a1: usize, _a2: i32) { hit(631);  }
-unsafe extern "C" fn s632(_a0: usize, _a1: usize, _a2: i32) { hit(632);  }
-unsafe extern "C" fn s633(_a0: usize, _a1: usize, _a2: i32) { hit(633);  }
-unsafe extern "C" fn s634(_a0: usize, _a1: u32) { hit(634);  }
-unsafe extern "C" fn s635(_a0: usize, _a1: i32) { hit(635);  }
+unsafe extern "C" fn s616() -> usize { hit(616); unsafe { crate::impls::CGraphBuilder_Create() } }
+unsafe extern "C" fn s617(_a0: usize) { hit(617); unsafe { crate::impls::CGraphBuilder_DeleteThis(_a0) } }
+unsafe extern "C" fn s618(_a0: usize) -> S_Sandbox_InteropData { hit(618); unsafe { crate::impls::CGraphBuilder_GetErrorString(_a0) } }
+unsafe extern "C" fn s619(_a0: usize, _a1: i32, _a2: usize, _a3: usize) -> S_Sandbox_InteropData { hit(619); unsafe { crate::impls::CGraphBuilder_Compile(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s620(_a0: usize, _a1: usize, _a2: S_System_Guid) -> i32 { hit(620); unsafe { crate::impls::CGraphBuilder_AddAnimation(_a0, _a1, _a2) } }
+unsafe extern "C" fn s621(_a0: usize, _a1: usize, _a2: S_System_Guid, _a3: usize) -> i32 { hit(621); unsafe { crate::impls::CGraphBuilder_AddReferencedGraph(_a0, _a1, _a2, _a3) } }
+unsafe extern "C" fn s622(_a0: usize, _a1: usize) -> u32 { hit(622); unsafe { crate::impls::CGraphBuilder_InternID(_a0, _a1) } }
+unsafe extern "C" fn s623(_a0: usize, _a1: usize, _a2: S_System_Guid) { hit(623); unsafe { crate::impls::CGraphBuilder_SetSkeleton(_a0, _a1, _a2) } }
+unsafe extern "C" fn s624(_a0: usize, _a1: usize) { hit(624); unsafe { crate::impls::CGraphBuilder_SetSkeletonResource(_a0, _a1) } }
+unsafe extern "C" fn s625(_a0: usize, _a1: i32, _a2: usize) { hit(625); unsafe { crate::impls::CGraphBuilder_SetAnimationResource(_a0, _a1, _a2) } }
+unsafe extern "C" fn s626(_a0: usize, _a1: i32, _a2: usize) { hit(626); unsafe { crate::impls::CGraphBuilder_SetReferencedGraphResource(_a0, _a1, _a2) } }
+unsafe extern "C" fn s627(_a0: usize, _a1: i32) { hit(627); unsafe { crate::impls::CGraphBuilder_AddPersistentNode(_a0, _a1) } }
+unsafe extern "C" fn s628(_a0: usize, _a1: usize) { hit(628); unsafe { crate::impls::CGraphBuilder_AddControlParameter(_a0, _a1) } }
+unsafe extern "C" fn s629(_a0: usize, _a1: usize, _a2: i64, _a3: f32, _a4: f32) { hit(629); unsafe { crate::impls::CGraphBuilder_AddParameterDescription(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s630(_a0: usize, _a1: usize) { hit(630); unsafe { crate::impls::CGraphBuilder_AddParameterOption(_a0, _a1) } }
+unsafe extern "C" fn s631(_a0: usize, _a1: usize, _a2: i32) { hit(631); unsafe { crate::impls::CGraphBuilder_AddVirtualParameter(_a0, _a1, _a2) } }
+unsafe extern "C" fn s632(_a0: usize, _a1: usize, _a2: i32) { hit(632); unsafe { crate::impls::CGraphBuilder_AddExternalGraphSlot(_a0, _a1, _a2) } }
+unsafe extern "C" fn s633(_a0: usize, _a1: usize, _a2: i32) { hit(633); unsafe { crate::impls::CGraphBuilder_AddExternalPoseSlot(_a0, _a1, _a2) } }
+unsafe extern "C" fn s634(_a0: usize, _a1: u32) { hit(634); crate::anim2::builder::set_id(_a0, "m_eventID", _a1) }
+unsafe extern "C" fn s635(_a0: usize, _a1: i32) { hit(635); crate::anim2::builder::set(_a0, "m_eventTypeCondition", _a1) }
 unsafe extern "C" fn s636(_a0: usize) -> usize { hit(636); _a0 }
 unsafe extern "C" fn s637(_a0: usize) -> usize { hit(637); _a0 }
-unsafe extern "C" fn s638(_a0: usize) -> usize { hit(638); crate::trace::object(638) }
-unsafe extern "C" fn s639(_a0: usize) -> usize { hit(639); crate::trace::object(639) }
-unsafe extern "C" fn s640(_a0: usize, _a1: u32) { hit(640);  }
-unsafe extern "C" fn s641(_a0: usize) -> i16 { hit(641); crate::state::get::<i16>(_a0, 114) }
-unsafe extern "C" fn s642(_a0: usize, _a1: i16) { hit(642); crate::state::set(_a0, 114, _a1) }
+unsafe extern "C" fn s638(_a0: usize) -> usize { hit(638); crate::anim2::builder::node(_a0, "CGraphEventConditionNode") }
+unsafe extern "C" fn s639(_a0: usize) -> usize { hit(639); crate::anim2::builder::part(_a0, "m_conditions") }
+unsafe extern "C" fn s640(_a0: usize, _a1: u32) { hit(640); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s641(_a0: usize) -> i16 { hit(641); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s642(_a0: usize, _a1: i16) { hit(642); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s643(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(643); crate::trace::text(unsafe { crate::impls::CHitBox_GetTag(_a0, _a1) }) }
 unsafe extern "C" fn s644(_a0: usize, _a1: usize) -> usize { hit(644); crate::trace::object(644) }
 unsafe extern "C" fn s645(_a0: usize) -> i32 { hit(645); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s646(_a0: usize) -> usize { hit(646); crate::trace::object(646) }
 unsafe extern "C" fn s647(_a0: usize) -> S_Vector3 { hit(647); unsafe { crate::impls::Get__CHitBox_m_vMinBounds(_a0) } }
-unsafe extern "C" fn s648(_a0: usize, _a1: usize) { hit(648); unsafe { crate::state::set_from::<S_Vector3>(_a0, 115, _a1) } }
+unsafe extern "C" fn s648(_a0: usize, _a1: usize) { hit(648); unsafe { crate::state::set_from::<S_Vector3>(_a0, 3, _a1) } }
 unsafe extern "C" fn s649(_a0: usize) -> S_Vector3 { hit(649); unsafe { crate::impls::Get__CHitBox_m_vMaxBounds(_a0) } }
-unsafe extern "C" fn s650(_a0: usize, _a1: usize) { hit(650); unsafe { crate::state::set_from::<S_Vector3>(_a0, 116, _a1) } }
+unsafe extern "C" fn s650(_a0: usize, _a1: usize) { hit(650); unsafe { crate::state::set_from::<S_Vector3>(_a0, 4, _a1) } }
 unsafe extern "C" fn s651(_a0: usize) -> S_Sandbox_InteropData { hit(651); crate::trace::text(unsafe { crate::impls::Get__CHitBox_m_name(_a0) }) }
 unsafe extern "C" fn s652(_a0: usize, _a1: usize) { hit(652);  }
 unsafe extern "C" fn s653(_a0: usize) -> S_Sandbox_InteropData { hit(653); crate::trace::text(unsafe { crate::impls::Get__CHitBox_m_sSurfaceProperty(_a0) }) }
@@ -2043,23 +1771,23 @@ unsafe extern "C" fn s654(_a0: usize, _a1: usize) { hit(654);  }
 unsafe extern "C" fn s655(_a0: usize) -> S_Sandbox_InteropData { hit(655); crate::trace::text(unsafe { crate::impls::Get__CHitBox_m_sBoneName(_a0) }) }
 unsafe extern "C" fn s656(_a0: usize, _a1: usize) { hit(656);  }
 unsafe extern "C" fn s657(_a0: usize) -> f32 { hit(657); unsafe { crate::impls::Get__CHitBox_m_flShapeRadius(_a0) } }
-unsafe extern "C" fn s658(_a0: usize, _a1: f32) { hit(658); crate::state::set(_a0, 117, _a1) }
+unsafe extern "C" fn s658(_a0: usize, _a1: f32) { hit(658); crate::state::set(_a0, 5, _a1) }
 unsafe extern "C" fn s659(_a0: usize) -> u32 { hit(659); unsafe { crate::impls::Get__CHitBox_m_nBoneNameHash(_a0) } }
-unsafe extern "C" fn s660(_a0: usize, _a1: u32) { hit(660); crate::state::set(_a0, 118, _a1) }
+unsafe extern "C" fn s660(_a0: usize, _a1: u32) { hit(660); crate::state::set(_a0, 6, _a1) }
 unsafe extern "C" fn s661(_a0: usize) -> S_Color32 { hit(661); unsafe { crate::impls::Get__CHitBox_m_cRenderColor(_a0) } }
-unsafe extern "C" fn s662(_a0: usize, _a1: S_Color32) { hit(662); crate::state::set(_a0, 119, _a1) }
+unsafe extern "C" fn s662(_a0: usize, _a1: S_Color32) { hit(662); crate::state::set(_a0, 7, _a1) }
 unsafe extern "C" fn s663(_a0: usize) -> u16 { hit(663); unsafe { crate::impls::Get__CHitBox_m_nHitBoxIndex(_a0) } }
-unsafe extern "C" fn s664(_a0: usize, _a1: u16) { hit(664); crate::state::set(_a0, 120, _a1) }
+unsafe extern "C" fn s664(_a0: usize, _a1: u16) { hit(664); crate::state::set(_a0, 8, _a1) }
 unsafe extern "C" fn s665(_a0: usize) -> u8 { hit(665); unsafe { crate::impls::Get__CHitBox_m_nShapeType(_a0) } }
-unsafe extern "C" fn s666(_a0: usize, _a1: u8) { hit(666); crate::state::set(_a0, 121, _a1) }
+unsafe extern "C" fn s666(_a0: usize, _a1: u8) { hit(666); crate::state::set(_a0, 9, _a1) }
 unsafe extern "C" fn s667(_a0: usize) -> i32 { hit(667); unsafe { crate::impls::Get__CHitBox_m_bForcedTransform(_a0) } }
-unsafe extern "C" fn s668(_a0: usize, _a1: i32) { hit(668); crate::state::set(_a0, 122, _a1) }
+unsafe extern "C" fn s668(_a0: usize, _a1: i32) { hit(668); crate::state::set(_a0, 10, _a1) }
 unsafe extern "C" fn s669(_a0: usize) -> i32 { hit(669); unsafe { crate::impls::Get__CHitBox_m_bTranslationOnly(_a0) } }
-unsafe extern "C" fn s670(_a0: usize, _a1: i32) { hit(670); crate::state::set(_a0, 123, _a1) }
+unsafe extern "C" fn s670(_a0: usize, _a1: i32) { hit(670); crate::state::set(_a0, 11, _a1) }
 unsafe extern "C" fn s671(_a0: usize) -> i32 { hit(671); unsafe { crate::impls::Get__CHitBox_m_bVisible(_a0) } }
-unsafe extern "C" fn s672(_a0: usize, _a1: i32) { hit(672); crate::state::set(_a0, 124, _a1) }
+unsafe extern "C" fn s672(_a0: usize, _a1: i32) { hit(672); crate::state::set(_a0, 12, _a1) }
 unsafe extern "C" fn s673(_a0: usize) -> i32 { hit(673); unsafe { crate::impls::Get__CHitBox_m_bSelected(_a0) } }
-unsafe extern "C" fn s674(_a0: usize, _a1: i32) { hit(674); crate::state::set(_a0, 125, _a1) }
+unsafe extern "C" fn s674(_a0: usize, _a1: i32) { hit(674); crate::state::set(_a0, 13, _a1) }
 unsafe extern "C" fn s675(_a0: usize) -> i32 { hit(675); unsafe { crate::impls::CHitBoxSet_numhitboxes(_a0) } }
 unsafe extern "C" fn s676(_a0: usize, _a1: i32) -> usize { hit(676); unsafe { crate::impls::CHitBoxSet_pHitbox(_a0, _a1) } }
 unsafe extern "C" fn s677(_a0: usize) -> S_Sandbox_InteropData { hit(677); crate::trace::text(unsafe { crate::impls::Get__CHitBoxSet_m_name(_a0) }) }
@@ -2068,139 +1796,139 @@ unsafe extern "C" fn s679(_a0: usize) -> S_Sandbox_InteropData { hit(679); crate
 unsafe extern "C" fn s680(_a0: usize, _a1: usize) { hit(680);  }
 unsafe extern "C" fn s681(_a0: usize) -> usize { hit(681); _a0 }
 unsafe extern "C" fn s682(_a0: usize) -> usize { hit(682); _a0 }
-unsafe extern "C" fn s683(_a0: usize) -> usize { hit(683); crate::trace::object(683) }
-unsafe extern "C" fn s684(_a0: usize) -> usize { hit(684); crate::trace::object(684) }
-unsafe extern "C" fn s685(_a0: usize) -> usize { hit(685); crate::trace::object(685) }
-unsafe extern "C" fn s686(_a0: usize) -> i16 { hit(686); crate::state::get::<i16>(_a0, 126) }
-unsafe extern "C" fn s687(_a0: usize, _a1: i16) { hit(687); crate::state::set(_a0, 126, _a1) }
-unsafe extern "C" fn s688(_a0: usize) -> i32 { hit(688); crate::state::get::<i32>(_a0, 127) }
-unsafe extern "C" fn s689(_a0: usize, _a1: i32) { hit(689); crate::state::set(_a0, 127, _a1) }
-unsafe extern "C" fn s690(_a0: usize) -> i16 { hit(690); crate::state::get::<i16>(_a0, 128) }
-unsafe extern "C" fn s691(_a0: usize, _a1: i16) { hit(691); crate::state::set(_a0, 128, _a1) }
+unsafe extern "C" fn s683(_a0: usize) -> usize { hit(683); crate::anim2::builder::node(_a0, "CIDBasedClipSelectorNode") }
+unsafe extern "C" fn s684(_a0: usize) -> usize { hit(684); crate::anim2::builder::part(_a0, "m_optionIDs") }
+unsafe extern "C" fn s685(_a0: usize) -> usize { hit(685); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
+unsafe extern "C" fn s686(_a0: usize) -> i16 { hit(686); crate::anim2::builder::get::<i16>(_a0, "m_fallbackNodeIdx") }
+unsafe extern "C" fn s687(_a0: usize, _a1: i16) { hit(687); crate::anim2::builder::set(_a0, "m_fallbackNodeIdx", _a1) }
+unsafe extern "C" fn s688(_a0: usize) -> i32 { hit(688); crate::anim2::builder::get::<i32>(_a0, "m_ignoreInvalidOptions") }
+unsafe extern "C" fn s689(_a0: usize, _a1: i32) { hit(689); crate::anim2::builder::set(_a0, "m_ignoreInvalidOptions", _a1) }
+unsafe extern "C" fn s690(_a0: usize) -> i16 { hit(690); crate::anim2::builder::get::<i16>(_a0, "m_parameterNodeIdx") }
+unsafe extern "C" fn s691(_a0: usize, _a1: i16) { hit(691); crate::anim2::builder::set(_a0, "m_parameterNodeIdx", _a1) }
 unsafe extern "C" fn s692(_a0: usize) -> usize { hit(692); _a0 }
 unsafe extern "C" fn s693(_a0: usize) -> usize { hit(693); _a0 }
-unsafe extern "C" fn s694(_a0: usize) -> usize { hit(694); crate::trace::object(694) }
-unsafe extern "C" fn s695(_a0: usize) -> usize { hit(695); crate::trace::object(695) }
-unsafe extern "C" fn s696(_a0: usize) -> usize { hit(696); crate::trace::object(696) }
-unsafe extern "C" fn s697(_a0: usize) -> i16 { hit(697); crate::state::get::<i16>(_a0, 129) }
-unsafe extern "C" fn s698(_a0: usize, _a1: i16) { hit(698); crate::state::set(_a0, 129, _a1) }
-unsafe extern "C" fn s699(_a0: usize) -> i32 { hit(699); crate::state::get::<i32>(_a0, 130) }
-unsafe extern "C" fn s700(_a0: usize, _a1: i32) { hit(700); crate::state::set(_a0, 130, _a1) }
-unsafe extern "C" fn s701(_a0: usize) -> i16 { hit(701); crate::state::get::<i16>(_a0, 131) }
-unsafe extern "C" fn s702(_a0: usize, _a1: i16) { hit(702); crate::state::set(_a0, 131, _a1) }
+unsafe extern "C" fn s694(_a0: usize) -> usize { hit(694); crate::anim2::builder::node(_a0, "CIDBasedSelectorNode") }
+unsafe extern "C" fn s695(_a0: usize) -> usize { hit(695); crate::anim2::builder::part(_a0, "m_optionIDs") }
+unsafe extern "C" fn s696(_a0: usize) -> usize { hit(696); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
+unsafe extern "C" fn s697(_a0: usize) -> i16 { hit(697); crate::anim2::builder::get::<i16>(_a0, "m_fallbackNodeIdx") }
+unsafe extern "C" fn s698(_a0: usize, _a1: i16) { hit(698); crate::anim2::builder::set(_a0, "m_fallbackNodeIdx", _a1) }
+unsafe extern "C" fn s699(_a0: usize) -> i32 { hit(699); crate::anim2::builder::get::<i32>(_a0, "m_ignoreInvalidOptions") }
+unsafe extern "C" fn s700(_a0: usize, _a1: i32) { hit(700); crate::anim2::builder::set(_a0, "m_ignoreInvalidOptions", _a1) }
+unsafe extern "C" fn s701(_a0: usize) -> i16 { hit(701); crate::anim2::builder::get::<i16>(_a0, "m_parameterNodeIdx") }
+unsafe extern "C" fn s702(_a0: usize, _a1: i16) { hit(702); crate::anim2::builder::set(_a0, "m_parameterNodeIdx", _a1) }
 unsafe extern "C" fn s703(_a0: usize) -> usize { hit(703); _a0 }
 unsafe extern "C" fn s704(_a0: usize) -> usize { hit(704); _a0 }
-unsafe extern "C" fn s705(_a0: usize) -> usize { hit(705); crate::trace::object(705) }
-unsafe extern "C" fn s706(_a0: usize) -> usize { hit(706); crate::trace::object(706) }
-unsafe extern "C" fn s707(_a0: usize, _a1: i32) { hit(707);  }
-unsafe extern "C" fn s708(_a0: usize) -> i16 { hit(708); crate::state::get::<i16>(_a0, 132) }
-unsafe extern "C" fn s709(_a0: usize, _a1: i16) { hit(709); crate::state::set(_a0, 132, _a1) }
+unsafe extern "C" fn s705(_a0: usize) -> usize { hit(705); crate::anim2::builder::node(_a0, "CIDComparisonNode") }
+unsafe extern "C" fn s706(_a0: usize) -> usize { hit(706); crate::anim2::builder::part(_a0, "m_comparisionIDs") }
+unsafe extern "C" fn s707(_a0: usize, _a1: i32) { hit(707); crate::anim2::builder::set(_a0, "m_comparison", _a1) }
+unsafe extern "C" fn s708(_a0: usize) -> i16 { hit(708); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s709(_a0: usize, _a1: i16) { hit(709); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s710(_a0: usize) -> usize { hit(710); _a0 }
 unsafe extern "C" fn s711(_a0: usize) -> usize { hit(711); _a0 }
-unsafe extern "C" fn s712(_a0: usize) -> usize { hit(712); crate::trace::object(712) }
-unsafe extern "C" fn s713(_a0: usize) -> usize { hit(713); crate::trace::object(713) }
-unsafe extern "C" fn s714(_a0: usize, _a1: u32) { hit(714);  }
-unsafe extern "C" fn s715(_a0: usize) -> i16 { hit(715); crate::state::get::<i16>(_a0, 133) }
-unsafe extern "C" fn s716(_a0: usize, _a1: i16) { hit(716); crate::state::set(_a0, 133, _a1) }
+unsafe extern "C" fn s712(_a0: usize) -> usize { hit(712); crate::anim2::builder::node(_a0, "CIDEventConditionNode") }
+unsafe extern "C" fn s713(_a0: usize) -> usize { hit(713); crate::anim2::builder::part(_a0, "m_eventIDs") }
+unsafe extern "C" fn s714(_a0: usize, _a1: u32) { hit(714); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s715(_a0: usize) -> i16 { hit(715); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s716(_a0: usize, _a1: i16) { hit(716); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s717(_a0: usize) -> usize { hit(717); _a0 }
 unsafe extern "C" fn s718(_a0: usize) -> usize { hit(718); _a0 }
-unsafe extern "C" fn s719(_a0: usize) -> usize { hit(719); crate::trace::object(719) }
-unsafe extern "C" fn s720(_a0: usize, _a1: u32) { hit(720);  }
-unsafe extern "C" fn s721(_a0: usize, _a1: u32) { hit(721);  }
-unsafe extern "C" fn s722(_a0: usize) -> i16 { hit(722); crate::state::get::<i16>(_a0, 134) }
-unsafe extern "C" fn s723(_a0: usize, _a1: i16) { hit(723); crate::state::set(_a0, 134, _a1) }
+unsafe extern "C" fn s719(_a0: usize) -> usize { hit(719); crate::anim2::builder::node(_a0, "CIDEventNode") }
+unsafe extern "C" fn s720(_a0: usize, _a1: u32) { hit(720); crate::anim2::builder::set_id(_a0, "m_defaultValue", _a1) }
+unsafe extern "C" fn s721(_a0: usize, _a1: u32) { hit(721); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s722(_a0: usize) -> i16 { hit(722); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s723(_a0: usize, _a1: i16) { hit(723); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s724(_a0: usize) -> usize { hit(724); _a0 }
 unsafe extern "C" fn s725(_a0: usize) -> usize { hit(725); _a0 }
-unsafe extern "C" fn s726(_a0: usize) -> usize { hit(726); crate::trace::object(726) }
-unsafe extern "C" fn s727(_a0: usize, _a1: u32) { hit(727);  }
-unsafe extern "C" fn s728(_a0: usize, _a1: u32) { hit(728);  }
-unsafe extern "C" fn s729(_a0: usize) -> i16 { hit(729); crate::state::get::<i16>(_a0, 135) }
-unsafe extern "C" fn s730(_a0: usize, _a1: i16) { hit(730); crate::state::set(_a0, 135, _a1) }
+unsafe extern "C" fn s726(_a0: usize) -> usize { hit(726); crate::anim2::builder::node(_a0, "CIDEventPercentageThroughNode") }
+unsafe extern "C" fn s727(_a0: usize, _a1: u32) { hit(727); crate::anim2::builder::set_id(_a0, "m_eventID", _a1) }
+unsafe extern "C" fn s728(_a0: usize, _a1: u32) { hit(728); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s729(_a0: usize) -> i16 { hit(729); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s730(_a0: usize, _a1: i16) { hit(730); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s731(_a0: usize) -> usize { hit(731); _a0 }
 unsafe extern "C" fn s732(_a0: usize) -> usize { hit(732); _a0 }
-unsafe extern "C" fn s733(_a0: usize) -> usize { hit(733); crate::trace::object(733) }
-unsafe extern "C" fn s734(_a0: usize) -> usize { hit(734); crate::trace::object(734) }
-unsafe extern "C" fn s735(_a0: usize, _a1: u32) { hit(735);  }
-unsafe extern "C" fn s736(_a0: usize) -> usize { hit(736); crate::trace::object(736) }
+unsafe extern "C" fn s733(_a0: usize) -> usize { hit(733); crate::anim2::builder::node(_a0, "CIDSelectorNode") }
+unsafe extern "C" fn s734(_a0: usize) -> usize { hit(734); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
+unsafe extern "C" fn s735(_a0: usize, _a1: u32) { hit(735); crate::anim2::builder::set_id(_a0, "m_defaultValue", _a1) }
+unsafe extern "C" fn s736(_a0: usize) -> usize { hit(736); crate::anim2::builder::part(_a0, "m_values") }
 unsafe extern "C" fn s737(_a0: usize) -> usize { hit(737); _a0 }
 unsafe extern "C" fn s738(_a0: usize) -> usize { hit(738); _a0 }
-unsafe extern "C" fn s739(_a0: usize) -> usize { hit(739); crate::trace::object(739) }
-unsafe extern "C" fn s740(_a0: usize, _a1: u32) { hit(740);  }
-unsafe extern "C" fn s741(_a0: usize, _a1: u32) { hit(741);  }
-unsafe extern "C" fn s742(_a0: usize) -> i16 { hit(742); crate::state::get::<i16>(_a0, 136) }
-unsafe extern "C" fn s743(_a0: usize, _a1: i16) { hit(743); crate::state::set(_a0, 136, _a1) }
-unsafe extern "C" fn s744(_a0: usize) -> i16 { hit(744); crate::state::get::<i16>(_a0, 137) }
-unsafe extern "C" fn s745(_a0: usize, _a1: i16) { hit(745); crate::state::set(_a0, 137, _a1) }
-unsafe extern "C" fn s746(_a0: usize) -> i16 { hit(746); crate::state::get::<i16>(_a0, 138) }
-unsafe extern "C" fn s747(_a0: usize, _a1: i16) { hit(747); crate::state::set(_a0, 138, _a1) }
+unsafe extern "C" fn s739(_a0: usize) -> usize { hit(739); crate::anim2::builder::node(_a0, "CIDSwitchNode") }
+unsafe extern "C" fn s740(_a0: usize, _a1: u32) { hit(740); crate::anim2::builder::set_id(_a0, "m_falseValue", _a1) }
+unsafe extern "C" fn s741(_a0: usize, _a1: u32) { hit(741); crate::anim2::builder::set_id(_a0, "m_trueValue", _a1) }
+unsafe extern "C" fn s742(_a0: usize) -> i16 { hit(742); crate::anim2::builder::get::<i16>(_a0, "m_falseValueNodeIdx") }
+unsafe extern "C" fn s743(_a0: usize, _a1: i16) { hit(743); crate::anim2::builder::set(_a0, "m_falseValueNodeIdx", _a1) }
+unsafe extern "C" fn s744(_a0: usize) -> i16 { hit(744); crate::anim2::builder::get::<i16>(_a0, "m_switchValueNodeIdx") }
+unsafe extern "C" fn s745(_a0: usize, _a1: i16) { hit(745); crate::anim2::builder::set(_a0, "m_switchValueNodeIdx", _a1) }
+unsafe extern "C" fn s746(_a0: usize) -> i16 { hit(746); crate::anim2::builder::get::<i16>(_a0, "m_trueValueNodeIdx") }
+unsafe extern "C" fn s747(_a0: usize, _a1: i16) { hit(747); crate::anim2::builder::set(_a0, "m_trueValueNodeIdx", _a1) }
 unsafe extern "C" fn s748(_a0: usize) -> usize { hit(748); _a0 }
 unsafe extern "C" fn s749(_a0: usize) -> usize { hit(749); _a0 }
-unsafe extern "C" fn s750(_a0: usize) -> usize { hit(750); crate::trace::object(750) }
-unsafe extern "C" fn s751(_a0: usize) -> usize { hit(751); crate::trace::object(751) }
-unsafe extern "C" fn s752(_a0: usize) -> usize { hit(752); crate::trace::object(752) }
-unsafe extern "C" fn s753(_a0: usize) -> f32 { hit(753); crate::state::get::<f32>(_a0, 139) }
-unsafe extern "C" fn s754(_a0: usize, _a1: f32) { hit(754); crate::state::set(_a0, 139, _a1) }
-unsafe extern "C" fn s755(_a0: usize) -> i16 { hit(755); crate::state::get::<i16>(_a0, 140) }
-unsafe extern "C" fn s756(_a0: usize, _a1: i16) { hit(756); crate::state::set(_a0, 140, _a1) }
+unsafe extern "C" fn s750(_a0: usize) -> usize { hit(750); crate::anim2::builder::node(_a0, "CIDToFloatNode") }
+unsafe extern "C" fn s751(_a0: usize) -> usize { hit(751); crate::anim2::builder::part(_a0, "m_IDs") }
+unsafe extern "C" fn s752(_a0: usize) -> usize { hit(752); crate::anim2::builder::part(_a0, "m_values") }
+unsafe extern "C" fn s753(_a0: usize) -> f32 { hit(753); crate::anim2::builder::get::<f32>(_a0, "m_defaultValue") }
+unsafe extern "C" fn s754(_a0: usize, _a1: f32) { hit(754); crate::anim2::builder::set(_a0, "m_defaultValue", _a1) }
+unsafe extern "C" fn s755(_a0: usize) -> i16 { hit(755); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s756(_a0: usize, _a1: i16) { hit(756); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s757(_a0: usize) -> usize { hit(757); _a0 }
 unsafe extern "C" fn s758(_a0: usize) -> usize { hit(758); _a0 }
-unsafe extern "C" fn s759(_a0: usize) -> usize { hit(759); crate::trace::object(759) }
-unsafe extern "C" fn s760(_a0: usize) -> i16 { hit(760); crate::state::get::<i16>(_a0, 141) }
-unsafe extern "C" fn s761(_a0: usize, _a1: i16) { hit(761); crate::state::set(_a0, 141, _a1) }
+unsafe extern "C" fn s759(_a0: usize) -> usize { hit(759); crate::anim2::builder::node(_a0, "CIsExternalGraphSlotFilledNode") }
+unsafe extern "C" fn s760(_a0: usize) -> i16 { hit(760); crate::anim2::builder::get::<i16>(_a0, "m_externalGraphNodeIdx") }
+unsafe extern "C" fn s761(_a0: usize, _a1: i16) { hit(761); crate::anim2::builder::set(_a0, "m_externalGraphNodeIdx", _a1) }
 unsafe extern "C" fn s762(_a0: usize) -> usize { hit(762); _a0 }
 unsafe extern "C" fn s763(_a0: usize) -> usize { hit(763); _a0 }
-unsafe extern "C" fn s764(_a0: usize) -> usize { hit(764); crate::trace::object(764) }
-unsafe extern "C" fn s765(_a0: usize) -> i16 { hit(765); crate::state::get::<i16>(_a0, 142) }
-unsafe extern "C" fn s766(_a0: usize, _a1: i16) { hit(766); crate::state::set(_a0, 142, _a1) }
+unsafe extern "C" fn s764(_a0: usize) -> usize { hit(764); crate::anim2::builder::node(_a0, "CIsTargetSetNode") }
+unsafe extern "C" fn s765(_a0: usize) -> i16 { hit(765); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s766(_a0: usize, _a1: i16) { hit(766); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s767(_a0: usize) -> usize { hit(767); _a0 }
 unsafe extern "C" fn s768(_a0: usize) -> usize { hit(768); _a0 }
-unsafe extern "C" fn s769(_a0: usize) -> usize { hit(769); crate::trace::object(769) }
-unsafe extern "C" fn s770(_a0: usize) -> usize { hit(770); crate::trace::object(770) }
-unsafe extern "C" fn s771(_a0: usize) -> i16 { hit(771); crate::state::get::<i16>(_a0, 143) }
-unsafe extern "C" fn s772(_a0: usize, _a1: i16) { hit(772); crate::state::set(_a0, 143, _a1) }
-unsafe extern "C" fn s773(_a0: usize) -> i32 { hit(773); crate::state::get::<i32>(_a0, 144) }
-unsafe extern "C" fn s774(_a0: usize, _a1: i32) { hit(774); crate::state::set(_a0, 144, _a1) }
-unsafe extern "C" fn s775(_a0: usize, _a1: i32) { hit(775);  }
-unsafe extern "C" fn s776(_a0: usize) -> i16 { hit(776); crate::state::get::<i16>(_a0, 145) }
-unsafe extern "C" fn s777(_a0: usize, _a1: i16) { hit(777); crate::state::set(_a0, 145, _a1) }
-unsafe extern "C" fn s778(_a0: usize) -> i32 { hit(778); crate::state::get::<i32>(_a0, 146) }
-unsafe extern "C" fn s779(_a0: usize, _a1: i32) { hit(779); crate::state::set(_a0, 146, _a1) }
-unsafe extern "C" fn s780(_a0: usize) -> i16 { hit(780); crate::state::get::<i16>(_a0, 147) }
-unsafe extern "C" fn s781(_a0: usize, _a1: i16) { hit(781); crate::state::set(_a0, 147, _a1) }
-unsafe extern "C" fn s782(_a0: usize) -> i32 { hit(782); crate::state::get::<i32>(_a0, 148) }
-unsafe extern "C" fn s783(_a0: usize, _a1: i32) { hit(783); crate::state::set(_a0, 148, _a1) }
-unsafe extern "C" fn s784(_a0: usize) -> i32 { hit(784); crate::state::get::<i32>(_a0, 149) }
-unsafe extern "C" fn s785(_a0: usize, _a1: i32) { hit(785); crate::state::set(_a0, 149, _a1) }
-unsafe extern "C" fn s786(_a0: usize) -> i16 { hit(786); crate::state::get::<i16>(_a0, 150) }
-unsafe extern "C" fn s787(_a0: usize, _a1: i16) { hit(787); crate::state::set(_a0, 150, _a1) }
-unsafe extern "C" fn s788(_a0: usize) -> i16 { hit(788); crate::state::get::<i16>(_a0, 151) }
-unsafe extern "C" fn s789(_a0: usize, _a1: i16) { hit(789); crate::state::set(_a0, 151, _a1) }
+unsafe extern "C" fn s769(_a0: usize) -> usize { hit(769); crate::anim2::builder::node(_a0, "CLayerBlendNode") }
+unsafe extern "C" fn s770(_a0: usize) -> usize { hit(770); crate::anim2::builder::part(_a0, "m_layerDefinitions") }
+unsafe extern "C" fn s771(_a0: usize) -> i16 { hit(771); crate::anim2::builder::get::<i16>(_a0, "m_baseNodeIdx") }
+unsafe extern "C" fn s772(_a0: usize, _a1: i16) { hit(772); crate::anim2::builder::set(_a0, "m_baseNodeIdx", _a1) }
+unsafe extern "C" fn s773(_a0: usize) -> i32 { hit(773); crate::anim2::builder::get::<i32>(_a0, "m_onlySampleBaseRootMotion") }
+unsafe extern "C" fn s774(_a0: usize, _a1: i32) { hit(774); crate::anim2::builder::set(_a0, "m_onlySampleBaseRootMotion", _a1) }
+unsafe extern "C" fn s775(_a0: usize, _a1: i32) { hit(775); crate::anim2::builder::set(_a0, "m_blendMode", _a1) }
+unsafe extern "C" fn s776(_a0: usize) -> i16 { hit(776); crate::anim2::builder::get::<i16>(_a0, "m_boneMaskValueNodeIdx") }
+unsafe extern "C" fn s777(_a0: usize, _a1: i16) { hit(777); crate::anim2::builder::set(_a0, "m_boneMaskValueNodeIdx", _a1) }
+unsafe extern "C" fn s778(_a0: usize) -> i32 { hit(778); crate::anim2::builder::get::<i32>(_a0, "m_ignoreEvents") }
+unsafe extern "C" fn s779(_a0: usize, _a1: i32) { hit(779); crate::anim2::builder::set(_a0, "m_ignoreEvents", _a1) }
+unsafe extern "C" fn s780(_a0: usize) -> i16 { hit(780); crate::anim2::builder::get::<i16>(_a0, "m_inputNodeIdx") }
+unsafe extern "C" fn s781(_a0: usize, _a1: i16) { hit(781); crate::anim2::builder::set(_a0, "m_inputNodeIdx", _a1) }
+unsafe extern "C" fn s782(_a0: usize) -> i32 { hit(782); crate::anim2::builder::get::<i32>(_a0, "m_isStateMachineLayer") }
+unsafe extern "C" fn s783(_a0: usize, _a1: i32) { hit(783); crate::anim2::builder::set(_a0, "m_isStateMachineLayer", _a1) }
+unsafe extern "C" fn s784(_a0: usize) -> i32 { hit(784); crate::anim2::builder::get::<i32>(_a0, "m_isSynchronized") }
+unsafe extern "C" fn s785(_a0: usize, _a1: i32) { hit(785); crate::anim2::builder::set(_a0, "m_isSynchronized", _a1) }
+unsafe extern "C" fn s786(_a0: usize) -> i16 { hit(786); crate::anim2::builder::get::<i16>(_a0, "m_rootMotionWeightValueNodeIdx") }
+unsafe extern "C" fn s787(_a0: usize, _a1: i16) { hit(787); crate::anim2::builder::set(_a0, "m_rootMotionWeightValueNodeIdx", _a1) }
+unsafe extern "C" fn s788(_a0: usize) -> i16 { hit(788); crate::anim2::builder::get::<i16>(_a0, "m_weightValueNodeIdx") }
+unsafe extern "C" fn s789(_a0: usize, _a1: i16) { hit(789); crate::anim2::builder::set(_a0, "m_weightValueNodeIdx", _a1) }
 unsafe extern "C" fn s790(_a0: usize) -> usize { hit(790); _a0 }
 unsafe extern "C" fn s791(_a0: usize) -> usize { hit(791); _a0 }
-unsafe extern "C" fn s792(_a0: usize) -> usize { hit(792); crate::trace::object(792) }
-unsafe extern "C" fn s793(_a0: usize) -> usize { hit(793); crate::trace::object(793) }
-unsafe extern "C" fn s794(_a0: usize, _a1: u32) { hit(794);  }
-unsafe extern "C" fn s795(_a0: usize) -> usize { hit(795); crate::trace::object(795) }
-unsafe extern "C" fn s796(_a0: usize) -> i16 { hit(796); crate::state::get::<i16>(_a0, 152) }
-unsafe extern "C" fn s797(_a0: usize, _a1: i16) { hit(797); crate::state::set(_a0, 152, _a1) }
-unsafe extern "C" fn s798(_a0: usize) -> f32 { hit(798); crate::state::get::<f32>(_a0, 153) }
-unsafe extern "C" fn s799(_a0: usize, _a1: f32) { hit(799); crate::state::set(_a0, 153, _a1) }
-unsafe extern "C" fn s800(_a0: usize) -> i16 { hit(800); crate::state::get::<i16>(_a0, 154) }
-unsafe extern "C" fn s801(_a0: usize, _a1: i16) { hit(801); crate::state::set(_a0, 154, _a1) }
-unsafe extern "C" fn s802(_a0: usize) -> i16 { hit(802); crate::state::get::<i16>(_a0, 155) }
-unsafe extern "C" fn s803(_a0: usize, _a1: i16) { hit(803); crate::state::set(_a0, 155, _a1) }
-unsafe extern "C" fn s804(_a0: usize) -> i16 { hit(804); crate::state::get::<i16>(_a0, 156) }
-unsafe extern "C" fn s805(_a0: usize, _a1: i16) { hit(805); crate::state::set(_a0, 156, _a1) }
-unsafe extern "C" fn s806(_a0: usize) -> i32 { hit(806); crate::state::get::<i32>(_a0, 157) }
-unsafe extern "C" fn s807(_a0: usize, _a1: i32) { hit(807); crate::state::set(_a0, 157, _a1) }
-unsafe extern "C" fn s808(_a0: usize) -> S_Rotation { hit(808); crate::state::get::<S_Rotation>(_a0, 158) }
-unsafe extern "C" fn s809(_a0: usize, _a1: usize) { hit(809); unsafe { crate::state::set_from::<S_Rotation>(_a0, 158, _a1) } }
-unsafe extern "C" fn s810(_a0: usize) -> i16 { hit(810); crate::state::get::<i16>(_a0, 159) }
-unsafe extern "C" fn s811(_a0: usize, _a1: i16) { hit(811); crate::state::set(_a0, 159, _a1) }
-unsafe extern "C" fn s812(_a0: usize) -> f32 { hit(812); crate::state::get::<f32>(_a0, 160) }
-unsafe extern "C" fn s813(_a0: usize, _a1: f32) { hit(813); crate::state::set(_a0, 160, _a1) }
-unsafe extern "C" fn s814(_a0: usize) -> i16 { hit(814); crate::state::get::<i16>(_a0, 161) }
-unsafe extern "C" fn s815(_a0: usize, _a1: i16) { hit(815); crate::state::set(_a0, 161, _a1) }
+unsafe extern "C" fn s792(_a0: usize) -> usize { hit(792); crate::anim2::builder::node(_a0, "CLookAtChainNode") }
+unsafe extern "C" fn s793(_a0: usize) -> usize { hit(793); crate::anim2::builder::part(_a0, "m_boneIDs") }
+unsafe extern "C" fn s794(_a0: usize, _a1: u32) { hit(794); crate::anim2::builder::set_id(_a0, "m_referenceBoneID", _a1) }
+unsafe extern "C" fn s795(_a0: usize) -> usize { hit(795); crate::anim2::builder::part(_a0, "m_weights") }
+unsafe extern "C" fn s796(_a0: usize) -> i16 { hit(796); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s797(_a0: usize, _a1: i16) { hit(797); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s798(_a0: usize) -> f32 { hit(798); crate::anim2::builder::get::<f32>(_a0, "m_pitchLimit") }
+unsafe extern "C" fn s799(_a0: usize, _a1: f32) { hit(799); crate::anim2::builder::set(_a0, "m_pitchLimit", _a1) }
+unsafe extern "C" fn s800(_a0: usize) -> i16 { hit(800); crate::anim2::builder::get::<i16>(_a0, "m_pitchNodeIdx") }
+unsafe extern "C" fn s801(_a0: usize, _a1: i16) { hit(801); crate::anim2::builder::set(_a0, "m_pitchNodeIdx", _a1) }
+unsafe extern "C" fn s802(_a0: usize) -> i16 { hit(802); crate::anim2::builder::get::<i16>(_a0, "m_targetNodeIdx") }
+unsafe extern "C" fn s803(_a0: usize, _a1: i16) { hit(803); crate::anim2::builder::set(_a0, "m_targetNodeIdx", _a1) }
+unsafe extern "C" fn s804(_a0: usize) -> i16 { hit(804); crate::anim2::builder::get::<i16>(_a0, "m_positionNodeIdx") }
+unsafe extern "C" fn s805(_a0: usize, _a1: i16) { hit(805); crate::anim2::builder::set(_a0, "m_positionNodeIdx", _a1) }
+unsafe extern "C" fn s806(_a0: usize) -> i32 { hit(806); crate::anim2::builder::get::<i32>(_a0, "m_isWorldSpaceTarget") }
+unsafe extern "C" fn s807(_a0: usize, _a1: i32) { hit(807); crate::anim2::builder::set(_a0, "m_isWorldSpaceTarget", _a1) }
+unsafe extern "C" fn s808(_a0: usize) -> S_Rotation { hit(808); crate::anim2::builder::get::<S_Rotation>(_a0, "m_referenceRotation") }
+unsafe extern "C" fn s809(_a0: usize, _a1: usize) { hit(809); unsafe { crate::anim2::builder::set_from::<S_Rotation>(_a0, "m_referenceRotation", _a1) } }
+unsafe extern "C" fn s810(_a0: usize) -> i16 { hit(810); crate::anim2::builder::get::<i16>(_a0, "m_weightNodeIdx") }
+unsafe extern "C" fn s811(_a0: usize, _a1: i16) { hit(811); crate::anim2::builder::set(_a0, "m_weightNodeIdx", _a1) }
+unsafe extern "C" fn s812(_a0: usize) -> f32 { hit(812); crate::anim2::builder::get::<f32>(_a0, "m_yawLimit") }
+unsafe extern "C" fn s813(_a0: usize, _a1: f32) { hit(813); crate::anim2::builder::set(_a0, "m_yawLimit", _a1) }
+unsafe extern "C" fn s814(_a0: usize) -> i16 { hit(814); crate::anim2::builder::get::<i16>(_a0, "m_yawNodeIdx") }
+unsafe extern "C" fn s815(_a0: usize, _a1: i16) { hit(815); crate::anim2::builder::set(_a0, "m_yawNodeIdx", _a1) }
 unsafe extern "C" fn s816(_a0: usize) -> usize { hit(816); unsafe { crate::impls::CMtrlSystm2ppSys_Create(_a0) } }
 unsafe extern "C" fn s817(_a0: usize) { hit(817);  }
 unsafe extern "C" fn s818(_a0: usize) -> i32 { hit(818); unsafe { crate::impls::CMtrlSystm2ppSys_Init(_a0) } }
@@ -2211,8 +1939,8 @@ unsafe extern "C" fn s822(_a0: usize, _a1: usize) { hit(822);  }
 unsafe extern "C" fn s823(_a0: usize, _a1: usize) { hit(823);  }
 unsafe extern "C" fn s824(_a0: usize, _a1: usize, _a2: i32) { hit(824);  }
 unsafe extern "C" fn s825(_a0: usize) { hit(825);  }
-unsafe extern "C" fn s826(_a0: usize, _a1: i32) { hit(826); crate::state::set(_a0, 162, _a1) }
-unsafe extern "C" fn s827(_a0: usize) -> i32 { hit(827); crate::state::get::<i32>(_a0, 162) }
+unsafe extern "C" fn s826(_a0: usize, _a1: i32) { hit(826); crate::state::set(_a0, 14, _a1) }
+unsafe extern "C" fn s827(_a0: usize) -> i32 { hit(827); crate::state::get::<i32>(_a0, 14) }
 unsafe extern "C" fn s828(_a0: usize) { hit(828);  }
 unsafe extern "C" fn s829(_a0: usize, _a1: u32) -> i32 { hit(829); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s830(_a0: usize) { hit(830);  }
@@ -2234,7 +1962,7 @@ unsafe extern "C" fn s845(_a0: usize) -> i32 { hit(845); unsafe { crate::impls::
 unsafe extern "C" fn s846(_a0: usize) { hit(846); unsafe { crate::impls::CMtrlSystm2ppSys_SetInStandaloneApp(_a0) } }
 unsafe extern "C" fn s847(_a0: usize) -> i32 { hit(847); unsafe { crate::impls::CMtrlSystm2ppSys_IsStandaloneApp(_a0) } }
 unsafe extern "C" fn s848(_a0: usize, _a1: u32) { hit(848); unsafe { crate::impls::CMtrlSystm2ppSys_SetSteamAppId(_a0, _a1) } }
-unsafe extern "C" fn s849(_a0: usize) -> u32 { hit(849); crate::state::get::<u32>(_a0, 163) }
+unsafe extern "C" fn s849(_a0: usize) -> u32 { hit(849); crate::state::get::<u32>(_a0, 15) }
 unsafe extern "C" fn s850(_a0: usize) { hit(850);  }
 unsafe extern "C" fn s851(_a0: usize) -> i32 { hit(851); 1 }
 unsafe extern "C" fn s852(_a0: usize) -> i32 { hit(852); unsafe { core::mem::zeroed() } }
@@ -2357,10 +2085,10 @@ unsafe extern "C" fn s968(_a0: usize, _a1: usize) { hit(968); unsafe { crate::im
 unsafe extern "C" fn s969(_a0: usize, _a1: usize) { hit(969); unsafe { crate::impls::CMdlnmtnnstnc_SetAnimGraph(_a0, _a1) } }
 unsafe extern "C" fn s970(_a0: usize, _a1: usize) { hit(970); unsafe { crate::impls::CMdlnmtnnstnc_SetAnimGraph_1(_a0, _a1) } }
 unsafe extern "C" fn s971(_a0: usize) -> usize { hit(971); unsafe { crate::impls::CMdlnmtnnstnc_GetAnimGraph(_a0) } }
-unsafe extern "C" fn s972(_a0: usize, _a1: usize) { hit(972);  }
-unsafe extern "C" fn s973(_a0: usize, _a1: usize) { hit(973);  }
-unsafe extern "C" fn s974(_a0: usize) -> usize { hit(974); crate::trace::object(974) }
-unsafe extern "C" fn s975(_a0: usize) -> f32 { hit(975); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s972(_a0: usize, _a1: usize) { hit(972); unsafe { crate::impls::CMdlnmtnnstnc_SetAnimGraph2(_a0, _a1) } }
+unsafe extern "C" fn s973(_a0: usize, _a1: usize) { hit(973); unsafe { crate::impls::CMdlnmtnnstnc_SetAnimGraph2ControllerCreatedCallback(_a0, _a1) } }
+unsafe extern "C" fn s974(_a0: usize) -> usize { hit(974); unsafe { crate::impls::CMdlnmtnnstnc_GetAnimGraph2Controller(_a0) } }
+unsafe extern "C" fn s975(_a0: usize) -> f32 { hit(975); unsafe { crate::impls::CMdlnmtnnstnc_GetAnimGraph2UpdateTimeMs(_a0) } }
 unsafe extern "C" fn s976(_a0: usize, _a1: i32) { hit(976);  }
 unsafe extern "C" fn s977(_a0: usize) -> i32 { hit(977); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s978(_a0: usize, _a1: S_Sandbox_StringToken, _a2: f32, _a3: f32) { hit(978);  }
@@ -2373,14 +2101,14 @@ unsafe extern "C" fn s984(_a0: usize, _a1: i32, _a2: f32) { hit(984);  }
 unsafe extern "C" fn s985(_a0: usize, _a1: usize) { hit(985);  }
 unsafe extern "C" fn s986(_a0: usize, _a1: usize, _a2: usize, _a3: f32, _a4: f32) { hit(986);  }
 unsafe extern "C" fn s987(_a0: usize) { hit(987);  }
-unsafe extern "C" fn s988(_a0: usize) -> f32 { hit(988); crate::state::get::<f32>(_a0, 166) }
+unsafe extern "C" fn s988(_a0: usize) -> f32 { hit(988); crate::state::get::<f32>(_a0, 18) }
 unsafe extern "C" fn s989(_a0: usize) -> S_Sandbox_InteropData { hit(989); crate::trace::text(0) }
 unsafe extern "C" fn s990(_a0: usize, _a1: f32) { hit(990);  }
 unsafe extern "C" fn s991(_a0: usize) -> f32 { hit(991); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s992(_a0: usize, _a1: S_Sandbox_StringToken, _a2: i32, _a3: usize) -> i32 { hit(992); unsafe { crate::impls::CMdlnmtnnstnc_SBox_GetAttachment(_a0, _a1, _a2, _a3) } }
 unsafe extern "C" fn s993(_a0: usize, _a1: i32, _a2: usize, _a3: usize) -> i32 { hit(993); unsafe { crate::impls::CMdlnmtnnstnc_GetLocalAttachments(_a0, _a1, _a2, _a3) } }
-unsafe extern "C" fn s994(_a0: usize, _a1: i32) { hit(994); crate::state::set(_a0, 167, _a1) }
-unsafe extern "C" fn s995(_a0: usize) -> i32 { hit(995); crate::state::get::<i32>(_a0, 167) }
+unsafe extern "C" fn s994(_a0: usize, _a1: i32) { hit(994); crate::state::set(_a0, 19, _a1) }
+unsafe extern "C" fn s995(_a0: usize) -> i32 { hit(995); crate::state::get::<i32>(_a0, 19) }
 unsafe extern "C" fn s996(_a0: usize) -> S_Sandbox_InteropData { hit(996); crate::trace::text(unsafe { crate::impls::CMdlnmtnnstnc_GetSequence(_a0) }) }
 unsafe extern "C" fn s997(_a0: usize, _a1: usize) { hit(997); unsafe { crate::impls::CMdlnmtnnstnc_SetSequence(_a0, _a1) } }
 unsafe extern "C" fn s998(_a0: usize) -> f32 { hit(998); unsafe { crate::impls::CMdlnmtnnstnc_GetSequenceDuration(_a0) } }
@@ -2397,13 +2125,13 @@ unsafe extern "C" fn s1008(_a0: usize, _a1: usize) { hit(1008); unsafe { crate::
 unsafe extern "C" fn s1009(_a0: usize) { hit(1009); unsafe { crate::impls::CMdlnmtnnstnc_ClearPhysicsBones(_a0) } }
 unsafe extern "C" fn s1010(_a0: usize, _a1: u16, _a2: usize) { hit(1010); unsafe { crate::impls::CMdlnmtnnstnc_SetPhysicsBone(_a0, _a1, _a2) } }
 unsafe extern "C" fn s1011(_a0: usize) -> i32 { hit(1011); unsafe { crate::impls::CMdlnmtnnstnc_HasPhysicsBones(_a0) } }
-unsafe extern "C" fn s1012(_a0: usize) -> S_Transform { hit(1012); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s1012(_a0: usize) -> S_Transform { hit(1012); unsafe { crate::impls::CMdlnmtnnstnc_GetRootMotion(_a0) } }
 unsafe extern "C" fn s1013(_a0: usize) -> f32 { hit(1013); unsafe { crate::impls::CMdlnmtnnstnc_GetDeltaTime(_a0) } }
 unsafe extern "C" fn s1014(_a0: usize, _a1: usize) -> usize { hit(1014); unsafe { crate::impls::CMdlnmtnnstnc_GetAnimParameter(_a0, _a1) } }
 unsafe extern "C" fn s1015(_a0: usize, _a1: i32) -> usize { hit(1015); unsafe { crate::impls::CMdlnmtnnstnc_GetAnimParameter_1(_a0, _a1) } }
 unsafe extern "C" fn s1016(_a0: usize) { hit(1016); unsafe { crate::impls::CModelBuilder_DeleteThis(_a0) } }
 unsafe extern "C" fn s1017() -> usize { hit(1017); unsafe { crate::impls::CModelBuilder_Create() } }
-unsafe extern "C" fn s1018(_a0: usize, _a1: f32) { hit(1018); crate::state::set(_a0, 169, _a1) }
+unsafe extern "C" fn s1018(_a0: usize, _a1: f32) { hit(1018); crate::state::set(_a0, 21, _a1) }
 unsafe extern "C" fn s1019(_a0: usize, _a1: usize, _a2: usize) { hit(1019);  }
 unsafe extern "C" fn s1020(_a0: usize, _a1: usize, _a2: usize) { hit(1020);  }
 unsafe extern "C" fn s1021(_a0: usize, _a1: usize) { hit(1021);  }
@@ -2427,61 +2155,61 @@ unsafe extern "C" fn s1038(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i3
 unsafe extern "C" fn s1039(_a0: usize, _a1: usize, _a2: i32) -> usize { hit(1039); unsafe { crate::impls::CModelBuilder_CreateRuntimeModel(_a0, _a1, _a2) } }
 unsafe extern "C" fn s1040(_a0: usize) -> usize { hit(1040); _a0 }
 unsafe extern "C" fn s1041(_a0: usize) -> usize { hit(1041); _a0 }
-unsafe extern "C" fn s1042(_a0: usize) -> usize { hit(1042); crate::trace::object(1042) }
-unsafe extern "C" fn s1043(_a0: usize) -> i16 { hit(1043); crate::state::get::<i16>(_a0, 170) }
-unsafe extern "C" fn s1044(_a0: usize, _a1: i16) { hit(1044); crate::state::set(_a0, 170, _a1) }
+unsafe extern "C" fn s1042(_a0: usize) -> usize { hit(1042); crate::anim2::builder::node(_a0, "CNotNode") }
+unsafe extern "C" fn s1043(_a0: usize) -> i16 { hit(1043); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1044(_a0: usize, _a1: i16) { hit(1044); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s1045(_a0: usize) -> usize { hit(1045); _a0 }
 unsafe extern "C" fn s1046(_a0: usize) -> usize { hit(1046); _a0 }
-unsafe extern "C" fn s1047(_a0: usize) -> usize { hit(1047); crate::trace::object(1047) }
-unsafe extern "C" fn s1048(_a0: usize) -> usize { hit(1048); crate::trace::object(1048) }
+unsafe extern "C" fn s1047(_a0: usize) -> usize { hit(1047); crate::anim2::builder::node(_a0, "COrNode") }
+unsafe extern "C" fn s1048(_a0: usize) -> usize { hit(1048); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
 unsafe extern "C" fn s1049(_a0: usize) -> usize { hit(1049); _a0 }
 unsafe extern "C" fn s1050(_a0: usize) -> usize { hit(1050); _a0 }
-unsafe extern "C" fn s1051(_a0: usize) -> usize { hit(1051); crate::trace::object(1051) }
-unsafe extern "C" fn s1052(_a0: usize, _a1: i32) { hit(1052);  }
-unsafe extern "C" fn s1053(_a0: usize, _a1: i32) { hit(1053);  }
-unsafe extern "C" fn s1054(_a0: usize) -> i16 { hit(1054); crate::state::get::<i16>(_a0, 171) }
-unsafe extern "C" fn s1055(_a0: usize, _a1: i16) { hit(1055); crate::state::set(_a0, 171, _a1) }
-unsafe extern "C" fn s1056(_a0: usize) -> i32 { hit(1056); crate::state::get::<i32>(_a0, 172) }
-unsafe extern "C" fn s1057(_a0: usize, _a1: i32) { hit(1057); crate::state::set(_a0, 172, _a1) }
-unsafe extern "C" fn s1058(_a0: usize) -> i32 { hit(1058); crate::state::get::<i32>(_a0, 173) }
-unsafe extern "C" fn s1059(_a0: usize, _a1: i32) { hit(1059); crate::state::set(_a0, 173, _a1) }
-unsafe extern "C" fn s1060(_a0: usize) -> i16 { hit(1060); crate::state::get::<i16>(_a0, 174) }
-unsafe extern "C" fn s1061(_a0: usize, _a1: i16) { hit(1061); crate::state::set(_a0, 174, _a1) }
-unsafe extern "C" fn s1062(_a0: usize) -> i16 { hit(1062); crate::state::get::<i16>(_a0, 175) }
-unsafe extern "C" fn s1063(_a0: usize, _a1: i16) { hit(1063); crate::state::set(_a0, 175, _a1) }
-unsafe extern "C" fn s1064(_a0: usize) -> i16 { hit(1064); crate::state::get::<i16>(_a0, 176) }
-unsafe extern "C" fn s1065(_a0: usize, _a1: i16) { hit(1065); crate::state::set(_a0, 176, _a1) }
-unsafe extern "C" fn s1066(_a0: usize) -> f32 { hit(1066); crate::state::get::<f32>(_a0, 177) }
-unsafe extern "C" fn s1067(_a0: usize, _a1: f32) { hit(1067); crate::state::set(_a0, 177, _a1) }
-unsafe extern "C" fn s1068(_a0: usize) -> f32 { hit(1068); crate::state::get::<f32>(_a0, 178) }
-unsafe extern "C" fn s1069(_a0: usize, _a1: f32) { hit(1069); crate::state::set(_a0, 178, _a1) }
+unsafe extern "C" fn s1051(_a0: usize) -> usize { hit(1051); crate::anim2::builder::node(_a0, "COrientationWarpNode") }
+unsafe extern "C" fn s1052(_a0: usize, _a1: i32) { hit(1052); crate::anim2::builder::set(_a0, "m_alignmentMode", _a1) }
+unsafe extern "C" fn s1053(_a0: usize, _a1: i32) { hit(1053); crate::anim2::builder::set(_a0, "m_samplingMode", _a1) }
+unsafe extern "C" fn s1054(_a0: usize) -> i16 { hit(1054); crate::anim2::builder::get::<i16>(_a0, "m_clipReferenceNodeIdx") }
+unsafe extern "C" fn s1055(_a0: usize, _a1: i16) { hit(1055); crate::anim2::builder::set(_a0, "m_clipReferenceNodeIdx", _a1) }
+unsafe extern "C" fn s1056(_a0: usize) -> i32 { hit(1056); crate::anim2::builder::get::<i32>(_a0, "m_isOffsetNode") }
+unsafe extern "C" fn s1057(_a0: usize, _a1: i32) { hit(1057); crate::anim2::builder::set(_a0, "m_isOffsetNode", _a1) }
+unsafe extern "C" fn s1058(_a0: usize) -> i32 { hit(1058); crate::anim2::builder::get::<i32>(_a0, "m_isOffsetRelativeToCharacter") }
+unsafe extern "C" fn s1059(_a0: usize, _a1: i32) { hit(1059); crate::anim2::builder::set(_a0, "m_isOffsetRelativeToCharacter", _a1) }
+unsafe extern "C" fn s1060(_a0: usize) -> i16 { hit(1060); crate::anim2::builder::get::<i16>(_a0, "m_targetValueNodeIdx") }
+unsafe extern "C" fn s1061(_a0: usize, _a1: i16) { hit(1061); crate::anim2::builder::set(_a0, "m_targetValueNodeIdx", _a1) }
+unsafe extern "C" fn s1062(_a0: usize) -> i16 { hit(1062); crate::anim2::builder::get::<i16>(_a0, "m_inputIdx0") }
+unsafe extern "C" fn s1063(_a0: usize, _a1: i16) { hit(1063); crate::anim2::builder::set(_a0, "m_inputIdx0", _a1) }
+unsafe extern "C" fn s1064(_a0: usize) -> i16 { hit(1064); crate::anim2::builder::get::<i16>(_a0, "m_inputIdx1") }
+unsafe extern "C" fn s1065(_a0: usize, _a1: i16) { hit(1065); crate::anim2::builder::set(_a0, "m_inputIdx1", _a1) }
+unsafe extern "C" fn s1066(_a0: usize) -> f32 { hit(1066); crate::anim2::builder::get::<f32>(_a0, "m_paramRangeEnd") }
+unsafe extern "C" fn s1067(_a0: usize, _a1: f32) { hit(1067); crate::anim2::builder::set(_a0, "m_paramRangeEnd", _a1) }
+unsafe extern "C" fn s1068(_a0: usize) -> f32 { hit(1068); crate::anim2::builder::get::<f32>(_a0, "m_paramRangeStart") }
+unsafe extern "C" fn s1069(_a0: usize, _a1: f32) { hit(1069); crate::anim2::builder::set(_a0, "m_paramRangeStart", _a1) }
 unsafe extern "C" fn s1070(_a0: usize) -> usize { hit(1070); _a0 }
 unsafe extern "C" fn s1071(_a0: usize) -> usize { hit(1071); _a0 }
-unsafe extern "C" fn s1072(_a0: usize) -> usize { hit(1072); crate::trace::object(1072) }
-unsafe extern "C" fn s1073(_a0: usize) -> usize { hit(1073); crate::trace::object(1073) }
-unsafe extern "C" fn s1074(_a0: usize) -> usize { hit(1074); crate::trace::object(1074) }
-unsafe extern "C" fn s1075(_a0: usize) -> i32 { hit(1075); crate::state::get::<i32>(_a0, 179) }
-unsafe extern "C" fn s1076(_a0: usize, _a1: i32) { hit(1076); crate::state::set(_a0, 179, _a1) }
-unsafe extern "C" fn s1077(_a0: usize) -> i32 { hit(1077); crate::state::get::<i32>(_a0, 180) }
-unsafe extern "C" fn s1078(_a0: usize, _a1: i32) { hit(1078); crate::state::set(_a0, 180, _a1) }
-unsafe extern "C" fn s1079(_a0: usize) -> i16 { hit(1079); crate::state::get::<i16>(_a0, 181) }
-unsafe extern "C" fn s1080(_a0: usize, _a1: i16) { hit(1080); crate::state::set(_a0, 181, _a1) }
+unsafe extern "C" fn s1072(_a0: usize) -> usize { hit(1072); crate::anim2::builder::node(_a0, "CParameterizedClipSelectorNode") }
+unsafe extern "C" fn s1073(_a0: usize) -> usize { hit(1073); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
+unsafe extern "C" fn s1074(_a0: usize) -> usize { hit(1074); crate::anim2::builder::part(_a0, "m_optionWeights") }
+unsafe extern "C" fn s1075(_a0: usize) -> i32 { hit(1075); crate::anim2::builder::get::<i32>(_a0, "m_hasWeightsSet") }
+unsafe extern "C" fn s1076(_a0: usize, _a1: i32) { hit(1076); crate::anim2::builder::set(_a0, "m_hasWeightsSet", _a1) }
+unsafe extern "C" fn s1077(_a0: usize) -> i32 { hit(1077); crate::anim2::builder::get::<i32>(_a0, "m_ignoreInvalidOptions") }
+unsafe extern "C" fn s1078(_a0: usize, _a1: i32) { hit(1078); crate::anim2::builder::set(_a0, "m_ignoreInvalidOptions", _a1) }
+unsafe extern "C" fn s1079(_a0: usize) -> i16 { hit(1079); crate::anim2::builder::get::<i16>(_a0, "m_parameterNodeIdx") }
+unsafe extern "C" fn s1080(_a0: usize, _a1: i16) { hit(1080); crate::anim2::builder::set(_a0, "m_parameterNodeIdx", _a1) }
 unsafe extern "C" fn s1081(_a0: usize) -> usize { hit(1081); _a0 }
 unsafe extern "C" fn s1082(_a0: usize) -> usize { hit(1082); _a0 }
-unsafe extern "C" fn s1083(_a0: usize) -> usize { hit(1083); crate::trace::object(1083) }
-unsafe extern "C" fn s1084(_a0: usize) -> usize { hit(1084); crate::trace::object(1084) }
-unsafe extern "C" fn s1085(_a0: usize) -> usize { hit(1085); crate::trace::object(1085) }
-unsafe extern "C" fn s1086(_a0: usize) -> i32 { hit(1086); crate::state::get::<i32>(_a0, 182) }
-unsafe extern "C" fn s1087(_a0: usize, _a1: i32) { hit(1087); crate::state::set(_a0, 182, _a1) }
-unsafe extern "C" fn s1088(_a0: usize) -> i32 { hit(1088); crate::state::get::<i32>(_a0, 183) }
-unsafe extern "C" fn s1089(_a0: usize, _a1: i32) { hit(1089); crate::state::set(_a0, 183, _a1) }
-unsafe extern "C" fn s1090(_a0: usize) -> i16 { hit(1090); crate::state::get::<i16>(_a0, 184) }
-unsafe extern "C" fn s1091(_a0: usize, _a1: i16) { hit(1091); crate::state::set(_a0, 184, _a1) }
+unsafe extern "C" fn s1083(_a0: usize) -> usize { hit(1083); crate::anim2::builder::node(_a0, "CParameterizedSelectorNode") }
+unsafe extern "C" fn s1084(_a0: usize) -> usize { hit(1084); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
+unsafe extern "C" fn s1085(_a0: usize) -> usize { hit(1085); crate::anim2::builder::part(_a0, "m_optionWeights") }
+unsafe extern "C" fn s1086(_a0: usize) -> i32 { hit(1086); crate::anim2::builder::get::<i32>(_a0, "m_hasWeightsSet") }
+unsafe extern "C" fn s1087(_a0: usize, _a1: i32) { hit(1087); crate::anim2::builder::set(_a0, "m_hasWeightsSet", _a1) }
+unsafe extern "C" fn s1088(_a0: usize) -> i32 { hit(1088); crate::anim2::builder::get::<i32>(_a0, "m_ignoreInvalidOptions") }
+unsafe extern "C" fn s1089(_a0: usize, _a1: i32) { hit(1089); crate::anim2::builder::set(_a0, "m_ignoreInvalidOptions", _a1) }
+unsafe extern "C" fn s1090(_a0: usize) -> i16 { hit(1090); crate::anim2::builder::get::<i16>(_a0, "m_parameterNodeIdx") }
+unsafe extern "C" fn s1091(_a0: usize, _a1: i16) { hit(1091); crate::anim2::builder::set(_a0, "m_parameterNodeIdx", _a1) }
 unsafe extern "C" fn s1092(_a0: usize) -> usize { hit(1092); _a0 }
 unsafe extern "C" fn s1093(_a0: usize) -> usize { hit(1093); _a0 }
-unsafe extern "C" fn s1094(_a0: usize) -> usize { hit(1094); crate::trace::object(1094) }
-unsafe extern "C" fn s1095(_a0: usize) -> i16 { hit(1095); crate::state::get::<i16>(_a0, 185) }
-unsafe extern "C" fn s1096(_a0: usize, _a1: i16) { hit(1096); crate::state::set(_a0, 185, _a1) }
+unsafe extern "C" fn s1094(_a0: usize) -> usize { hit(1094); crate::anim2::builder::node(_a0, "CPassthroughNode") }
+unsafe extern "C" fn s1095(_a0: usize) -> i16 { hit(1095); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1096(_a0: usize, _a1: i16) { hit(1096); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1097() -> usize { hit(1097); unsafe { crate::impls::CPathEffect_Create() } }
 unsafe extern "C" fn s1098(_a0: usize) { hit(1098); unsafe { crate::impls::CPathEffect_Dispose(_a0) } }
 unsafe extern "C" fn s1099(_a0: usize, _a1: f32, _a2: f32, _a3: f32, _a4: f32, _a5: f32, _a6: f32, _a7: f32, _a8: usize, _a9: usize) { hit(1099); unsafe { crate::impls::CPathEffect_Apply(_a0, _a1, _a2, _a3, _a4, _a5, _a6, _a7, _a8, _a9) } }
@@ -2510,20 +2238,20 @@ unsafe extern "C" fn s1121(_a0: usize, _a1: i32) { hit(1121); unsafe { crate::im
 unsafe extern "C" fn s1122(_a0: usize, _a1: f32, _a2: f32, _a3: f32, _a4: f32, _a5: f32) { hit(1122); unsafe { crate::impls::CPhysSrfcPrprts_UpdatePhysics(_a0, _a1, _a2, _a3, _a4, _a5) } }
 unsafe extern "C" fn s1123(_a0: usize) -> S_Sandbox_InteropData { hit(1123); crate::trace::text(unsafe { crate::impls::Get__CPhysSrfcPrprts_m_name(_a0) }) }
 unsafe extern "C" fn s1124(_a0: usize, _a1: usize) { hit(1124);  }
-unsafe extern "C" fn s1125(_a0: usize) -> u32 { hit(1125); crate::state::get::<u32>(_a0, 190) }
-unsafe extern "C" fn s1126(_a0: usize, _a1: u32) { hit(1126); crate::state::set(_a0, 190, _a1) }
-unsafe extern "C" fn s1127(_a0: usize) -> u32 { hit(1127); crate::state::get::<u32>(_a0, 191) }
-unsafe extern "C" fn s1128(_a0: usize, _a1: u32) { hit(1128); crate::state::set(_a0, 191, _a1) }
-unsafe extern "C" fn s1129(_a0: usize) -> i32 { hit(1129); crate::state::get::<i32>(_a0, 192) }
-unsafe extern "C" fn s1130(_a0: usize, _a1: i32) { hit(1130); crate::state::set(_a0, 192, _a1) }
-unsafe extern "C" fn s1131(_a0: usize) -> i32 { hit(1131); crate::state::get::<i32>(_a0, 193) }
-unsafe extern "C" fn s1132(_a0: usize, _a1: i32) { hit(1132); crate::state::set(_a0, 193, _a1) }
-unsafe extern "C" fn s1133(_a0: usize) -> i32 { hit(1133); crate::state::get::<i32>(_a0, 194) }
-unsafe extern "C" fn s1134(_a0: usize, _a1: i32) { hit(1134); crate::state::set(_a0, 194, _a1) }
-unsafe extern "C" fn s1135(_a0: usize) -> i32 { hit(1135); crate::state::get::<i32>(_a0, 195) }
-unsafe extern "C" fn s1136(_a0: usize, _a1: i32) { hit(1136); crate::state::set(_a0, 195, _a1) }
-unsafe extern "C" fn s1137(_a0: usize) -> i32 { hit(1137); crate::state::get::<i32>(_a0, 196) }
-unsafe extern "C" fn s1138(_a0: usize, _a1: i32) { hit(1138); crate::state::set(_a0, 196, _a1) }
+unsafe extern "C" fn s1125(_a0: usize) -> u32 { hit(1125); crate::state::get::<u32>(_a0, 26) }
+unsafe extern "C" fn s1126(_a0: usize, _a1: u32) { hit(1126); crate::state::set(_a0, 26, _a1) }
+unsafe extern "C" fn s1127(_a0: usize) -> u32 { hit(1127); crate::state::get::<u32>(_a0, 27) }
+unsafe extern "C" fn s1128(_a0: usize, _a1: u32) { hit(1128); crate::state::set(_a0, 27, _a1) }
+unsafe extern "C" fn s1129(_a0: usize) -> i32 { hit(1129); crate::state::get::<i32>(_a0, 28) }
+unsafe extern "C" fn s1130(_a0: usize, _a1: i32) { hit(1130); crate::state::set(_a0, 28, _a1) }
+unsafe extern "C" fn s1131(_a0: usize) -> i32 { hit(1131); crate::state::get::<i32>(_a0, 29) }
+unsafe extern "C" fn s1132(_a0: usize, _a1: i32) { hit(1132); crate::state::set(_a0, 29, _a1) }
+unsafe extern "C" fn s1133(_a0: usize) -> i32 { hit(1133); crate::state::get::<i32>(_a0, 30) }
+unsafe extern "C" fn s1134(_a0: usize, _a1: i32) { hit(1134); crate::state::set(_a0, 30, _a1) }
+unsafe extern "C" fn s1135(_a0: usize) -> i32 { hit(1135); crate::state::get::<i32>(_a0, 31) }
+unsafe extern "C" fn s1136(_a0: usize, _a1: i32) { hit(1136); crate::state::set(_a0, 31, _a1) }
+unsafe extern "C" fn s1137(_a0: usize) -> i32 { hit(1137); crate::state::get::<i32>(_a0, 32) }
+unsafe extern "C" fn s1138(_a0: usize, _a1: i32) { hit(1138); crate::state::set(_a0, 32, _a1) }
 unsafe extern "C" fn s1139(_a0: usize) -> S_Sandbox_InteropData { hit(1139); crate::trace::text(unsafe { crate::impls::Get__CPhysSrfcPrprts_m_description(_a0) }) }
 unsafe extern "C" fn s1140(_a0: usize, _a1: usize) { hit(1140);  }
 unsafe extern "C" fn s1141(_a0: usize) { hit(1141);  }
@@ -2548,8 +2276,8 @@ unsafe extern "C" fn s1159(_a0: usize, _a1: i32, _a2: i32) -> S_Sandbox_InteropD
 unsafe extern "C" fn s1160(_a0: usize, _a1: i32) -> i32 { hit(1160); unsafe { crate::impls::CPhysicsData_GetTagCount(_a0, _a1) } }
 unsafe extern "C" fn s1161(_a0: usize) -> i32 { hit(1161); unsafe { crate::impls::CPhysicsData_GetJointCount(_a0) } }
 unsafe extern "C" fn s1162(_a0: usize, _a1: i32) -> usize { hit(1162); unsafe { crate::impls::CPhysicsData_GetJoint(_a0, _a1) } }
-unsafe extern "C" fn s1163(_a0: usize) -> u16 { hit(1163); crate::state::get::<u16>(_a0, 197) }
-unsafe extern "C" fn s1164(_a0: usize, _a1: u16) { hit(1164); crate::state::set(_a0, 197, _a1) }
+unsafe extern "C" fn s1163(_a0: usize) -> u16 { hit(1163); crate::state::get::<u16>(_a0, 33) }
+unsafe extern "C" fn s1164(_a0: usize, _a1: u16) { hit(1164); crate::state::set(_a0, 33, _a1) }
 unsafe extern "C" fn s1165() -> usize { hit(1165); crate::trace::object(1165) }
 unsafe extern "C" fn s1166(_a0: usize) { hit(1166);  }
 unsafe extern "C" fn s1167(_a0: usize, _a1: usize, _a2: usize, _a3: f32) { hit(1167);  }
@@ -2561,14 +2289,14 @@ unsafe extern "C" fn s1172(_a0: usize, _a1: i32) -> i32 { hit(1172); unsafe { co
 unsafe extern "C" fn s1173(_a0: usize) { hit(1173); unsafe { crate::impls::CQueryResult_RemoveAll(_a0) } }
 unsafe extern "C" fn s1174(_a0: usize) -> usize { hit(1174); _a0 }
 unsafe extern "C" fn s1175(_a0: usize) -> usize { hit(1175); _a0 }
-unsafe extern "C" fn s1176(_a0: usize) -> usize { hit(1176); crate::trace::object(1176) }
+unsafe extern "C" fn s1176(_a0: usize) -> usize { hit(1176); crate::anim2::builder::node(_a0, "CReferencePoseNode") }
 unsafe extern "C" fn s1177(_a0: usize) -> usize { hit(1177); _a0 }
 unsafe extern "C" fn s1178(_a0: usize) -> usize { hit(1178); _a0 }
-unsafe extern "C" fn s1179(_a0: usize) -> usize { hit(1179); crate::trace::object(1179) }
-unsafe extern "C" fn s1180(_a0: usize) -> i16 { hit(1180); crate::state::get::<i16>(_a0, 198) }
-unsafe extern "C" fn s1181(_a0: usize, _a1: i16) { hit(1181); crate::state::set(_a0, 198, _a1) }
-unsafe extern "C" fn s1182(_a0: usize) -> i16 { hit(1182); crate::state::get::<i16>(_a0, 199) }
-unsafe extern "C" fn s1183(_a0: usize, _a1: i16) { hit(1183); crate::state::set(_a0, 199, _a1) }
+unsafe extern "C" fn s1179(_a0: usize) -> usize { hit(1179); crate::anim2::builder::node(_a0, "CReferencedGraphNode") }
+unsafe extern "C" fn s1180(_a0: usize) -> i16 { hit(1180); crate::anim2::builder::get::<i16>(_a0, "m_fallbackNodeIdx") }
+unsafe extern "C" fn s1181(_a0: usize, _a1: i16) { hit(1181); crate::anim2::builder::set(_a0, "m_fallbackNodeIdx", _a1) }
+unsafe extern "C" fn s1182(_a0: usize) -> i16 { hit(1182); crate::anim2::builder::get::<i16>(_a0, "m_referencedGraphIdx") }
+unsafe extern "C" fn s1183(_a0: usize, _a1: i16) { hit(1183); crate::anim2::builder::set(_a0, "m_referencedGraphIdx", _a1) }
 unsafe extern "C" fn s1184(_a0: usize) { hit(1184); unsafe { crate::impls::CRndrttrbts_DeleteThis(_a0) } }
 unsafe extern "C" fn s1185() -> usize { hit(1185); unsafe { crate::impls::CRndrttrbts_Create() } }
 unsafe extern "C" fn s1186(_a0: usize, _a1: S_Sandbox_StringToken, _a2: f32) { hit(1186); unsafe { crate::impls::CRndrttrbts_SetFloatValue(_a0, _a1, _a2) } }
@@ -2612,289 +2340,289 @@ unsafe extern "C" fn s1223(_a0: usize) { hit(1223); unsafe { crate::impls::CReve
 unsafe extern "C" fn s1224(_a0: usize, _a1: f32, _a2: f32, _a3: f32, _a4: usize, _a5: usize) { hit(1224); unsafe { crate::impls::CReverbEffect_Apply(_a0, _a1, _a2, _a3, _a4, _a5) } }
 unsafe extern "C" fn s1225(_a0: usize) -> usize { hit(1225); _a0 }
 unsafe extern "C" fn s1226(_a0: usize) -> usize { hit(1226); _a0 }
-unsafe extern "C" fn s1227(_a0: usize) -> usize { hit(1227); crate::trace::object(1227) }
-unsafe extern "C" fn s1228(_a0: usize) -> i16 { hit(1228); crate::state::get::<i16>(_a0, 200) }
-unsafe extern "C" fn s1229(_a0: usize, _a1: i16) { hit(1229); crate::state::set(_a0, 200, _a1) }
-unsafe extern "C" fn s1230(_a0: usize) -> i16 { hit(1230); crate::state::get::<i16>(_a0, 201) }
-unsafe extern "C" fn s1231(_a0: usize, _a1: i16) { hit(1231); crate::state::set(_a0, 201, _a1) }
-unsafe extern "C" fn s1232(_a0: usize) -> i16 { hit(1232); crate::state::get::<i16>(_a0, 202) }
-unsafe extern "C" fn s1233(_a0: usize, _a1: i16) { hit(1233); crate::state::set(_a0, 202, _a1) }
-unsafe extern "C" fn s1234(_a0: usize) -> i16 { hit(1234); crate::state::get::<i16>(_a0, 203) }
-unsafe extern "C" fn s1235(_a0: usize, _a1: i16) { hit(1235); crate::state::set(_a0, 203, _a1) }
-unsafe extern "C" fn s1236(_a0: usize) -> i16 { hit(1236); crate::state::get::<i16>(_a0, 204) }
-unsafe extern "C" fn s1237(_a0: usize, _a1: i16) { hit(1237); crate::state::set(_a0, 204, _a1) }
-unsafe extern "C" fn s1238(_a0: usize) -> f32 { hit(1238); crate::state::get::<f32>(_a0, 205) }
-unsafe extern "C" fn s1239(_a0: usize, _a1: f32) { hit(1239); crate::state::set(_a0, 205, _a1) }
-unsafe extern "C" fn s1240(_a0: usize) -> f32 { hit(1240); crate::state::get::<f32>(_a0, 206) }
-unsafe extern "C" fn s1241(_a0: usize, _a1: f32) { hit(1241); crate::state::set(_a0, 206, _a1) }
-unsafe extern "C" fn s1242(_a0: usize) -> u8 { hit(1242); crate::state::get::<u8>(_a0, 207) }
-unsafe extern "C" fn s1243(_a0: usize, _a1: u8) { hit(1243); crate::state::set(_a0, 207, _a1) }
+unsafe extern "C" fn s1227(_a0: usize) -> usize { hit(1227); crate::anim2::builder::node(_a0, "CRootMotionOverrideNode") }
+unsafe extern "C" fn s1228(_a0: usize) -> i16 { hit(1228); crate::anim2::builder::get::<i16>(_a0, "m_angularVelocityLimitNodeIdx") }
+unsafe extern "C" fn s1229(_a0: usize, _a1: i16) { hit(1229); crate::anim2::builder::set(_a0, "m_angularVelocityLimitNodeIdx", _a1) }
+unsafe extern "C" fn s1230(_a0: usize) -> i16 { hit(1230); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1231(_a0: usize, _a1: i16) { hit(1231); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1232(_a0: usize) -> i16 { hit(1232); crate::anim2::builder::get::<i16>(_a0, "m_desiredFacingDirectionNodeIdx") }
+unsafe extern "C" fn s1233(_a0: usize, _a1: i16) { hit(1233); crate::anim2::builder::set(_a0, "m_desiredFacingDirectionNodeIdx", _a1) }
+unsafe extern "C" fn s1234(_a0: usize) -> i16 { hit(1234); crate::anim2::builder::get::<i16>(_a0, "m_desiredMovingVelocityNodeIdx") }
+unsafe extern "C" fn s1235(_a0: usize, _a1: i16) { hit(1235); crate::anim2::builder::set(_a0, "m_desiredMovingVelocityNodeIdx", _a1) }
+unsafe extern "C" fn s1236(_a0: usize) -> i16 { hit(1236); crate::anim2::builder::get::<i16>(_a0, "m_linearVelocityLimitNodeIdx") }
+unsafe extern "C" fn s1237(_a0: usize, _a1: i16) { hit(1237); crate::anim2::builder::set(_a0, "m_linearVelocityLimitNodeIdx", _a1) }
+unsafe extern "C" fn s1238(_a0: usize) -> f32 { hit(1238); crate::anim2::builder::get::<f32>(_a0, "m_maxAngularVelocity") }
+unsafe extern "C" fn s1239(_a0: usize, _a1: f32) { hit(1239); crate::anim2::builder::set(_a0, "m_maxAngularVelocity", _a1) }
+unsafe extern "C" fn s1240(_a0: usize) -> f32 { hit(1240); crate::anim2::builder::get::<f32>(_a0, "m_maxLinearVelocity") }
+unsafe extern "C" fn s1241(_a0: usize, _a1: f32) { hit(1241); crate::anim2::builder::set(_a0, "m_maxLinearVelocity", _a1) }
+unsafe extern "C" fn s1242(_a0: usize) -> u8 { hit(1242); crate::anim2::builder::get::<u8>(_a0, "m_overrideFlags") }
+unsafe extern "C" fn s1243(_a0: usize, _a1: u8) { hit(1243); crate::anim2::builder::set(_a0, "m_overrideFlags", _a1) }
 unsafe extern "C" fn s1244(_a0: usize) -> usize { hit(1244); _a0 }
 unsafe extern "C" fn s1245(_a0: usize) -> usize { hit(1245); _a0 }
-unsafe extern "C" fn s1246(_a0: usize) -> usize { hit(1246); crate::trace::object(1246) }
-unsafe extern "C" fn s1247(_a0: usize) -> i16 { hit(1247); crate::state::get::<i16>(_a0, 208) }
-unsafe extern "C" fn s1248(_a0: usize, _a1: i16) { hit(1248); crate::state::set(_a0, 208, _a1) }
-unsafe extern "C" fn s1249(_a0: usize) -> i16 { hit(1249); crate::state::get::<i16>(_a0, 209) }
-unsafe extern "C" fn s1250(_a0: usize, _a1: i16) { hit(1250); crate::state::set(_a0, 209, _a1) }
-unsafe extern "C" fn s1251(_a0: usize) -> i16 { hit(1251); crate::state::get::<i16>(_a0, 210) }
-unsafe extern "C" fn s1252(_a0: usize, _a1: i16) { hit(1252); crate::state::set(_a0, 210, _a1) }
+unsafe extern "C" fn s1246(_a0: usize) -> usize { hit(1246); crate::anim2::builder::node(_a0, "CScaleNode") }
+unsafe extern "C" fn s1247(_a0: usize) -> i16 { hit(1247); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1248(_a0: usize, _a1: i16) { hit(1248); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1249(_a0: usize) -> i16 { hit(1249); crate::anim2::builder::get::<i16>(_a0, "m_enableNodeIdx") }
+unsafe extern "C" fn s1250(_a0: usize, _a1: i16) { hit(1250); crate::anim2::builder::set(_a0, "m_enableNodeIdx", _a1) }
+unsafe extern "C" fn s1251(_a0: usize) -> i16 { hit(1251); crate::anim2::builder::get::<i16>(_a0, "m_maskNodeIdx") }
+unsafe extern "C" fn s1252(_a0: usize, _a1: i16) { hit(1252); crate::anim2::builder::set(_a0, "m_maskNodeIdx", _a1) }
 unsafe extern "C" fn s1253(_a0: usize) -> usize { hit(1253); _a0 }
 unsafe extern "C" fn s1254(_a0: usize) -> usize { hit(1254); _a0 }
-unsafe extern "C" fn s1255(_a0: usize) -> usize { hit(1255); crate::trace::object(1255) }
-unsafe extern "C" fn s1256(_a0: usize) -> usize { hit(1256); crate::trace::object(1256) }
-unsafe extern "C" fn s1257(_a0: usize) -> usize { hit(1257); crate::trace::object(1257) }
+unsafe extern "C" fn s1255(_a0: usize) -> usize { hit(1255); crate::anim2::builder::node(_a0, "CSelectorNode") }
+unsafe extern "C" fn s1256(_a0: usize) -> usize { hit(1256); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
+unsafe extern "C" fn s1257(_a0: usize) -> usize { hit(1257); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
 unsafe extern "C" fn s1258() -> usize { hit(1258); crate::trace::object(1258) }
 unsafe extern "C" fn s1259(_a0: usize) { hit(1259);  }
 unsafe extern "C" fn s1260(_a0: usize, _a1: usize, _a2: i32) { hit(1260);  }
 unsafe extern "C" fn s1261(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(1261); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1262(_a0: usize) -> S_Sandbox_InteropData { hit(1262); crate::trace::text(0) }
-unsafe extern "C" fn s1263(_a0: usize) -> u32 { hit(1263); crate::state::get::<u32>(_a0, 211) }
-unsafe extern "C" fn s1264(_a0: usize, _a1: u32) { hit(1264); crate::state::set(_a0, 211, _a1) }
-unsafe extern "C" fn s1265(_a0: usize) -> u32 { hit(1265); crate::state::get::<u32>(_a0, 212) }
-unsafe extern "C" fn s1266(_a0: usize, _a1: u32) { hit(1266); crate::state::set(_a0, 212, _a1) }
-unsafe extern "C" fn s1267(_a0: usize) -> u32 { hit(1267); crate::state::get::<u32>(_a0, 213) }
-unsafe extern "C" fn s1268(_a0: usize, _a1: u32) { hit(1268); crate::state::set(_a0, 213, _a1) }
-unsafe extern "C" fn s1269(_a0: usize) -> u32 { hit(1269); crate::state::get::<u32>(_a0, 214) }
-unsafe extern "C" fn s1270(_a0: usize, _a1: u32) { hit(1270); crate::state::set(_a0, 214, _a1) }
-unsafe extern "C" fn s1271(_a0: usize) -> u32 { hit(1271); crate::state::get::<u32>(_a0, 215) }
-unsafe extern "C" fn s1272(_a0: usize, _a1: u32) { hit(1272); crate::state::set(_a0, 215, _a1) }
-unsafe extern "C" fn s1273(_a0: usize) -> f32 { hit(1273); crate::state::get::<f32>(_a0, 216) }
-unsafe extern "C" fn s1274(_a0: usize, _a1: f32) { hit(1274); crate::state::set(_a0, 216, _a1) }
+unsafe extern "C" fn s1263(_a0: usize) -> u32 { hit(1263); crate::state::get::<u32>(_a0, 34) }
+unsafe extern "C" fn s1264(_a0: usize, _a1: u32) { hit(1264); crate::state::set(_a0, 34, _a1) }
+unsafe extern "C" fn s1265(_a0: usize) -> u32 { hit(1265); crate::state::get::<u32>(_a0, 35) }
+unsafe extern "C" fn s1266(_a0: usize, _a1: u32) { hit(1266); crate::state::set(_a0, 35, _a1) }
+unsafe extern "C" fn s1267(_a0: usize) -> u32 { hit(1267); crate::state::get::<u32>(_a0, 36) }
+unsafe extern "C" fn s1268(_a0: usize, _a1: u32) { hit(1268); crate::state::set(_a0, 36, _a1) }
+unsafe extern "C" fn s1269(_a0: usize) -> u32 { hit(1269); crate::state::get::<u32>(_a0, 37) }
+unsafe extern "C" fn s1270(_a0: usize, _a1: u32) { hit(1270); crate::state::set(_a0, 37, _a1) }
+unsafe extern "C" fn s1271(_a0: usize) -> u32 { hit(1271); crate::state::get::<u32>(_a0, 38) }
+unsafe extern "C" fn s1272(_a0: usize, _a1: u32) { hit(1272); crate::state::set(_a0, 38, _a1) }
+unsafe extern "C" fn s1273(_a0: usize) -> f32 { hit(1273); crate::state::get::<f32>(_a0, 39) }
+unsafe extern "C" fn s1274(_a0: usize, _a1: f32) { hit(1274); crate::state::set(_a0, 39, _a1) }
 unsafe extern "C" fn s1275(_a0: usize) -> usize { hit(1275); _a0 }
 unsafe extern "C" fn s1276(_a0: usize) -> usize { hit(1276); _a0 }
-unsafe extern "C" fn s1277(_a0: usize) -> usize { hit(1277); crate::trace::object(1277) }
-unsafe extern "C" fn s1278(_a0: usize) -> i16 { hit(1278); crate::state::get::<i16>(_a0, 217) }
-unsafe extern "C" fn s1279(_a0: usize, _a1: i16) { hit(1279); crate::state::set(_a0, 217, _a1) }
-unsafe extern "C" fn s1280(_a0: usize) -> i16 { hit(1280); crate::state::get::<i16>(_a0, 218) }
-unsafe extern "C" fn s1281(_a0: usize, _a1: i16) { hit(1281); crate::state::set(_a0, 218, _a1) }
+unsafe extern "C" fn s1277(_a0: usize) -> usize { hit(1277); crate::anim2::builder::node(_a0, "CSpeedScaleNode") }
+unsafe extern "C" fn s1278(_a0: usize) -> i16 { hit(1278); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1279(_a0: usize, _a1: i16) { hit(1279); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1280(_a0: usize) -> i16 { hit(1280); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1281(_a0: usize, _a1: i16) { hit(1281); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s1282(_a0: usize) -> usize { hit(1282); _a0 }
 unsafe extern "C" fn s1283(_a0: usize) -> usize { hit(1283); _a0 }
-unsafe extern "C" fn s1284(_a0: usize) -> usize { hit(1284); crate::trace::object(1284) }
-unsafe extern "C" fn s1285(_a0: usize) -> i16 { hit(1285); crate::state::get::<i16>(_a0, 219) }
-unsafe extern "C" fn s1286(_a0: usize, _a1: i16) { hit(1286); crate::state::set(_a0, 219, _a1) }
-unsafe extern "C" fn s1287(_a0: usize) -> f32 { hit(1287); crate::state::get::<f32>(_a0, 220) }
-unsafe extern "C" fn s1288(_a0: usize, _a1: f32) { hit(1288); crate::state::set(_a0, 220, _a1) }
-unsafe extern "C" fn s1289(_a0: usize) -> i16 { hit(1289); crate::state::get::<i16>(_a0, 221) }
-unsafe extern "C" fn s1290(_a0: usize, _a1: i16) { hit(1290); crate::state::set(_a0, 221, _a1) }
-unsafe extern "C" fn s1291(_a0: usize) -> i32 { hit(1291); crate::state::get::<i32>(_a0, 222) }
-unsafe extern "C" fn s1292(_a0: usize, _a1: i32) { hit(1292); crate::state::set(_a0, 222, _a1) }
+unsafe extern "C" fn s1284(_a0: usize) -> usize { hit(1284); crate::anim2::builder::node(_a0, "CStateCompletedConditionNode") }
+unsafe extern "C" fn s1285(_a0: usize) -> i16 { hit(1285); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s1286(_a0: usize, _a1: i16) { hit(1286); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
+unsafe extern "C" fn s1287(_a0: usize) -> f32 { hit(1287); crate::anim2::builder::get::<f32>(_a0, "m_transitionDuration") }
+unsafe extern "C" fn s1288(_a0: usize, _a1: f32) { hit(1288); crate::anim2::builder::set(_a0, "m_transitionDuration", _a1) }
+unsafe extern "C" fn s1289(_a0: usize) -> i16 { hit(1289); crate::anim2::builder::get::<i16>(_a0, "m_transitionDurationOverrideNodeIdx") }
+unsafe extern "C" fn s1290(_a0: usize, _a1: i16) { hit(1290); crate::anim2::builder::set(_a0, "m_transitionDurationOverrideNodeIdx", _a1) }
+unsafe extern "C" fn s1291(_a0: usize) -> i32 { hit(1291); crate::anim2::builder::get::<i32>(_a0, "m_requireFullyInState") }
+unsafe extern "C" fn s1292(_a0: usize, _a1: i32) { hit(1292); crate::anim2::builder::set(_a0, "m_requireFullyInState", _a1) }
 unsafe extern "C" fn s1293(_a0: usize) -> usize { hit(1293); _a0 }
 unsafe extern "C" fn s1294(_a0: usize) -> usize { hit(1294); _a0 }
-unsafe extern "C" fn s1295(_a0: usize) -> usize { hit(1295); crate::trace::object(1295) }
-unsafe extern "C" fn s1296(_a0: usize) -> usize { hit(1296); crate::trace::object(1296) }
-unsafe extern "C" fn s1297(_a0: usize) -> i16 { hit(1297); crate::state::get::<i16>(_a0, 223) }
-unsafe extern "C" fn s1298(_a0: usize, _a1: i16) { hit(1298); crate::state::set(_a0, 223, _a1) }
-unsafe extern "C" fn s1299(_a0: usize) -> usize { hit(1299); crate::trace::object(1299) }
-unsafe extern "C" fn s1300(_a0: usize) -> i16 { hit(1300); crate::state::get::<i16>(_a0, 224) }
-unsafe extern "C" fn s1301(_a0: usize, _a1: i16) { hit(1301); crate::state::set(_a0, 224, _a1) }
-unsafe extern "C" fn s1302(_a0: usize) -> i16 { hit(1302); crate::state::get::<i16>(_a0, 225) }
-unsafe extern "C" fn s1303(_a0: usize, _a1: i16) { hit(1303); crate::state::set(_a0, 225, _a1) }
-unsafe extern "C" fn s1304(_a0: usize) -> i32 { hit(1304); crate::state::get::<i32>(_a0, 226) }
-unsafe extern "C" fn s1305(_a0: usize, _a1: i32) { hit(1305); crate::state::set(_a0, 226, _a1) }
-unsafe extern "C" fn s1306(_a0: usize) -> i16 { hit(1306); crate::state::get::<i16>(_a0, 227) }
-unsafe extern "C" fn s1307(_a0: usize, _a1: i16) { hit(1307); crate::state::set(_a0, 227, _a1) }
-unsafe extern "C" fn s1308(_a0: usize) -> i16 { hit(1308); crate::state::get::<i16>(_a0, 228) }
-unsafe extern "C" fn s1309(_a0: usize, _a1: i16) { hit(1309); crate::state::set(_a0, 228, _a1) }
-unsafe extern "C" fn s1310(_a0: usize) -> i16 { hit(1310); crate::state::get::<i16>(_a0, 229) }
-unsafe extern "C" fn s1311(_a0: usize, _a1: i16) { hit(1311); crate::state::set(_a0, 229, _a1) }
+unsafe extern "C" fn s1295(_a0: usize) -> usize { hit(1295); crate::anim2::builder::node(_a0, "CStateMachineNode") }
+unsafe extern "C" fn s1296(_a0: usize) -> usize { hit(1296); crate::anim2::builder::part(_a0, "m_stateDefinition") }
+unsafe extern "C" fn s1297(_a0: usize) -> i16 { hit(1297); crate::anim2::builder::get::<i16>(_a0, "m_defaultStateIndex") }
+unsafe extern "C" fn s1298(_a0: usize, _a1: i16) { hit(1298); crate::anim2::builder::set(_a0, "m_defaultStateIndex", _a1) }
+unsafe extern "C" fn s1299(_a0: usize) -> usize { hit(1299); crate::anim2::builder::part(_a0, "m_transitionDefinition") }
+unsafe extern "C" fn s1300(_a0: usize) -> i16 { hit(1300); crate::anim2::builder::get::<i16>(_a0, "m_entryConditionNodeIdx") }
+unsafe extern "C" fn s1301(_a0: usize, _a1: i16) { hit(1301); crate::anim2::builder::set(_a0, "m_entryConditionNodeIdx", _a1) }
+unsafe extern "C" fn s1302(_a0: usize) -> i16 { hit(1302); crate::anim2::builder::get::<i16>(_a0, "m_stateNodeIdx") }
+unsafe extern "C" fn s1303(_a0: usize, _a1: i16) { hit(1303); crate::anim2::builder::set(_a0, "m_stateNodeIdx", _a1) }
+unsafe extern "C" fn s1304(_a0: usize) -> i32 { hit(1304); crate::anim2::builder::get::<i32>(_a0, "m_canBeForced") }
+unsafe extern "C" fn s1305(_a0: usize, _a1: i32) { hit(1305); crate::anim2::builder::set(_a0, "m_canBeForced", _a1) }
+unsafe extern "C" fn s1306(_a0: usize) -> i16 { hit(1306); crate::anim2::builder::get::<i16>(_a0, "m_conditionNodeIdx") }
+unsafe extern "C" fn s1307(_a0: usize, _a1: i16) { hit(1307); crate::anim2::builder::set(_a0, "m_conditionNodeIdx", _a1) }
+unsafe extern "C" fn s1308(_a0: usize) -> i16 { hit(1308); crate::anim2::builder::get::<i16>(_a0, "m_targetStateIdx") }
+unsafe extern "C" fn s1309(_a0: usize, _a1: i16) { hit(1309); crate::anim2::builder::set(_a0, "m_targetStateIdx", _a1) }
+unsafe extern "C" fn s1310(_a0: usize) -> i16 { hit(1310); crate::anim2::builder::get::<i16>(_a0, "m_transitionNodeIdx") }
+unsafe extern "C" fn s1311(_a0: usize, _a1: i16) { hit(1311); crate::anim2::builder::set(_a0, "m_transitionNodeIdx", _a1) }
 unsafe extern "C" fn s1312(_a0: usize) -> usize { hit(1312); _a0 }
 unsafe extern "C" fn s1313(_a0: usize) -> usize { hit(1313); _a0 }
-unsafe extern "C" fn s1314(_a0: usize) -> usize { hit(1314); crate::trace::object(1314) }
-unsafe extern "C" fn s1315(_a0: usize) -> usize { hit(1315); crate::trace::object(1315) }
-unsafe extern "C" fn s1316(_a0: usize) -> usize { hit(1316); crate::trace::object(1316) }
-unsafe extern "C" fn s1317(_a0: usize) -> usize { hit(1317); crate::trace::object(1317) }
-unsafe extern "C" fn s1318(_a0: usize) -> usize { hit(1318); crate::trace::object(1318) }
-unsafe extern "C" fn s1319(_a0: usize) -> usize { hit(1319); crate::trace::object(1319) }
-unsafe extern "C" fn s1320(_a0: usize) -> i16 { hit(1320); crate::state::get::<i16>(_a0, 230) }
-unsafe extern "C" fn s1321(_a0: usize, _a1: i16) { hit(1321); crate::state::set(_a0, 230, _a1) }
-unsafe extern "C" fn s1322(_a0: usize) -> i32 { hit(1322); crate::state::get::<i32>(_a0, 231) }
-unsafe extern "C" fn s1323(_a0: usize, _a1: i32) { hit(1323); crate::state::set(_a0, 231, _a1) }
-unsafe extern "C" fn s1324(_a0: usize) -> i16 { hit(1324); crate::state::get::<i16>(_a0, 232) }
-unsafe extern "C" fn s1325(_a0: usize, _a1: i16) { hit(1325); crate::state::set(_a0, 232, _a1) }
-unsafe extern "C" fn s1326(_a0: usize) -> i16 { hit(1326); crate::state::get::<i16>(_a0, 233) }
-unsafe extern "C" fn s1327(_a0: usize, _a1: i16) { hit(1327); crate::state::set(_a0, 233, _a1) }
-unsafe extern "C" fn s1328(_a0: usize) -> i16 { hit(1328); crate::state::get::<i16>(_a0, 234) }
-unsafe extern "C" fn s1329(_a0: usize, _a1: i16) { hit(1329); crate::state::set(_a0, 234, _a1) }
-unsafe extern "C" fn s1330(_a0: usize) -> i32 { hit(1330); crate::state::get::<i32>(_a0, 235) }
-unsafe extern "C" fn s1331(_a0: usize, _a1: i32) { hit(1331); crate::state::set(_a0, 235, _a1) }
-unsafe extern "C" fn s1332(_a0: usize, _a1: i32) { hit(1332);  }
-unsafe extern "C" fn s1333(_a0: usize, _a1: u32) { hit(1333);  }
-unsafe extern "C" fn s1334(_a0: usize) -> f32 { hit(1334); crate::state::get::<f32>(_a0, 236) }
-unsafe extern "C" fn s1335(_a0: usize, _a1: f32) { hit(1335); crate::state::set(_a0, 236, _a1) }
+unsafe extern "C" fn s1314(_a0: usize) -> usize { hit(1314); crate::anim2::builder::node(_a0, "CStateNode") }
+unsafe extern "C" fn s1315(_a0: usize) -> usize { hit(1315); crate::anim2::builder::part(_a0, "m_entryEvents") }
+unsafe extern "C" fn s1316(_a0: usize) -> usize { hit(1316); crate::anim2::builder::part(_a0, "m_exitEvents") }
+unsafe extern "C" fn s1317(_a0: usize) -> usize { hit(1317); crate::anim2::builder::part(_a0, "m_fullyInStateEvents") }
+unsafe extern "C" fn s1318(_a0: usize) -> usize { hit(1318); crate::anim2::builder::part(_a0, "m_timedElapsedEvents") }
+unsafe extern "C" fn s1319(_a0: usize) -> usize { hit(1319); crate::anim2::builder::part(_a0, "m_timedRemainingEvents") }
+unsafe extern "C" fn s1320(_a0: usize) -> i16 { hit(1320); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1321(_a0: usize, _a1: i16) { hit(1321); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1322(_a0: usize) -> i32 { hit(1322); crate::anim2::builder::get::<i32>(_a0, "m_isOffState") }
+unsafe extern "C" fn s1323(_a0: usize, _a1: i32) { hit(1323); crate::anim2::builder::set(_a0, "m_isOffState", _a1) }
+unsafe extern "C" fn s1324(_a0: usize) -> i16 { hit(1324); crate::anim2::builder::get::<i16>(_a0, "m_layerBoneMaskNodeIdx") }
+unsafe extern "C" fn s1325(_a0: usize, _a1: i16) { hit(1325); crate::anim2::builder::set(_a0, "m_layerBoneMaskNodeIdx", _a1) }
+unsafe extern "C" fn s1326(_a0: usize) -> i16 { hit(1326); crate::anim2::builder::get::<i16>(_a0, "m_layerRootMotionWeightNodeIdx") }
+unsafe extern "C" fn s1327(_a0: usize, _a1: i16) { hit(1327); crate::anim2::builder::set(_a0, "m_layerRootMotionWeightNodeIdx", _a1) }
+unsafe extern "C" fn s1328(_a0: usize) -> i16 { hit(1328); crate::anim2::builder::get::<i16>(_a0, "m_layerWeightNodeIdx") }
+unsafe extern "C" fn s1329(_a0: usize, _a1: i16) { hit(1329); crate::anim2::builder::set(_a0, "m_layerWeightNodeIdx", _a1) }
+unsafe extern "C" fn s1330(_a0: usize) -> i32 { hit(1330); crate::anim2::builder::get::<i32>(_a0, "m_useActualElapsedTimeInStateForTimedEvents") }
+unsafe extern "C" fn s1331(_a0: usize, _a1: i32) { hit(1331); crate::anim2::builder::set(_a0, "m_useActualElapsedTimeInStateForTimedEvents", _a1) }
+unsafe extern "C" fn s1332(_a0: usize, _a1: i32) { hit(1332); crate::anim2::builder::set(_a0, "m_comparisonOperator", _a1) }
+unsafe extern "C" fn s1333(_a0: usize, _a1: u32) { hit(1333); crate::anim2::builder::set_id(_a0, "m_ID", _a1) }
+unsafe extern "C" fn s1334(_a0: usize) -> f32 { hit(1334); crate::anim2::builder::get::<f32>(_a0, "m_timeValue") }
+unsafe extern "C" fn s1335(_a0: usize, _a1: f32) { hit(1335); crate::anim2::builder::set(_a0, "m_timeValue", _a1) }
 unsafe extern "C" fn s1336(_a0: usize) -> usize { hit(1336); _a0 }
 unsafe extern "C" fn s1337(_a0: usize) -> usize { hit(1337); _a0 }
-unsafe extern "C" fn s1338(_a0: usize) -> usize { hit(1338); crate::trace::object(1338) }
-unsafe extern "C" fn s1339(_a0: usize, _a1: i32) { hit(1339);  }
-unsafe extern "C" fn s1340(_a0: usize) -> i16 { hit(1340); crate::state::get::<i16>(_a0, 237) }
-unsafe extern "C" fn s1341(_a0: usize, _a1: i16) { hit(1341); crate::state::set(_a0, 237, _a1) }
-unsafe extern "C" fn s1342(_a0: usize) -> i32 { hit(1342); crate::state::get::<i32>(_a0, 238) }
-unsafe extern "C" fn s1343(_a0: usize, _a1: i32) { hit(1343); crate::state::set(_a0, 238, _a1) }
+unsafe extern "C" fn s1338(_a0: usize) -> usize { hit(1338); crate::anim2::builder::node(_a0, "CSyncEventIndexConditionNode") }
+unsafe extern "C" fn s1339(_a0: usize, _a1: i32) { hit(1339); crate::anim2::builder::set(_a0, "m_triggerMode", _a1) }
+unsafe extern "C" fn s1340(_a0: usize) -> i16 { hit(1340); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s1341(_a0: usize, _a1: i16) { hit(1341); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
+unsafe extern "C" fn s1342(_a0: usize) -> i32 { hit(1342); crate::anim2::builder::get::<i32>(_a0, "m_syncEventIdx") }
+unsafe extern "C" fn s1343(_a0: usize, _a1: i32) { hit(1343); crate::anim2::builder::set(_a0, "m_syncEventIdx", _a1) }
 unsafe extern "C" fn s1344(_a0: usize) -> usize { hit(1344); _a0 }
 unsafe extern "C" fn s1345(_a0: usize) -> usize { hit(1345); _a0 }
-unsafe extern "C" fn s1346(_a0: usize) -> usize { hit(1346); crate::trace::object(1346) }
-unsafe extern "C" fn s1347(_a0: usize, _a1: i32) { hit(1347);  }
-unsafe extern "C" fn s1348(_a0: usize) -> i16 { hit(1348); crate::state::get::<i16>(_a0, 239) }
-unsafe extern "C" fn s1349(_a0: usize, _a1: i16) { hit(1349); crate::state::set(_a0, 239, _a1) }
-unsafe extern "C" fn s1350(_a0: usize) -> i16 { hit(1350); crate::state::get::<i16>(_a0, 240) }
-unsafe extern "C" fn s1351(_a0: usize, _a1: i16) { hit(1351); crate::state::set(_a0, 240, _a1) }
-unsafe extern "C" fn s1352(_a0: usize) -> i32 { hit(1352); crate::state::get::<i32>(_a0, 241) }
-unsafe extern "C" fn s1353(_a0: usize, _a1: i32) { hit(1353); crate::state::set(_a0, 241, _a1) }
+unsafe extern "C" fn s1346(_a0: usize) -> usize { hit(1346); crate::anim2::builder::node(_a0, "CTargetInfoNode") }
+unsafe extern "C" fn s1347(_a0: usize, _a1: i32) { hit(1347); crate::anim2::builder::set(_a0, "m_infoType", _a1) }
+unsafe extern "C" fn s1348(_a0: usize) -> i16 { hit(1348); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1349(_a0: usize, _a1: i16) { hit(1349); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s1350(_a0: usize) -> i16 { hit(1350); crate::anim2::builder::get::<i16>(_a0, "m_relativeToNodeIdx") }
+unsafe extern "C" fn s1351(_a0: usize, _a1: i16) { hit(1351); crate::anim2::builder::set(_a0, "m_relativeToNodeIdx", _a1) }
+unsafe extern "C" fn s1352(_a0: usize) -> i32 { hit(1352); crate::anim2::builder::get::<i32>(_a0, "m_isWorldSpaceTarget") }
+unsafe extern "C" fn s1353(_a0: usize, _a1: i32) { hit(1353); crate::anim2::builder::set(_a0, "m_isWorldSpaceTarget", _a1) }
 unsafe extern "C" fn s1354(_a0: usize) -> usize { hit(1354); _a0 }
 unsafe extern "C" fn s1355(_a0: usize) -> usize { hit(1355); _a0 }
-unsafe extern "C" fn s1356(_a0: usize) -> usize { hit(1356); crate::trace::object(1356) }
-unsafe extern "C" fn s1357(_a0: usize) -> i16 { hit(1357); crate::state::get::<i16>(_a0, 242) }
-unsafe extern "C" fn s1358(_a0: usize, _a1: i16) { hit(1358); crate::state::set(_a0, 242, _a1) }
-unsafe extern "C" fn s1359(_a0: usize) -> i32 { hit(1359); crate::state::get::<i32>(_a0, 243) }
-unsafe extern "C" fn s1360(_a0: usize, _a1: i32) { hit(1360); crate::state::set(_a0, 243, _a1) }
-unsafe extern "C" fn s1361(_a0: usize) -> i32 { hit(1361); crate::state::get::<i32>(_a0, 244) }
-unsafe extern "C" fn s1362(_a0: usize, _a1: i32) { hit(1362); crate::state::set(_a0, 244, _a1) }
-unsafe extern "C" fn s1363(_a0: usize) -> S_Rotation { hit(1363); crate::state::get::<S_Rotation>(_a0, 245) }
-unsafe extern "C" fn s1364(_a0: usize, _a1: usize) { hit(1364); unsafe { crate::state::set_from::<S_Rotation>(_a0, 245, _a1) } }
-unsafe extern "C" fn s1365(_a0: usize) -> S_Vector3 { hit(1365); crate::state::get::<S_Vector3>(_a0, 246) }
-unsafe extern "C" fn s1366(_a0: usize, _a1: usize) { hit(1366); unsafe { crate::state::set_from::<S_Vector3>(_a0, 246, _a1) } }
-unsafe extern "C" fn s1367(_a0: usize) -> i16 { hit(1367); crate::state::get::<i16>(_a0, 247) }
-unsafe extern "C" fn s1368(_a0: usize, _a1: i16) { hit(1368); crate::state::set(_a0, 247, _a1) }
+unsafe extern "C" fn s1356(_a0: usize) -> usize { hit(1356); crate::anim2::builder::node(_a0, "CTargetOffsetNode") }
+unsafe extern "C" fn s1357(_a0: usize) -> i16 { hit(1357); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1358(_a0: usize, _a1: i16) { hit(1358); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s1359(_a0: usize) -> i32 { hit(1359); crate::anim2::builder::get::<i32>(_a0, "m_isBoneSpaceOffset") }
+unsafe extern "C" fn s1360(_a0: usize, _a1: i32) { hit(1360); crate::anim2::builder::set(_a0, "m_isBoneSpaceOffset", _a1) }
+unsafe extern "C" fn s1361(_a0: usize) -> i32 { hit(1361); crate::anim2::builder::get::<i32>(_a0, "m_followTargetRotation") }
+unsafe extern "C" fn s1362(_a0: usize, _a1: i32) { hit(1362); crate::anim2::builder::set(_a0, "m_followTargetRotation", _a1) }
+unsafe extern "C" fn s1363(_a0: usize) -> S_Rotation { hit(1363); crate::anim2::builder::get::<S_Rotation>(_a0, "m_rotationOffset") }
+unsafe extern "C" fn s1364(_a0: usize, _a1: usize) { hit(1364); unsafe { crate::anim2::builder::set_from::<S_Rotation>(_a0, "m_rotationOffset", _a1) } }
+unsafe extern "C" fn s1365(_a0: usize) -> S_Vector3 { hit(1365); crate::anim2::builder::get::<S_Vector3>(_a0, "m_translationOffset") }
+unsafe extern "C" fn s1366(_a0: usize, _a1: usize) { hit(1366); unsafe { crate::anim2::builder::set_from::<S_Vector3>(_a0, "m_translationOffset", _a1) } }
+unsafe extern "C" fn s1367(_a0: usize) -> i16 { hit(1367); crate::anim2::builder::get::<i16>(_a0, "m_translationOffsetNodeIdx") }
+unsafe extern "C" fn s1368(_a0: usize, _a1: i16) { hit(1368); crate::anim2::builder::set(_a0, "m_translationOffsetNodeIdx", _a1) }
 unsafe extern "C" fn s1369(_a0: usize) -> usize { hit(1369); _a0 }
 unsafe extern "C" fn s1370(_a0: usize) -> usize { hit(1370); _a0 }
-unsafe extern "C" fn s1371(_a0: usize) -> usize { hit(1371); crate::trace::object(1371) }
-unsafe extern "C" fn s1372(_a0: usize) -> i16 { hit(1372); crate::state::get::<i16>(_a0, 248) }
-unsafe extern "C" fn s1373(_a0: usize, _a1: i16) { hit(1373); crate::state::set(_a0, 248, _a1) }
-unsafe extern "C" fn s1374(_a0: usize) -> i32 { hit(1374); crate::state::get::<i32>(_a0, 249) }
-unsafe extern "C" fn s1375(_a0: usize, _a1: i32) { hit(1375); crate::state::set(_a0, 249, _a1) }
+unsafe extern "C" fn s1371(_a0: usize) -> usize { hit(1371); crate::anim2::builder::node(_a0, "CTargetPointNode") }
+unsafe extern "C" fn s1372(_a0: usize) -> i16 { hit(1372); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1373(_a0: usize, _a1: i16) { hit(1373); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s1374(_a0: usize) -> i32 { hit(1374); crate::anim2::builder::get::<i32>(_a0, "m_isWorldSpaceTarget") }
+unsafe extern "C" fn s1375(_a0: usize, _a1: i32) { hit(1375); crate::anim2::builder::set(_a0, "m_isWorldSpaceTarget", _a1) }
 unsafe extern "C" fn s1376(_a0: usize) -> usize { hit(1376); _a0 }
 unsafe extern "C" fn s1377(_a0: usize) -> usize { hit(1377); _a0 }
-unsafe extern "C" fn s1378(_a0: usize) -> usize { hit(1378); crate::trace::object(1378) }
-unsafe extern "C" fn s1379(_a0: usize, _a1: u32) { hit(1379);  }
-unsafe extern "C" fn s1380(_a0: usize) -> usize { hit(1380); crate::trace::object(1380) }
-unsafe extern "C" fn s1381(_a0: usize) -> i32 { hit(1381); crate::state::get::<i32>(_a0, 250) }
-unsafe extern "C" fn s1382(_a0: usize, _a1: i32) { hit(1382); crate::state::set(_a0, 250, _a1) }
-unsafe extern "C" fn s1383(_a0: usize) -> i32 { hit(1383); crate::state::get::<i32>(_a0, 251) }
-unsafe extern "C" fn s1384(_a0: usize, _a1: i32) { hit(1384); crate::state::set(_a0, 251, _a1) }
-unsafe extern "C" fn s1385(_a0: usize) -> f32 { hit(1385); crate::state::get::<f32>(_a0, 252) }
-unsafe extern "C" fn s1386(_a0: usize, _a1: f32) { hit(1386); crate::state::set(_a0, 252, _a1) }
-unsafe extern "C" fn s1387(_a0: usize) -> i16 { hit(1387); crate::state::get::<i16>(_a0, 253) }
-unsafe extern "C" fn s1388(_a0: usize, _a1: i16) { hit(1388); crate::state::set(_a0, 253, _a1) }
-unsafe extern "C" fn s1389(_a0: usize) -> f32 { hit(1389); crate::state::get::<f32>(_a0, 254) }
-unsafe extern "C" fn s1390(_a0: usize, _a1: f32) { hit(1390); crate::state::set(_a0, 254, _a1) }
+unsafe extern "C" fn s1378(_a0: usize) -> usize { hit(1378); crate::anim2::builder::node(_a0, "CTargetSelectorNode") }
+unsafe extern "C" fn s1379(_a0: usize, _a1: u32) { hit(1379); crate::anim2::builder::set_id(_a0, "m_alignmentBoneID", _a1) }
+unsafe extern "C" fn s1380(_a0: usize) -> usize { hit(1380); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
+unsafe extern "C" fn s1381(_a0: usize) -> i32 { hit(1381); crate::anim2::builder::get::<i32>(_a0, "m_ignoreInvalidOptions") }
+unsafe extern "C" fn s1382(_a0: usize, _a1: i32) { hit(1382); crate::anim2::builder::set(_a0, "m_ignoreInvalidOptions", _a1) }
+unsafe extern "C" fn s1383(_a0: usize) -> i32 { hit(1383); crate::anim2::builder::get::<i32>(_a0, "m_isWorldSpaceTarget") }
+unsafe extern "C" fn s1384(_a0: usize, _a1: i32) { hit(1384); crate::anim2::builder::set(_a0, "m_isWorldSpaceTarget", _a1) }
+unsafe extern "C" fn s1385(_a0: usize) -> f32 { hit(1385); crate::anim2::builder::get::<f32>(_a0, "m_orientationScoreWeight") }
+unsafe extern "C" fn s1386(_a0: usize, _a1: f32) { hit(1386); crate::anim2::builder::set(_a0, "m_orientationScoreWeight", _a1) }
+unsafe extern "C" fn s1387(_a0: usize) -> i16 { hit(1387); crate::anim2::builder::get::<i16>(_a0, "m_parameterNodeIdx") }
+unsafe extern "C" fn s1388(_a0: usize, _a1: i16) { hit(1388); crate::anim2::builder::set(_a0, "m_parameterNodeIdx", _a1) }
+unsafe extern "C" fn s1389(_a0: usize) -> f32 { hit(1389); crate::anim2::builder::get::<f32>(_a0, "m_positionScoreWeight") }
+unsafe extern "C" fn s1390(_a0: usize, _a1: f32) { hit(1390); crate::anim2::builder::set(_a0, "m_positionScoreWeight", _a1) }
 unsafe extern "C" fn s1391(_a0: usize) -> usize { hit(1391); _a0 }
 unsafe extern "C" fn s1392(_a0: usize) -> usize { hit(1392); _a0 }
-unsafe extern "C" fn s1393(_a0: usize) -> usize { hit(1393); crate::trace::object(1393) }
-unsafe extern "C" fn s1394(_a0: usize, _a1: u32) { hit(1394);  }
-unsafe extern "C" fn s1395(_a0: usize, _a1: i32) { hit(1395);  }
-unsafe extern "C" fn s1396(_a0: usize, _a1: i32) { hit(1396);  }
-unsafe extern "C" fn s1397(_a0: usize) -> i32 { hit(1397); crate::state::get::<i32>(_a0, 255) }
-unsafe extern "C" fn s1398(_a0: usize, _a1: i32) { hit(1398); crate::state::set(_a0, 255, _a1) }
-unsafe extern "C" fn s1399(_a0: usize) -> i32 { hit(1399); crate::state::get::<i32>(_a0, 256) }
-unsafe extern "C" fn s1400(_a0: usize, _a1: i32) { hit(1400); crate::state::set(_a0, 256, _a1) }
-unsafe extern "C" fn s1401(_a0: usize) -> i16 { hit(1401); crate::state::get::<i16>(_a0, 257) }
-unsafe extern "C" fn s1402(_a0: usize, _a1: i16) { hit(1402); crate::state::set(_a0, 257, _a1) }
-unsafe extern "C" fn s1403(_a0: usize) -> f32 { hit(1403); crate::state::get::<f32>(_a0, 258) }
-unsafe extern "C" fn s1404(_a0: usize, _a1: f32) { hit(1404); crate::state::set(_a0, 258, _a1) }
-unsafe extern "C" fn s1405(_a0: usize) -> f32 { hit(1405); crate::state::get::<f32>(_a0, 259) }
-unsafe extern "C" fn s1406(_a0: usize, _a1: f32) { hit(1406); crate::state::set(_a0, 259, _a1) }
-unsafe extern "C" fn s1407(_a0: usize) -> f32 { hit(1407); crate::state::get::<f32>(_a0, 260) }
-unsafe extern "C" fn s1408(_a0: usize, _a1: f32) { hit(1408); crate::state::set(_a0, 260, _a1) }
-unsafe extern "C" fn s1409(_a0: usize) -> f32 { hit(1409); crate::state::get::<f32>(_a0, 261) }
-unsafe extern "C" fn s1410(_a0: usize, _a1: f32) { hit(1410); crate::state::set(_a0, 261, _a1) }
-unsafe extern "C" fn s1411(_a0: usize) -> f32 { hit(1411); crate::state::get::<f32>(_a0, 262) }
-unsafe extern "C" fn s1412(_a0: usize, _a1: f32) { hit(1412); crate::state::set(_a0, 262, _a1) }
-unsafe extern "C" fn s1413(_a0: usize) -> i16 { hit(1413); crate::state::get::<i16>(_a0, 263) }
-unsafe extern "C" fn s1414(_a0: usize, _a1: i16) { hit(1414); crate::state::set(_a0, 263, _a1) }
+unsafe extern "C" fn s1393(_a0: usize) -> usize { hit(1393); crate::anim2::builder::node(_a0, "CTargetWarpNode") }
+unsafe extern "C" fn s1394(_a0: usize, _a1: u32) { hit(1394); crate::anim2::builder::set_id(_a0, "m_alignmentBoneID", _a1) }
+unsafe extern "C" fn s1395(_a0: usize, _a1: i32) { hit(1395); crate::anim2::builder::set(_a0, "m_samplingMode", _a1) }
+unsafe extern "C" fn s1396(_a0: usize, _a1: i32) { hit(1396); crate::anim2::builder::set(_a0, "m_targetUpdateRule", _a1) }
+unsafe extern "C" fn s1397(_a0: usize) -> i32 { hit(1397); crate::anim2::builder::get::<i32>(_a0, "m_alignWithTargetAtLastWarpEvent") }
+unsafe extern "C" fn s1398(_a0: usize, _a1: i32) { hit(1398); crate::anim2::builder::set(_a0, "m_alignWithTargetAtLastWarpEvent", _a1) }
+unsafe extern "C" fn s1399(_a0: usize) -> i32 { hit(1399); crate::anim2::builder::get::<i32>(_a0, "m_allowTargetUpdate") }
+unsafe extern "C" fn s1400(_a0: usize, _a1: i32) { hit(1400); crate::anim2::builder::set(_a0, "m_allowTargetUpdate", _a1) }
+unsafe extern "C" fn s1401(_a0: usize) -> i16 { hit(1401); crate::anim2::builder::get::<i16>(_a0, "m_clipReferenceNodeIdx") }
+unsafe extern "C" fn s1402(_a0: usize, _a1: i16) { hit(1402); crate::anim2::builder::set(_a0, "m_clipReferenceNodeIdx", _a1) }
+unsafe extern "C" fn s1403(_a0: usize) -> f32 { hit(1403); crate::anim2::builder::get::<f32>(_a0, "m_lerpFallbackDistanceThreshold") }
+unsafe extern "C" fn s1404(_a0: usize, _a1: f32) { hit(1404); crate::anim2::builder::set(_a0, "m_lerpFallbackDistanceThreshold", _a1) }
+unsafe extern "C" fn s1405(_a0: usize) -> f32 { hit(1405); crate::anim2::builder::get::<f32>(_a0, "m_maxTangentLength") }
+unsafe extern "C" fn s1406(_a0: usize, _a1: f32) { hit(1406); crate::anim2::builder::set(_a0, "m_maxTangentLength", _a1) }
+unsafe extern "C" fn s1407(_a0: usize) -> f32 { hit(1407); crate::anim2::builder::get::<f32>(_a0, "m_samplingPositionErrorThresholdSq") }
+unsafe extern "C" fn s1408(_a0: usize, _a1: f32) { hit(1408); crate::anim2::builder::set(_a0, "m_samplingPositionErrorThresholdSq", _a1) }
+unsafe extern "C" fn s1409(_a0: usize) -> f32 { hit(1409); crate::anim2::builder::get::<f32>(_a0, "m_targetUpdateAngleThresholdRadians") }
+unsafe extern "C" fn s1410(_a0: usize, _a1: f32) { hit(1410); crate::anim2::builder::set(_a0, "m_targetUpdateAngleThresholdRadians", _a1) }
+unsafe extern "C" fn s1411(_a0: usize) -> f32 { hit(1411); crate::anim2::builder::get::<f32>(_a0, "m_targetUpdateDistanceThreshold") }
+unsafe extern "C" fn s1412(_a0: usize, _a1: f32) { hit(1412); crate::anim2::builder::set(_a0, "m_targetUpdateDistanceThreshold", _a1) }
+unsafe extern "C" fn s1413(_a0: usize) -> i16 { hit(1413); crate::anim2::builder::get::<i16>(_a0, "m_targetValueNodeIdx") }
+unsafe extern "C" fn s1414(_a0: usize, _a1: i16) { hit(1414); crate::anim2::builder::set(_a0, "m_targetValueNodeIdx", _a1) }
 unsafe extern "C" fn s1415(_a0: usize) -> usize { hit(1415); _a0 }
 unsafe extern "C" fn s1416(_a0: usize) -> usize { hit(1416); _a0 }
-unsafe extern "C" fn s1417(_a0: usize) -> usize { hit(1417); crate::trace::object(1417) }
-unsafe extern "C" fn s1418(_a0: usize, _a1: i32) { hit(1418);  }
-unsafe extern "C" fn s1419(_a0: usize, _a1: i32) { hit(1419);  }
-unsafe extern "C" fn s1420(_a0: usize) -> f32 { hit(1420); crate::state::get::<f32>(_a0, 264) }
-unsafe extern "C" fn s1421(_a0: usize, _a1: f32) { hit(1421); crate::state::set(_a0, 264, _a1) }
-unsafe extern "C" fn s1422(_a0: usize) -> i16 { hit(1422); crate::state::get::<i16>(_a0, 265) }
-unsafe extern "C" fn s1423(_a0: usize, _a1: i16) { hit(1423); crate::state::set(_a0, 265, _a1) }
-unsafe extern "C" fn s1424(_a0: usize) -> i16 { hit(1424); crate::state::get::<i16>(_a0, 266) }
-unsafe extern "C" fn s1425(_a0: usize, _a1: i16) { hit(1425); crate::state::set(_a0, 266, _a1) }
+unsafe extern "C" fn s1417(_a0: usize) -> usize { hit(1417); crate::anim2::builder::node(_a0, "CTimeConditionNode") }
+unsafe extern "C" fn s1418(_a0: usize, _a1: i32) { hit(1418); crate::anim2::builder::set(_a0, "m_operator", _a1) }
+unsafe extern "C" fn s1419(_a0: usize, _a1: i32) { hit(1419); crate::anim2::builder::set(_a0, "m_type", _a1) }
+unsafe extern "C" fn s1420(_a0: usize) -> f32 { hit(1420); crate::anim2::builder::get::<f32>(_a0, "m_comparand") }
+unsafe extern "C" fn s1421(_a0: usize, _a1: f32) { hit(1421); crate::anim2::builder::set(_a0, "m_comparand", _a1) }
+unsafe extern "C" fn s1422(_a0: usize) -> i16 { hit(1422); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1423(_a0: usize, _a1: i16) { hit(1423); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
+unsafe extern "C" fn s1424(_a0: usize) -> i16 { hit(1424); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s1425(_a0: usize, _a1: i16) { hit(1425); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s1426(_a0: usize) -> usize { hit(1426); _a0 }
 unsafe extern "C" fn s1427(_a0: usize) -> usize { hit(1427); _a0 }
-unsafe extern "C" fn s1428(_a0: usize) -> usize { hit(1428); crate::trace::object(1428) }
-unsafe extern "C" fn s1429(_a0: usize) -> usize { hit(1429); crate::trace::object(1429) }
-unsafe extern "C" fn s1430(_a0: usize) -> i16 { hit(1430); crate::state::get::<i16>(_a0, 267) }
-unsafe extern "C" fn s1431(_a0: usize, _a1: i16) { hit(1431); crate::state::set(_a0, 267, _a1) }
-unsafe extern "C" fn s1432(_a0: usize) -> i16 { hit(1432); crate::state::get::<i16>(_a0, 268) }
-unsafe extern "C" fn s1433(_a0: usize, _a1: i16) { hit(1433); crate::state::set(_a0, 268, _a1) }
-unsafe extern "C" fn s1434(_a0: usize) -> i32 { hit(1434); crate::state::get::<i32>(_a0, 269) }
-unsafe extern "C" fn s1435(_a0: usize, _a1: i32) { hit(1435); crate::state::set(_a0, 269, _a1) }
-unsafe extern "C" fn s1436(_a0: usize) -> i16 { hit(1436); crate::state::get::<i16>(_a0, 270) }
-unsafe extern "C" fn s1437(_a0: usize, _a1: i16) { hit(1437); crate::state::set(_a0, 270, _a1) }
+unsafe extern "C" fn s1428(_a0: usize) -> usize { hit(1428); crate::anim2::builder::node(_a0, "CTimeControlledClipNode") }
+unsafe extern "C" fn s1429(_a0: usize) -> usize { hit(1429); crate::anim2::builder::part(_a0, "m_graphEvents") }
+unsafe extern "C" fn s1430(_a0: usize) -> i16 { hit(1430); crate::anim2::builder::get::<i16>(_a0, "m_dataSlotIdx") }
+unsafe extern "C" fn s1431(_a0: usize, _a1: i16) { hit(1431); crate::anim2::builder::set(_a0, "m_dataSlotIdx", _a1) }
+unsafe extern "C" fn s1432(_a0: usize) -> i16 { hit(1432); crate::anim2::builder::get::<i16>(_a0, "m_playInReverseValueNodeIdx") }
+unsafe extern "C" fn s1433(_a0: usize, _a1: i16) { hit(1433); crate::anim2::builder::set(_a0, "m_playInReverseValueNodeIdx", _a1) }
+unsafe extern "C" fn s1434(_a0: usize) -> i32 { hit(1434); crate::anim2::builder::get::<i32>(_a0, "m_sampleRootMotion") }
+unsafe extern "C" fn s1435(_a0: usize, _a1: i32) { hit(1435); crate::anim2::builder::set(_a0, "m_sampleRootMotion", _a1) }
+unsafe extern "C" fn s1436(_a0: usize) -> i16 { hit(1436); crate::anim2::builder::get::<i16>(_a0, "m_timeValueNodeIdx") }
+unsafe extern "C" fn s1437(_a0: usize, _a1: i16) { hit(1437); crate::anim2::builder::set(_a0, "m_timeValueNodeIdx", _a1) }
 unsafe extern "C" fn s1438(_a0: usize) -> usize { hit(1438); _a0 }
 unsafe extern "C" fn s1439(_a0: usize) -> usize { hit(1439); _a0 }
-unsafe extern "C" fn s1440(_a0: usize) -> usize { hit(1440); crate::trace::object(1440) }
-unsafe extern "C" fn s1441(_a0: usize, _a1: u32) { hit(1441);  }
-unsafe extern "C" fn s1442(_a0: usize, _a1: i32) { hit(1442);  }
-unsafe extern "C" fn s1443(_a0: usize, _a1: u32) { hit(1443);  }
-unsafe extern "C" fn s1444(_a0: usize) -> i16 { hit(1444); crate::state::get::<i16>(_a0, 271) }
-unsafe extern "C" fn s1445(_a0: usize, _a1: i16) { hit(1445); crate::state::set(_a0, 271, _a1) }
+unsafe extern "C" fn s1440(_a0: usize) -> usize { hit(1440); crate::anim2::builder::node(_a0, "CTransitionEventConditionNode") }
+unsafe extern "C" fn s1441(_a0: usize, _a1: u32) { hit(1441); crate::anim2::builder::set_id(_a0, "m_requireRuleID", _a1) }
+unsafe extern "C" fn s1442(_a0: usize, _a1: i32) { hit(1442); crate::anim2::builder::set(_a0, "m_ruleCondition", _a1) }
+unsafe extern "C" fn s1443(_a0: usize, _a1: u32) { hit(1443); crate::anim2::builder::set(_a0, "m_rules", _a1) }
+unsafe extern "C" fn s1444(_a0: usize) -> i16 { hit(1444); crate::anim2::builder::get::<i16>(_a0, "m_sourceStateNodeIdx") }
+unsafe extern "C" fn s1445(_a0: usize, _a1: i16) { hit(1445); crate::anim2::builder::set(_a0, "m_sourceStateNodeIdx", _a1) }
 unsafe extern "C" fn s1446(_a0: usize) -> usize { hit(1446); _a0 }
 unsafe extern "C" fn s1447(_a0: usize) -> usize { hit(1447); _a0 }
-unsafe extern "C" fn s1448(_a0: usize) -> usize { hit(1448); crate::trace::object(1448) }
-unsafe extern "C" fn s1449(_a0: usize, _a1: i32) { hit(1449);  }
-unsafe extern "C" fn s1450(_a0: usize, _a1: i32) { hit(1450);  }
-unsafe extern "C" fn s1451(_a0: usize) -> f32 { hit(1451); crate::state::get::<f32>(_a0, 272) }
-unsafe extern "C" fn s1452(_a0: usize, _a1: f32) { hit(1452); crate::state::set(_a0, 272, _a1) }
-unsafe extern "C" fn s1453(_a0: usize) -> f32 { hit(1453); crate::state::get::<f32>(_a0, 273) }
-unsafe extern "C" fn s1454(_a0: usize, _a1: f32) { hit(1454); crate::state::set(_a0, 273, _a1) }
-unsafe extern "C" fn s1455(_a0: usize) -> i16 { hit(1455); crate::state::get::<i16>(_a0, 274) }
-unsafe extern "C" fn s1456(_a0: usize, _a1: i16) { hit(1456); crate::state::set(_a0, 274, _a1) }
-unsafe extern "C" fn s1457(_a0: usize) -> i16 { hit(1457); crate::state::get::<i16>(_a0, 275) }
-unsafe extern "C" fn s1458(_a0: usize, _a1: i16) { hit(1458); crate::state::set(_a0, 275, _a1) }
-unsafe extern "C" fn s1459(_a0: usize) -> i16 { hit(1459); crate::state::get::<i16>(_a0, 276) }
-unsafe extern "C" fn s1460(_a0: usize, _a1: i16) { hit(1460); crate::state::set(_a0, 276, _a1) }
-unsafe extern "C" fn s1461(_a0: usize) -> i16 { hit(1461); crate::state::get::<i16>(_a0, 277) }
-unsafe extern "C" fn s1462(_a0: usize, _a1: i16) { hit(1462); crate::state::set(_a0, 277, _a1) }
-unsafe extern "C" fn s1463(_a0: usize) -> f32 { hit(1463); crate::state::get::<f32>(_a0, 278) }
-unsafe extern "C" fn s1464(_a0: usize, _a1: f32) { hit(1464); crate::state::set(_a0, 278, _a1) }
-unsafe extern "C" fn s1465(_a0: usize) -> i16 { hit(1465); crate::state::get::<i16>(_a0, 279) }
-unsafe extern "C" fn s1466(_a0: usize, _a1: i16) { hit(1466); crate::state::set(_a0, 279, _a1) }
-unsafe extern "C" fn s1467(_a0: usize) -> u32 { hit(1467); crate::state::get::<u32>(_a0, 280) }
-unsafe extern "C" fn s1468(_a0: usize, _a1: u32) { hit(1468); crate::state::set(_a0, 280, _a1) }
+unsafe extern "C" fn s1448(_a0: usize) -> usize { hit(1448); crate::anim2::builder::node(_a0, "CTransitionNode") }
+unsafe extern "C" fn s1449(_a0: usize, _a1: i32) { hit(1449); crate::anim2::builder::set(_a0, "m_blendWeightEasingOp", _a1) }
+unsafe extern "C" fn s1450(_a0: usize, _a1: i32) { hit(1450); crate::anim2::builder::set(_a0, "m_rootMotionBlend", _a1) }
+unsafe extern "C" fn s1451(_a0: usize) -> f32 { hit(1451); crate::anim2::builder::get::<f32>(_a0, "m_boneMaskBlendInTimePercentage") }
+unsafe extern "C" fn s1452(_a0: usize, _a1: f32) { hit(1452); crate::anim2::builder::set(_a0, "m_boneMaskBlendInTimePercentage", _a1) }
+unsafe extern "C" fn s1453(_a0: usize) -> f32 { hit(1453); crate::anim2::builder::get::<f32>(_a0, "m_duration") }
+unsafe extern "C" fn s1454(_a0: usize, _a1: f32) { hit(1454); crate::anim2::builder::set(_a0, "m_duration", _a1) }
+unsafe extern "C" fn s1455(_a0: usize) -> i16 { hit(1455); crate::anim2::builder::get::<i16>(_a0, "m_durationOverrideNodeIdx") }
+unsafe extern "C" fn s1456(_a0: usize, _a1: i16) { hit(1456); crate::anim2::builder::set(_a0, "m_durationOverrideNodeIdx", _a1) }
+unsafe extern "C" fn s1457(_a0: usize) -> i16 { hit(1457); crate::anim2::builder::get::<i16>(_a0, "m_startBoneMaskNodeIdx") }
+unsafe extern "C" fn s1458(_a0: usize, _a1: i16) { hit(1458); crate::anim2::builder::set(_a0, "m_startBoneMaskNodeIdx", _a1) }
+unsafe extern "C" fn s1459(_a0: usize) -> i16 { hit(1459); crate::anim2::builder::get::<i16>(_a0, "m_targetStateNodeIdx") }
+unsafe extern "C" fn s1460(_a0: usize, _a1: i16) { hit(1460); crate::anim2::builder::set(_a0, "m_targetStateNodeIdx", _a1) }
+unsafe extern "C" fn s1461(_a0: usize) -> i16 { hit(1461); crate::anim2::builder::get::<i16>(_a0, "m_targetSyncIDNodeIdx") }
+unsafe extern "C" fn s1462(_a0: usize, _a1: i16) { hit(1462); crate::anim2::builder::set(_a0, "m_targetSyncIDNodeIdx", _a1) }
+unsafe extern "C" fn s1463(_a0: usize) -> f32 { hit(1463); crate::anim2::builder::get::<f32>(_a0, "m_timeOffset") }
+unsafe extern "C" fn s1464(_a0: usize, _a1: f32) { hit(1464); crate::anim2::builder::set(_a0, "m_timeOffset", _a1) }
+unsafe extern "C" fn s1465(_a0: usize) -> i16 { hit(1465); crate::anim2::builder::get::<i16>(_a0, "m_timeOffsetOverrideNodeIdx") }
+unsafe extern "C" fn s1466(_a0: usize, _a1: i16) { hit(1466); crate::anim2::builder::set(_a0, "m_timeOffsetOverrideNodeIdx", _a1) }
+unsafe extern "C" fn s1467(_a0: usize) -> u32 { hit(1467); crate::anim2::builder::get::<u32>(_a0, "m_transitionOptions") }
+unsafe extern "C" fn s1468(_a0: usize, _a1: u32) { hit(1468); crate::anim2::builder::set(_a0, "m_transitionOptions", _a1) }
 unsafe extern "C" fn s1469(_a0: usize) -> usize { hit(1469); _a0 }
 unsafe extern "C" fn s1470(_a0: usize) -> usize { hit(1470); _a0 }
-unsafe extern "C" fn s1471(_a0: usize) -> usize { hit(1471); crate::trace::object(1471) }
-unsafe extern "C" fn s1472(_a0: usize, _a1: i32) { hit(1472);  }
-unsafe extern "C" fn s1473(_a0: usize, _a1: i32) { hit(1473);  }
-unsafe extern "C" fn s1474(_a0: usize, _a1: u32) { hit(1474);  }
-unsafe extern "C" fn s1475(_a0: usize) -> f32 { hit(1475); crate::state::get::<f32>(_a0, 281) }
-unsafe extern "C" fn s1476(_a0: usize, _a1: f32) { hit(1476); crate::state::set(_a0, 281, _a1) }
-unsafe extern "C" fn s1477(_a0: usize) -> f32 { hit(1477); crate::state::get::<f32>(_a0, 282) }
-unsafe extern "C" fn s1478(_a0: usize, _a1: f32) { hit(1478); crate::state::set(_a0, 282, _a1) }
-unsafe extern "C" fn s1479(_a0: usize) -> i16 { hit(1479); crate::state::get::<i16>(_a0, 283) }
-unsafe extern "C" fn s1480(_a0: usize, _a1: i16) { hit(1480); crate::state::set(_a0, 283, _a1) }
-unsafe extern "C" fn s1481(_a0: usize) -> f32 { hit(1481); crate::state::get::<f32>(_a0, 284) }
-unsafe extern "C" fn s1482(_a0: usize, _a1: f32) { hit(1482); crate::state::set(_a0, 284, _a1) }
-unsafe extern "C" fn s1483(_a0: usize) -> i16 { hit(1483); crate::state::get::<i16>(_a0, 285) }
-unsafe extern "C" fn s1484(_a0: usize, _a1: i16) { hit(1484); crate::state::set(_a0, 285, _a1) }
-unsafe extern "C" fn s1485(_a0: usize) -> i16 { hit(1485); crate::state::get::<i16>(_a0, 286) }
-unsafe extern "C" fn s1486(_a0: usize, _a1: i16) { hit(1486); crate::state::set(_a0, 286, _a1) }
-unsafe extern "C" fn s1487(_a0: usize) -> i16 { hit(1487); crate::state::get::<i16>(_a0, 287) }
-unsafe extern "C" fn s1488(_a0: usize, _a1: i16) { hit(1488); crate::state::set(_a0, 287, _a1) }
-unsafe extern "C" fn s1489(_a0: usize) -> i32 { hit(1489); crate::state::get::<i32>(_a0, 288) }
-unsafe extern "C" fn s1490(_a0: usize, _a1: i32) { hit(1490); crate::state::set(_a0, 288, _a1) }
-unsafe extern "C" fn s1491(_a0: usize) -> i16 { hit(1491); crate::state::get::<i16>(_a0, 289) }
-unsafe extern "C" fn s1492(_a0: usize, _a1: i16) { hit(1492); crate::state::set(_a0, 289, _a1) }
+unsafe extern "C" fn s1471(_a0: usize) -> usize { hit(1471); crate::anim2::builder::node(_a0, "CTwoBoneIKNode") }
+unsafe extern "C" fn s1472(_a0: usize, _a1: i32) { hit(1472); crate::anim2::builder::set(_a0, "m_blendMode", _a1) }
+unsafe extern "C" fn s1473(_a0: usize, _a1: i32) { hit(1473); crate::anim2::builder::set(_a0, "m_swivelMode", _a1) }
+unsafe extern "C" fn s1474(_a0: usize, _a1: u32) { hit(1474); crate::anim2::builder::set_id(_a0, "m_effectorBoneID", _a1) }
+unsafe extern "C" fn s1475(_a0: usize) -> f32 { hit(1475); crate::anim2::builder::get::<f32>(_a0, "m_blendTime") }
+unsafe extern "C" fn s1476(_a0: usize, _a1: f32) { hit(1476); crate::anim2::builder::set(_a0, "m_blendTime", _a1) }
+unsafe extern "C" fn s1477(_a0: usize) -> f32 { hit(1477); crate::anim2::builder::get::<f32>(_a0, "m_chainRotationWeight") }
+unsafe extern "C" fn s1478(_a0: usize, _a1: f32) { hit(1478); crate::anim2::builder::set(_a0, "m_chainRotationWeight", _a1) }
+unsafe extern "C" fn s1479(_a0: usize) -> i16 { hit(1479); crate::anim2::builder::get::<i16>(_a0, "m_poleTargetNodeIdx") }
+unsafe extern "C" fn s1480(_a0: usize, _a1: i16) { hit(1480); crate::anim2::builder::set(_a0, "m_poleTargetNodeIdx", _a1) }
+unsafe extern "C" fn s1481(_a0: usize) -> f32 { hit(1481); crate::anim2::builder::get::<f32>(_a0, "m_swivelOffset") }
+unsafe extern "C" fn s1482(_a0: usize, _a1: f32) { hit(1482); crate::anim2::builder::set(_a0, "m_swivelOffset", _a1) }
+unsafe extern "C" fn s1483(_a0: usize) -> i16 { hit(1483); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1484(_a0: usize, _a1: i16) { hit(1484); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1485(_a0: usize) -> i16 { hit(1485); crate::anim2::builder::get::<i16>(_a0, "m_effectorTargetNodeIdx") }
+unsafe extern "C" fn s1486(_a0: usize, _a1: i16) { hit(1486); crate::anim2::builder::set(_a0, "m_effectorTargetNodeIdx", _a1) }
+unsafe extern "C" fn s1487(_a0: usize) -> i16 { hit(1487); crate::anim2::builder::get::<i16>(_a0, "m_enableNodeIdx") }
+unsafe extern "C" fn s1488(_a0: usize, _a1: i16) { hit(1488); crate::anim2::builder::set(_a0, "m_enableNodeIdx", _a1) }
+unsafe extern "C" fn s1489(_a0: usize) -> i32 { hit(1489); crate::anim2::builder::get::<i32>(_a0, "m_isTargetInWorldSpace") }
+unsafe extern "C" fn s1490(_a0: usize, _a1: i32) { hit(1490); crate::anim2::builder::set(_a0, "m_isTargetInWorldSpace", _a1) }
+unsafe extern "C" fn s1491(_a0: usize) -> i16 { hit(1491); crate::anim2::builder::get::<i16>(_a0, "m_weightNodeIdx") }
+unsafe extern "C" fn s1492(_a0: usize, _a1: i16) { hit(1492); crate::anim2::builder::set(_a0, "m_weightNodeIdx", _a1) }
 unsafe extern "C" fn s1493() -> usize { hit(1493); crate::trace::object(1493) }
 unsafe extern "C" fn s1494(_a0: usize) { hit(1494);  }
 unsafe extern "C" fn s1495(_a0: usize) -> usize { hit(1495); crate::trace::object(1495) }
 unsafe extern "C" fn s1496(_a0: usize) -> i32 { hit(1496); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1497(_a0: usize, _a1: usize) { hit(1497);  }
-unsafe extern "C" fn s1498(_a0: usize) -> usize { hit(1498); crate::trace::object(1498) }
-unsafe extern "C" fn s1499(_a0: usize) -> usize { hit(1499); crate::trace::object(1499) }
-unsafe extern "C" fn s1500(_a0: usize) -> usize { hit(1500); crate::trace::object(1500) }
-unsafe extern "C" fn s1501(_a0: usize) -> usize { hit(1501); crate::trace::object(1501) }
-unsafe extern "C" fn s1502(_a0: usize) -> usize { hit(1502); crate::trace::object(1502) }
-unsafe extern "C" fn s1503(_a0: usize) -> usize { hit(1503); crate::trace::object(1503) }
+unsafe extern "C" fn s1498(_a0: usize) -> usize { hit(1498); crate::anim2::builder::add_part(_a0) }
+unsafe extern "C" fn s1499(_a0: usize) -> usize { hit(1499); crate::anim2::builder::add_part(_a0) }
+unsafe extern "C" fn s1500(_a0: usize) -> usize { hit(1500); crate::anim2::builder::add_part(_a0) }
+unsafe extern "C" fn s1501(_a0: usize) -> usize { hit(1501); crate::anim2::builder::add_part(_a0) }
+unsafe extern "C" fn s1502(_a0: usize) -> usize { hit(1502); crate::anim2::builder::add_part(_a0) }
+unsafe extern "C" fn s1503(_a0: usize) -> usize { hit(1503); crate::anim2::builder::add_part(_a0) }
 unsafe extern "C" fn s1504(_a0: usize) { hit(1504); unsafe { crate::impls::CtlVctrCtlStrng_DeleteThis(_a0) } }
 unsafe extern "C" fn s1505(_a0: i32, _a1: i32) -> usize { hit(1505); unsafe { crate::impls::CtlVctrCtlStrng_Create(_a0, _a1) } }
 unsafe extern "C" fn s1506(_a0: usize) -> i32 { hit(1506); unsafe { crate::impls::CtlVctrCtlStrng_Count(_a0) } }
 unsafe extern "C" fn s1507(_a0: usize, _a1: i32) { hit(1507); unsafe { crate::impls::CtlVctrCtlStrng_SetCount(_a0, _a1) } }
 unsafe extern "C" fn s1508(_a0: usize, _a1: i32) -> S_Sandbox_InteropData { hit(1508); crate::trace::text(unsafe { crate::impls::CtlVctrCtlStrng_Element(_a0, _a1) }) }
-unsafe extern "C" fn s1509(_a0: usize) -> usize { hit(1509); crate::trace::object(1509) }
+unsafe extern "C" fn s1509(_a0: usize) -> usize { hit(1509); crate::anim2::builder::add_part(_a0) }
 unsafe extern "C" fn s1510(_a0: usize) { hit(1510);  }
 unsafe extern "C" fn s1511(_a0: i32, _a1: i32) -> usize { hit(1511); crate::trace::object(1511) }
 unsafe extern "C" fn s1512(_a0: usize) -> i32 { hit(1512); unsafe { core::mem::zeroed() } }
@@ -2904,8 +2632,8 @@ unsafe extern "C" fn s1515(_a0: i32, _a1: i32) -> usize { hit(1515); unsafe { cr
 unsafe extern "C" fn s1516(_a0: usize) -> i32 { hit(1516); unsafe { crate::impls::CtlVctrPhyscsTrc_Result_Count(_a0) } }
 unsafe extern "C" fn s1517(_a0: usize, _a1: i32) -> S_PhysicsTrace_Result { hit(1517); unsafe { crate::impls::CtlVctrPhyscsTrc_Result_Element(_a0, _a1) } }
 unsafe extern "C" fn s1518(_a0: usize) { hit(1518); unsafe { crate::impls::CtlVctrPhyscsTrc_Result_RemoveAll(_a0) } }
-unsafe extern "C" fn s1519(_a0: usize, _a1: u32) { hit(1519);  }
-unsafe extern "C" fn s1520(_a0: usize, _a1: usize) { hit(1520);  }
+unsafe extern "C" fn s1519(_a0: usize, _a1: u32) { hit(1519); crate::anim2::builder::push_id(_a0, _a1) }
+unsafe extern "C" fn s1520(_a0: usize, _a1: usize) { hit(1520); unsafe { crate::anim2::builder::push_from::<S_Vector2>(_a0, _a1) } }
 unsafe extern "C" fn s1521(_a0: usize) { hit(1521); unsafe { crate::impls::CtlVctrVctr_DeleteThis(_a0) } }
 unsafe extern "C" fn s1522(_a0: i32, _a1: i32) -> usize { hit(1522); unsafe { crate::impls::CtlVctrVctr_Create(_a0, _a1) } }
 unsafe extern "C" fn s1523(_a0: usize) -> i32 { hit(1523); unsafe { crate::impls::CtlVctrVctr_Count(_a0) } }
@@ -2917,52 +2645,52 @@ unsafe extern "C" fn s1528(_a0: i32, _a1: i32) -> usize { hit(1528); crate::trac
 unsafe extern "C" fn s1529(_a0: usize) -> i32 { hit(1529); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1530(_a0: usize, _a1: i32) { hit(1530);  }
 unsafe extern "C" fn s1531(_a0: usize, _a1: i32) -> f32 { hit(1531); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s1532(_a0: usize, _a1: f32) { hit(1532);  }
-unsafe extern "C" fn s1533(_a0: usize, _a1: i32) { hit(1533);  }
+unsafe extern "C" fn s1532(_a0: usize, _a1: f32) { hit(1532); unsafe { crate::impls::CtlVctrflt_Add(_a0, _a1) } }
+unsafe extern "C" fn s1533(_a0: usize, _a1: i32) { hit(1533); crate::anim2::builder::push(_a0, _a1) }
 unsafe extern "C" fn s1534(_a0: usize) { hit(1534); unsafe { crate::impls::CtlVctrnt32_DeleteThis(_a0) } }
 unsafe extern "C" fn s1535(_a0: i32, _a1: i32) -> usize { hit(1535); unsafe { crate::impls::CtlVctrnt32_Create(_a0, _a1) } }
 unsafe extern "C" fn s1536(_a0: usize) -> i32 { hit(1536); unsafe { crate::impls::CtlVctrnt32_Count(_a0) } }
 unsafe extern "C" fn s1537(_a0: usize, _a1: i32) { hit(1537); unsafe { crate::impls::CtlVctrnt32_SetCount(_a0, _a1) } }
 unsafe extern "C" fn s1538(_a0: usize, _a1: i32) -> u32 { hit(1538); unsafe { crate::impls::CtlVctrnt32_Element(_a0, _a1) } }
 unsafe extern "C" fn s1539(_a0: usize) -> usize { hit(1539); crate::trace::object(1539) }
-unsafe extern "C" fn s1540(_a0: usize, _a1: i32) { hit(1540);  }
+unsafe extern "C" fn s1540(_a0: usize, _a1: i32) { hit(1540); crate::anim2::builder::push(_a0, _a1) }
 unsafe extern "C" fn s1541(_a0: usize) -> usize { hit(1541); _a0 }
 unsafe extern "C" fn s1542(_a0: usize) -> usize { hit(1542); _a0 }
-unsafe extern "C" fn s1543(_a0: usize) -> usize { hit(1543); crate::trace::object(1543) }
-unsafe extern "C" fn s1544(_a0: usize) -> i16 { hit(1544); crate::state::get::<i16>(_a0, 290) }
-unsafe extern "C" fn s1545(_a0: usize, _a1: i16) { hit(1545); crate::state::set(_a0, 290, _a1) }
-unsafe extern "C" fn s1546(_a0: usize) -> i16 { hit(1546); crate::state::get::<i16>(_a0, 291) }
-unsafe extern "C" fn s1547(_a0: usize, _a1: i16) { hit(1547); crate::state::set(_a0, 291, _a1) }
-unsafe extern "C" fn s1548(_a0: usize) -> i16 { hit(1548); crate::state::get::<i16>(_a0, 292) }
-unsafe extern "C" fn s1549(_a0: usize, _a1: i16) { hit(1549); crate::state::set(_a0, 292, _a1) }
-unsafe extern "C" fn s1550(_a0: usize) -> i16 { hit(1550); crate::state::get::<i16>(_a0, 293) }
-unsafe extern "C" fn s1551(_a0: usize, _a1: i16) { hit(1551); crate::state::set(_a0, 293, _a1) }
+unsafe extern "C" fn s1543(_a0: usize) -> usize { hit(1543); crate::anim2::builder::node(_a0, "CVectorCreateNode") }
+unsafe extern "C" fn s1544(_a0: usize) -> i16 { hit(1544); crate::anim2::builder::get::<i16>(_a0, "m_inputValueXNodeIdx") }
+unsafe extern "C" fn s1545(_a0: usize, _a1: i16) { hit(1545); crate::anim2::builder::set(_a0, "m_inputValueXNodeIdx", _a1) }
+unsafe extern "C" fn s1546(_a0: usize) -> i16 { hit(1546); crate::anim2::builder::get::<i16>(_a0, "m_inputValueYNodeIdx") }
+unsafe extern "C" fn s1547(_a0: usize, _a1: i16) { hit(1547); crate::anim2::builder::set(_a0, "m_inputValueYNodeIdx", _a1) }
+unsafe extern "C" fn s1548(_a0: usize) -> i16 { hit(1548); crate::anim2::builder::get::<i16>(_a0, "m_inputValueZNodeIdx") }
+unsafe extern "C" fn s1549(_a0: usize, _a1: i16) { hit(1549); crate::anim2::builder::set(_a0, "m_inputValueZNodeIdx", _a1) }
+unsafe extern "C" fn s1550(_a0: usize) -> i16 { hit(1550); crate::anim2::builder::get::<i16>(_a0, "m_inputVectorValueNodeIdx") }
+unsafe extern "C" fn s1551(_a0: usize, _a1: i16) { hit(1551); crate::anim2::builder::set(_a0, "m_inputVectorValueNodeIdx", _a1) }
 unsafe extern "C" fn s1552(_a0: usize) -> usize { hit(1552); _a0 }
 unsafe extern "C" fn s1553(_a0: usize) -> usize { hit(1553); _a0 }
-unsafe extern "C" fn s1554(_a0: usize) -> usize { hit(1554); crate::trace::object(1554) }
-unsafe extern "C" fn s1555(_a0: usize, _a1: i32) { hit(1555);  }
-unsafe extern "C" fn s1556(_a0: usize) -> i16 { hit(1556); crate::state::get::<i16>(_a0, 294) }
-unsafe extern "C" fn s1557(_a0: usize, _a1: i16) { hit(1557); crate::state::set(_a0, 294, _a1) }
+unsafe extern "C" fn s1554(_a0: usize) -> usize { hit(1554); crate::anim2::builder::node(_a0, "CVectorInfoNode") }
+unsafe extern "C" fn s1555(_a0: usize, _a1: i32) { hit(1555); crate::anim2::builder::set(_a0, "m_desiredInfo", _a1) }
+unsafe extern "C" fn s1556(_a0: usize) -> i16 { hit(1556); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1557(_a0: usize, _a1: i16) { hit(1557); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s1558(_a0: usize) -> usize { hit(1558); _a0 }
 unsafe extern "C" fn s1559(_a0: usize) -> usize { hit(1559); _a0 }
-unsafe extern "C" fn s1560(_a0: usize) -> usize { hit(1560); crate::trace::object(1560) }
-unsafe extern "C" fn s1561(_a0: usize) -> i16 { hit(1561); crate::state::get::<i16>(_a0, 295) }
-unsafe extern "C" fn s1562(_a0: usize, _a1: i16) { hit(1562); crate::state::set(_a0, 295, _a1) }
+unsafe extern "C" fn s1560(_a0: usize) -> usize { hit(1560); crate::anim2::builder::node(_a0, "CVectorNegateNode") }
+unsafe extern "C" fn s1561(_a0: usize) -> i16 { hit(1561); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1562(_a0: usize, _a1: i16) { hit(1562); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s1563(_a0: usize) -> usize { hit(1563); _a0 }
 unsafe extern "C" fn s1564(_a0: usize) -> usize { hit(1564); _a0 }
-unsafe extern "C" fn s1565(_a0: usize) -> usize { hit(1565); crate::trace::object(1565) }
-unsafe extern "C" fn s1566(_a0: usize) -> i16 { hit(1566); crate::state::get::<i16>(_a0, 296) }
-unsafe extern "C" fn s1567(_a0: usize, _a1: i16) { hit(1567); crate::state::set(_a0, 296, _a1) }
-unsafe extern "C" fn s1568(_a0: usize) -> f32 { hit(1568); crate::state::get::<f32>(_a0, 297) }
-unsafe extern "C" fn s1569(_a0: usize, _a1: f32) { hit(1569); crate::state::set(_a0, 297, _a1) }
-unsafe extern "C" fn s1570(_a0: usize) -> i16 { hit(1570); crate::state::get::<i16>(_a0, 298) }
-unsafe extern "C" fn s1571(_a0: usize, _a1: i16) { hit(1571); crate::state::set(_a0, 298, _a1) }
+unsafe extern "C" fn s1565(_a0: usize) -> usize { hit(1565); crate::anim2::builder::node(_a0, "CVelocityBasedSpeedScaleNode") }
+unsafe extern "C" fn s1566(_a0: usize) -> i16 { hit(1566); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1567(_a0: usize, _a1: i16) { hit(1567); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
+unsafe extern "C" fn s1568(_a0: usize) -> f32 { hit(1568); crate::anim2::builder::get::<f32>(_a0, "m_defaultInputValue") }
+unsafe extern "C" fn s1569(_a0: usize, _a1: f32) { hit(1569); crate::anim2::builder::set(_a0, "m_defaultInputValue", _a1) }
+unsafe extern "C" fn s1570(_a0: usize) -> i16 { hit(1570); crate::anim2::builder::get::<i16>(_a0, "m_inputValueNodeIdx") }
+unsafe extern "C" fn s1571(_a0: usize, _a1: i16) { hit(1571); crate::anim2::builder::set(_a0, "m_inputValueNodeIdx", _a1) }
 unsafe extern "C" fn s1572(_a0: usize) -> usize { hit(1572); _a0 }
 unsafe extern "C" fn s1573(_a0: usize) -> usize { hit(1573); _a0 }
-unsafe extern "C" fn s1574(_a0: usize) -> usize { hit(1574); crate::trace::object(1574) }
-unsafe extern "C" fn s1575(_a0: usize) -> usize { hit(1575); crate::trace::object(1575) }
-unsafe extern "C" fn s1576(_a0: usize) -> i16 { hit(1576); crate::state::get::<i16>(_a0, 299) }
-unsafe extern "C" fn s1577(_a0: usize, _a1: i16) { hit(1577); crate::state::set(_a0, 299, _a1) }
+unsafe extern "C" fn s1574(_a0: usize) -> usize { hit(1574); crate::anim2::builder::node(_a0, "CVelocityBlendNode") }
+unsafe extern "C" fn s1575(_a0: usize) -> usize { hit(1575); crate::anim2::builder::part(_a0, "m_sourceNodeIndices") }
+unsafe extern "C" fn s1576(_a0: usize) -> i16 { hit(1576); crate::anim2::builder::get::<i16>(_a0, "m_parameterValueNodeIdx") }
+unsafe extern "C" fn s1577(_a0: usize, _a1: i16) { hit(1577); crate::anim2::builder::set(_a0, "m_parameterValueNodeIdx", _a1) }
 unsafe extern "C" fn s1578(_a0: u32) -> usize { hit(1578); crate::trace::object(1578) }
 unsafe extern "C" fn s1579(_a0: usize) { hit(1579);  }
 unsafe extern "C" fn s1580(_a0: usize, _a1: usize, _a2: usize, _a3: i32) -> i32 { hit(1580); unsafe { core::mem::zeroed() } }
@@ -2970,8 +2698,8 @@ unsafe extern "C" fn s1581(_a0: usize) { hit(1581);  }
 unsafe extern "C" fn s1582(_a0: usize) { hit(1582);  }
 unsafe extern "C" fn s1583(_a0: usize) { hit(1583);  }
 unsafe extern "C" fn s1584(_a0: usize, _a1: f64) { hit(1584);  }
-unsafe extern "C" fn s1585(_a0: usize) -> i32 { hit(1585); crate::state::get::<i32>(_a0, 300) }
-unsafe extern "C" fn s1586(_a0: usize, _a1: i32) { hit(1586); crate::state::set(_a0, 300, _a1) }
+unsafe extern "C" fn s1585(_a0: usize) -> i32 { hit(1585); crate::state::get::<i32>(_a0, 40) }
+unsafe extern "C" fn s1586(_a0: usize, _a1: i32) { hit(1586); crate::state::set(_a0, 40, _a1) }
 unsafe extern "C" fn s1587(_a0: usize) -> f32 { hit(1587); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1588(_a0: usize) -> f32 { hit(1588); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1589(_a0: usize) -> i32 { hit(1589); unsafe { core::mem::zeroed() } }
@@ -3000,37 +2728,37 @@ unsafe extern "C" fn s1611(_a0: usize, _a1: usize) { hit(1611);  }
 unsafe extern "C" fn s1612(_a0: usize, _a1: usize, _a2: i32, _a3: i32, _a4: i32, _a5: i32, _a6: i32, _a7: i32, _a8: usize, _a9: usize, _a10: i32, _a11: usize, _a12: i32) -> i32 { hit(1612); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1613(_a0: usize) -> usize { hit(1613); _a0 }
 unsafe extern "C" fn s1614(_a0: usize) -> usize { hit(1614); _a0 }
-unsafe extern "C" fn s1615(_a0: usize) -> usize { hit(1615); crate::trace::object(1615) }
-unsafe extern "C" fn s1616(_a0: usize) -> i16 { hit(1616); crate::state::get::<i16>(_a0, 301) }
-unsafe extern "C" fn s1617(_a0: usize, _a1: i16) { hit(1617); crate::state::set(_a0, 301, _a1) }
+unsafe extern "C" fn s1615(_a0: usize) -> usize { hit(1615); crate::anim2::builder::node(_a0, "CVirtualParameterBoneMaskNode") }
+unsafe extern "C" fn s1616(_a0: usize) -> i16 { hit(1616); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1617(_a0: usize, _a1: i16) { hit(1617); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1618(_a0: usize) -> usize { hit(1618); _a0 }
 unsafe extern "C" fn s1619(_a0: usize) -> usize { hit(1619); _a0 }
-unsafe extern "C" fn s1620(_a0: usize) -> usize { hit(1620); crate::trace::object(1620) }
-unsafe extern "C" fn s1621(_a0: usize) -> i16 { hit(1621); crate::state::get::<i16>(_a0, 302) }
-unsafe extern "C" fn s1622(_a0: usize, _a1: i16) { hit(1622); crate::state::set(_a0, 302, _a1) }
+unsafe extern "C" fn s1620(_a0: usize) -> usize { hit(1620); crate::anim2::builder::node(_a0, "CVirtualParameterBoolNode") }
+unsafe extern "C" fn s1621(_a0: usize) -> i16 { hit(1621); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1622(_a0: usize, _a1: i16) { hit(1622); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1623(_a0: usize) -> usize { hit(1623); _a0 }
 unsafe extern "C" fn s1624(_a0: usize) -> usize { hit(1624); _a0 }
-unsafe extern "C" fn s1625(_a0: usize) -> usize { hit(1625); crate::trace::object(1625) }
-unsafe extern "C" fn s1626(_a0: usize) -> i16 { hit(1626); crate::state::get::<i16>(_a0, 303) }
-unsafe extern "C" fn s1627(_a0: usize, _a1: i16) { hit(1627); crate::state::set(_a0, 303, _a1) }
+unsafe extern "C" fn s1625(_a0: usize) -> usize { hit(1625); crate::anim2::builder::node(_a0, "CVirtualParameterFloatNode") }
+unsafe extern "C" fn s1626(_a0: usize) -> i16 { hit(1626); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1627(_a0: usize, _a1: i16) { hit(1627); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1628(_a0: usize) -> usize { hit(1628); _a0 }
 unsafe extern "C" fn s1629(_a0: usize) -> usize { hit(1629); _a0 }
-unsafe extern "C" fn s1630(_a0: usize) -> usize { hit(1630); crate::trace::object(1630) }
-unsafe extern "C" fn s1631(_a0: usize) -> i16 { hit(1631); crate::state::get::<i16>(_a0, 304) }
-unsafe extern "C" fn s1632(_a0: usize, _a1: i16) { hit(1632); crate::state::set(_a0, 304, _a1) }
+unsafe extern "C" fn s1630(_a0: usize) -> usize { hit(1630); crate::anim2::builder::node(_a0, "CVirtualParameterIDNode") }
+unsafe extern "C" fn s1631(_a0: usize) -> i16 { hit(1631); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1632(_a0: usize, _a1: i16) { hit(1632); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1633(_a0: usize) -> usize { hit(1633); _a0 }
 unsafe extern "C" fn s1634(_a0: usize) -> usize { hit(1634); _a0 }
-unsafe extern "C" fn s1635(_a0: usize) -> usize { hit(1635); crate::trace::object(1635) }
-unsafe extern "C" fn s1636(_a0: usize) -> i16 { hit(1636); crate::state::get::<i16>(_a0, 305) }
-unsafe extern "C" fn s1637(_a0: usize, _a1: i16) { hit(1637); crate::state::set(_a0, 305, _a1) }
+unsafe extern "C" fn s1635(_a0: usize) -> usize { hit(1635); crate::anim2::builder::node(_a0, "CVirtualParameterTargetNode") }
+unsafe extern "C" fn s1636(_a0: usize) -> i16 { hit(1636); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1637(_a0: usize, _a1: i16) { hit(1637); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1638(_a0: usize) -> usize { hit(1638); _a0 }
 unsafe extern "C" fn s1639(_a0: usize) -> usize { hit(1639); _a0 }
-unsafe extern "C" fn s1640(_a0: usize) -> usize { hit(1640); crate::trace::object(1640) }
-unsafe extern "C" fn s1641(_a0: usize) -> i16 { hit(1641); crate::state::get::<i16>(_a0, 306) }
-unsafe extern "C" fn s1642(_a0: usize, _a1: i16) { hit(1642); crate::state::set(_a0, 306, _a1) }
+unsafe extern "C" fn s1640(_a0: usize) -> usize { hit(1640); crate::anim2::builder::node(_a0, "CVirtualParameterVectorNode") }
+unsafe extern "C" fn s1641(_a0: usize) -> i16 { hit(1641); crate::anim2::builder::get::<i16>(_a0, "m_childNodeIdx") }
+unsafe extern "C" fn s1642(_a0: usize, _a1: i16) { hit(1642); crate::anim2::builder::set(_a0, "m_childNodeIdx", _a1) }
 unsafe extern "C" fn s1643(_a0: usize) -> usize { hit(1643); _a0 }
 unsafe extern "C" fn s1644(_a0: usize) -> usize { hit(1644); _a0 }
-unsafe extern "C" fn s1645(_a0: usize) -> usize { hit(1645); crate::trace::object(1645) }
+unsafe extern "C" fn s1645(_a0: usize) -> usize { hit(1645); crate::anim2::builder::node(_a0, "CZeroPoseNode") }
 unsafe extern "C" fn s1646(_a0: usize) -> S_Sandbox_InteropData { hit(1646); crate::trace::text(0) }
 unsafe extern "C" fn s1647(_a0: usize) -> S_Sandbox_InteropData { hit(1647); crate::trace::text(0) }
 unsafe extern "C" fn s1648(_a0: usize) -> i64 { hit(1648); unsafe { core::mem::zeroed() } }
@@ -3052,7 +2780,7 @@ unsafe extern "C" fn s1663(_a0: usize) -> i64 { hit(1663); unsafe { core::mem::z
 unsafe extern "C" fn s1664(_a0: i32, _a1: i32, _a2: usize, _a3: usize) -> usize { hit(1664); crate::trace::object(1664) }
 unsafe extern "C" fn s1665(_a0: usize) { hit(1665);  }
 unsafe extern "C" fn s1666(_a0: usize, _a1: usize, _a2: usize, _a3: i32) { hit(1666);  }
-unsafe extern "C" fn s1667(_a0: usize) -> usize { hit(1667); crate::trace::object(1667) }
+unsafe extern "C" fn s1667(_a0: usize) -> usize { hit(1667); unsafe { crate::impls::EngineGlue_JsonToKeyValues3(_a0) } }
 unsafe extern "C" fn s1668(_a0: usize) -> S_Sandbox_InteropData { hit(1668); crate::trace::text(0) }
 unsafe extern "C" fn s1669(_a0: usize) -> S_Sandbox_InteropData { hit(1669); crate::trace::text(unsafe { crate::impls::EngineGlue_KeyValues3ToJson(_a0) }) }
 unsafe extern "C" fn s1670(_a0: usize) -> usize { hit(1670); unsafe { crate::impls::EngineGlue_LoadKeyValues3(_a0) } }
@@ -3115,24 +2843,24 @@ unsafe extern "C" fn s1726(_a0: usize) -> i32 { hit(1726); unsafe { core::mem::z
 unsafe extern "C" fn s1727(_a0: usize) -> i32 { hit(1727); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1728(_a0: usize, _a1: i32, _a2: i32, _a3: i32) { hit(1728);  }
 unsafe extern "C" fn s1729(_a0: usize, _a1: usize, _a2: i32, _a3: i64, _a4: i32, _a5: i32, _a6: u32) -> i32 { hit(1729); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s1730(_a0: usize) -> usize { hit(1730); crate::trace::object(1730) }
-unsafe extern "C" fn s1731(_a0: usize) -> f32 { hit(1731); crate::state::get::<f32>(_a0, 307) }
-unsafe extern "C" fn s1732(_a0: usize, _a1: f32) { hit(1732); crate::state::set(_a0, 307, _a1) }
-unsafe extern "C" fn s1733(_a0: usize) -> f32 { hit(1733); crate::state::get::<f32>(_a0, 308) }
-unsafe extern "C" fn s1734(_a0: usize, _a1: f32) { hit(1734); crate::state::set(_a0, 308, _a1) }
-unsafe extern "C" fn s1735(_a0: usize) -> f32 { hit(1735); crate::state::get::<f32>(_a0, 309) }
-unsafe extern "C" fn s1736(_a0: usize, _a1: f32) { hit(1736); crate::state::set(_a0, 309, _a1) }
-unsafe extern "C" fn s1737(_a0: usize) -> f32 { hit(1737); crate::state::get::<f32>(_a0, 310) }
-unsafe extern "C" fn s1738(_a0: usize, _a1: f32) { hit(1738); crate::state::set(_a0, 310, _a1) }
-unsafe extern "C" fn s1739(_a0: usize) -> f32 { hit(1739); crate::state::get::<f32>(_a0, 311) }
-unsafe extern "C" fn s1740(_a0: usize, _a1: f32) { hit(1740); crate::state::set(_a0, 311, _a1) }
-unsafe extern "C" fn s1741(_a0: usize) -> f32 { hit(1741); crate::state::get::<f32>(_a0, 312) }
-unsafe extern "C" fn s1742(_a0: usize, _a1: f32) { hit(1742); crate::state::set(_a0, 312, _a1) }
+unsafe extern "C" fn s1730(_a0: usize) -> usize { hit(1730); crate::anim2::builder::part(_a0, "m_points") }
+unsafe extern "C" fn s1731(_a0: usize) -> f32 { hit(1731); crate::anim2::builder::get::<f32>(_a0, "m_inTangent") }
+unsafe extern "C" fn s1732(_a0: usize, _a1: f32) { hit(1732); crate::anim2::builder::set(_a0, "m_inTangent", _a1) }
+unsafe extern "C" fn s1733(_a0: usize) -> f32 { hit(1733); crate::anim2::builder::get::<f32>(_a0, "m_outTangent") }
+unsafe extern "C" fn s1734(_a0: usize, _a1: f32) { hit(1734); crate::anim2::builder::set(_a0, "m_outTangent", _a1) }
+unsafe extern "C" fn s1735(_a0: usize) -> f32 { hit(1735); crate::anim2::builder::get::<f32>(_a0, "m_parameter") }
+unsafe extern "C" fn s1736(_a0: usize, _a1: f32) { hit(1736); crate::anim2::builder::set(_a0, "m_parameter", _a1) }
+unsafe extern "C" fn s1737(_a0: usize) -> f32 { hit(1737); crate::anim2::builder::get::<f32>(_a0, "m_value") }
+unsafe extern "C" fn s1738(_a0: usize, _a1: f32) { hit(1738); crate::anim2::builder::set(_a0, "m_value", _a1) }
+unsafe extern "C" fn s1739(_a0: usize) -> f32 { hit(1739); crate::anim2::builder::get::<f32>(_a0, "m_begin") }
+unsafe extern "C" fn s1740(_a0: usize, _a1: f32) { hit(1740); crate::anim2::builder::set(_a0, "m_begin", _a1) }
+unsafe extern "C" fn s1741(_a0: usize) -> f32 { hit(1741); crate::anim2::builder::get::<f32>(_a0, "m_end") }
+unsafe extern "C" fn s1742(_a0: usize, _a1: f32) { hit(1742); crate::anim2::builder::set(_a0, "m_end", _a1) }
 unsafe extern "C" fn s1743(_a0: usize) -> usize { hit(1743); crate::trace::object(1743) }
 unsafe extern "C" fn s1744(_a0: usize, _a1: usize) { hit(1744);  }
 unsafe extern "C" fn s1745(_a0: usize) { hit(1745);  }
 unsafe extern "C" fn s1746(_a0: usize, _a1: usize) { hit(1746);  }
-unsafe extern "C" fn s1747(_a0: usize) -> i32 { hit(1747); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s1747(_a0: usize) -> i32 { hit(1747); unsafe { crate::impls::Glue_Resources_IsAnonymousResource(_a0) } }
 unsafe extern "C" fn s1748(_a0: usize, _a1: S_System_Guid) -> usize { hit(1748); unsafe { crate::impls::Glue_Resources_GetMaterial(_a0, _a1) } }
 unsafe extern "C" fn s1749(_a0: usize, _a1: S_System_Guid, _a2: usize, _a3: usize) -> S_Sandbox_InteropData { hit(1749); crate::trace::text(0) }
 unsafe extern "C" fn s1750(_a0: usize, _a1: usize, _a2: usize, _a3: usize, _a4: usize) -> S_Sandbox_InteropData { hit(1750); crate::trace::text(0) }
@@ -3148,11 +2876,11 @@ unsafe extern "C" fn s1759(_a0: usize) -> S_Sandbox_InteropData { hit(1759); cra
 unsafe extern "C" fn s1760(_a0: usize) -> i32 { hit(1760); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1761(_a0: usize, _a1: S_System_Guid) -> usize { hit(1761); unsafe { crate::impls::Glue_Resources_GetPhysics(_a0, _a1) } }
 unsafe extern "C" fn s1762(_a0: usize, _a1: S_System_Guid) -> usize { hit(1762); unsafe { crate::impls::Glue_Resources_GetAnimationGraph(_a0, _a1) } }
-unsafe extern "C" fn s1763(_a0: usize, _a1: S_System_Guid) -> usize { hit(1763); crate::trace::object(1763) }
-unsafe extern "C" fn s1764(_a0: usize, _a1: S_Sandbox_InteropData) -> usize { hit(1764); crate::trace::object(1764) }
-unsafe extern "C" fn s1765(_a0: usize, _a1: usize, _a2: i32) -> usize { hit(1765); crate::trace::object(1765) }
-unsafe extern "C" fn s1766(_a0: usize, _a1: S_System_Guid) -> usize { hit(1766); crate::trace::object(1766) }
-unsafe extern "C" fn s1767(_a0: usize, _a1: S_System_Guid) -> usize { hit(1767); crate::trace::object(1767) }
+unsafe extern "C" fn s1763(_a0: usize, _a1: S_System_Guid) -> usize { hit(1763); unsafe { crate::impls::Glue_Resources_GetAnimGraph2(_a0, _a1) } }
+unsafe extern "C" fn s1764(_a0: usize, _a1: S_Sandbox_InteropData) -> usize { hit(1764); unsafe { crate::impls::Glue_Resources_CreateCompiledAnimGraph2(_a0, _a1) } }
+unsafe extern "C" fn s1765(_a0: usize, _a1: usize, _a2: i32) -> usize { hit(1765); unsafe { crate::impls::Glue_Resources_CreateBuiltAnimGraph2(_a0, _a1, _a2) } }
+unsafe extern "C" fn s1766(_a0: usize, _a1: S_System_Guid) -> usize { hit(1766); unsafe { crate::impls::Glue_Resources_GetAnimSkeleton(_a0, _a1) } }
+unsafe extern "C" fn s1767(_a0: usize, _a1: S_System_Guid) -> usize { hit(1767); unsafe { crate::impls::Glue_Resources_GetAnimClip(_a0, _a1) } }
 unsafe extern "C" fn s1768(_a0: usize) -> S_Sandbox_InteropData { hit(1768); crate::trace::text(unsafe { crate::impls::IAnimParameter_GetName(_a0) }) }
 unsafe extern "C" fn s1769(_a0: usize) -> i64 { hit(1769); unsafe { crate::impls::IAnimParameter_GetParameterType(_a0) } }
 unsafe extern "C" fn s1770(_a0: usize) -> S_NativeEngine_AnimVariant { hit(1770); unsafe { crate::impls::IAnimParameter_GetDefaultValue(_a0) } }
@@ -3204,7 +2932,7 @@ unsafe extern "C" fn s1815(_a0: usize) { hit(1815);  }
 unsafe extern "C" fn s1816(_a0: usize) -> i32 { hit(1816); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1817(_a0: usize, _a1: usize) { hit(1817);  }
 unsafe extern "C" fn s1818(_a0: usize, _a1: usize) { hit(1818);  }
-unsafe extern "C" fn s1819(_a0: usize, _a1: usize) { hit(1819); unsafe { crate::state::set_from::<S_Vector3>(_a0, 314, _a1) } }
+unsafe extern "C" fn s1819(_a0: usize, _a1: usize) { hit(1819); unsafe { crate::state::set_from::<S_Vector3>(_a0, 42, _a1) } }
 unsafe extern "C" fn s1820(_a0: usize, _a1: usize) { hit(1820);  }
 unsafe extern "C" fn s1821(_a0: usize) -> i32 { hit(1821); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1822(_a0: usize, _a1: i32) -> i32 { hit(1822); unsafe { core::mem::zeroed() } }
@@ -3219,10 +2947,10 @@ unsafe extern "C" fn s1830(_a0: usize, _a1: usize) { hit(1830);  }
 unsafe extern "C" fn s1831(_a0: usize) -> S_Vector3 { hit(1831); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1832(_a0: usize) -> S_Vector3 { hit(1832); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1833(_a0: usize, _a1: S_Sandbox_StringToken) { hit(1833);  }
-unsafe extern "C" fn s1834(_a0: usize) -> f32 { hit(1834); crate::state::get::<f32>(_a0, 315) }
-unsafe extern "C" fn s1835(_a0: usize, _a1: f32) { hit(1835); crate::state::set(_a0, 315, _a1) }
-unsafe extern "C" fn s1836(_a0: usize, _a1: f32) { hit(1836); crate::state::set(_a0, 316, _a1) }
-unsafe extern "C" fn s1837(_a0: usize, _a1: f32) { hit(1837); crate::state::set(_a0, 317, _a1) }
+unsafe extern "C" fn s1834(_a0: usize) -> f32 { hit(1834); crate::state::get::<f32>(_a0, 43) }
+unsafe extern "C" fn s1835(_a0: usize, _a1: f32) { hit(1835); crate::state::set(_a0, 43, _a1) }
+unsafe extern "C" fn s1836(_a0: usize, _a1: f32) { hit(1836); crate::state::set(_a0, 44, _a1) }
+unsafe extern "C" fn s1837(_a0: usize, _a1: f32) { hit(1837); crate::state::set(_a0, 45, _a1) }
 unsafe extern "C" fn s1838(_a0: usize) -> i32 { hit(1838); crate::handles::related(_a0, "PhysicsWorld") }
 unsafe extern "C" fn s1839(_a0: usize) -> i32 { hit(1839); unsafe { crate::impls::PhysSrfcPrprtyCn_GetSurfacePropCount(_a0) } }
 unsafe extern "C" fn s1840(_a0: usize, _a1: i32) -> usize { hit(1840); unsafe { crate::impls::PhysSrfcPrprtyCn_GetSurfaceProperty(_a0, _a1) } }
@@ -3622,16 +3350,16 @@ unsafe extern "C" fn s2233(_a0: usize, _a1: i32, _a2: i32) -> i32 { hit(2233); u
 unsafe extern "C" fn s2234(_a0: usize, _a1: i32, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2234); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2235(_a0: usize, _a1: usize, _a2: usize) { hit(2235);  }
 unsafe extern "C" fn s2236(_a0: usize) -> S_Capsule { hit(2236); unsafe { crate::impls::Get__RnCapsuleDesc_t_m_Capsule(_a0) } }
-unsafe extern "C" fn s2237(_a0: usize, _a1: usize) { hit(2237); unsafe { crate::state::set_from::<S_Capsule>(_a0, 363, _a1) } }
-unsafe extern "C" fn s2238(_a0: usize) -> u32 { hit(2238); crate::state::get::<u32>(_a0, 364) }
-unsafe extern "C" fn s2239(_a0: usize, _a1: u32) { hit(2239); crate::state::set(_a0, 364, _a1) }
-unsafe extern "C" fn s2240(_a0: usize) -> u32 { hit(2240); crate::state::get::<u32>(_a0, 365) }
-unsafe extern "C" fn s2241(_a0: usize, _a1: u32) { hit(2241); crate::state::set(_a0, 365, _a1) }
+unsafe extern "C" fn s2237(_a0: usize, _a1: usize) { hit(2237); unsafe { crate::state::set_from::<S_Capsule>(_a0, 91, _a1) } }
+unsafe extern "C" fn s2238(_a0: usize) -> u32 { hit(2238); crate::state::get::<u32>(_a0, 92) }
+unsafe extern "C" fn s2239(_a0: usize, _a1: u32) { hit(2239); crate::state::set(_a0, 92, _a1) }
+unsafe extern "C" fn s2240(_a0: usize) -> u32 { hit(2240); crate::state::get::<u32>(_a0, 93) }
+unsafe extern "C" fn s2241(_a0: usize, _a1: u32) { hit(2241); crate::state::set(_a0, 93, _a1) }
 unsafe extern "C" fn s2242(_a0: usize) -> usize { hit(2242); unsafe { crate::impls::RnHullDesc_t_GetHull(_a0) } }
-unsafe extern "C" fn s2243(_a0: usize) -> u32 { hit(2243); crate::state::get::<u32>(_a0, 366) }
-unsafe extern "C" fn s2244(_a0: usize, _a1: u32) { hit(2244); crate::state::set(_a0, 366, _a1) }
-unsafe extern "C" fn s2245(_a0: usize) -> u32 { hit(2245); crate::state::get::<u32>(_a0, 367) }
-unsafe extern "C" fn s2246(_a0: usize, _a1: u32) { hit(2246); crate::state::set(_a0, 367, _a1) }
+unsafe extern "C" fn s2243(_a0: usize) -> u32 { hit(2243); crate::state::get::<u32>(_a0, 94) }
+unsafe extern "C" fn s2244(_a0: usize, _a1: u32) { hit(2244); crate::state::set(_a0, 94, _a1) }
+unsafe extern "C" fn s2245(_a0: usize) -> u32 { hit(2245); crate::state::get::<u32>(_a0, 95) }
+unsafe extern "C" fn s2246(_a0: usize, _a1: u32) { hit(2246); crate::state::set(_a0, 95, _a1) }
 unsafe extern "C" fn s2247(_a0: usize) -> i32 { hit(2247); unsafe { crate::impls::RnHull_t_GetVertexCount(_a0) } }
 unsafe extern "C" fn s2248(_a0: usize) -> i32 { hit(2248); unsafe { crate::impls::RnHull_t_GetEdgeCount(_a0) } }
 unsafe extern "C" fn s2249(_a0: usize) -> f32 { hit(2249); unsafe { core::mem::zeroed() } }
@@ -3643,10 +3371,10 @@ unsafe extern "C" fn s2254(_a0: usize) -> S_BBox { hit(2254); unsafe { crate::im
 unsafe extern "C" fn s2255(_a0: usize, _a1: i32) -> S_Vector3 { hit(2255); unsafe { crate::impls::RnHull_t_GetVertex(_a0, _a1) } }
 unsafe extern "C" fn s2256(_a0: usize, _a1: i32, _a2: usize, _a3: usize) { hit(2256); unsafe { crate::impls::RnHull_t_GetEdgeVertex(_a0, _a1, _a2, _a3) } }
 unsafe extern "C" fn s2257(_a0: usize) -> usize { hit(2257); unsafe { crate::impls::RnMeshDesc_t_GetMesh(_a0) } }
-unsafe extern "C" fn s2258(_a0: usize) -> u32 { hit(2258); crate::state::get::<u32>(_a0, 368) }
-unsafe extern "C" fn s2259(_a0: usize, _a1: u32) { hit(2259); crate::state::set(_a0, 368, _a1) }
-unsafe extern "C" fn s2260(_a0: usize) -> u32 { hit(2260); crate::state::get::<u32>(_a0, 369) }
-unsafe extern "C" fn s2261(_a0: usize, _a1: u32) { hit(2261); crate::state::set(_a0, 369, _a1) }
+unsafe extern "C" fn s2258(_a0: usize) -> u32 { hit(2258); crate::state::get::<u32>(_a0, 96) }
+unsafe extern "C" fn s2259(_a0: usize, _a1: u32) { hit(2259); crate::state::set(_a0, 96, _a1) }
+unsafe extern "C" fn s2260(_a0: usize) -> u32 { hit(2260); crate::state::get::<u32>(_a0, 97) }
+unsafe extern "C" fn s2261(_a0: usize, _a1: u32) { hit(2261); crate::state::set(_a0, 97, _a1) }
 unsafe extern "C" fn s2262(_a0: usize) -> i32 { hit(2262); unsafe { crate::impls::RnMesh_t_GetTriangleCount(_a0) } }
 unsafe extern "C" fn s2263(_a0: usize) -> i32 { hit(2263); unsafe { crate::impls::RnMesh_t_GetVertexCount(_a0) } }
 unsafe extern "C" fn s2264(_a0: usize, _a1: i32) -> S_Vector3 { hit(2264); unsafe { crate::impls::RnMesh_t_GetVertex(_a0, _a1) } }
@@ -3659,11 +3387,11 @@ unsafe extern "C" fn s2270(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: us
 unsafe extern "C" fn s2271(_a0: usize, _a1: i32, _a2: usize, _a3: usize, _a4: usize) { hit(2271); unsafe { crate::impls::RnMesh_t_GetTriangle(_a0, _a1, _a2, _a3, _a4) } }
 unsafe extern "C" fn s2272(_a0: usize, _a1: usize, _a2: usize) { hit(2272);  }
 unsafe extern "C" fn s2273(_a0: usize) -> S_Sandbox_Sphere { hit(2273); unsafe { crate::impls::Get__RnSphereDesc_t_m_Sphere(_a0) } }
-unsafe extern "C" fn s2274(_a0: usize, _a1: usize) { hit(2274); unsafe { crate::state::set_from::<S_Sandbox_Sphere>(_a0, 370, _a1) } }
-unsafe extern "C" fn s2275(_a0: usize) -> u32 { hit(2275); crate::state::get::<u32>(_a0, 371) }
-unsafe extern "C" fn s2276(_a0: usize, _a1: u32) { hit(2276); crate::state::set(_a0, 371, _a1) }
-unsafe extern "C" fn s2277(_a0: usize) -> u32 { hit(2277); crate::state::get::<u32>(_a0, 372) }
-unsafe extern "C" fn s2278(_a0: usize, _a1: u32) { hit(2278); crate::state::set(_a0, 372, _a1) }
+unsafe extern "C" fn s2274(_a0: usize, _a1: usize) { hit(2274); unsafe { crate::state::set_from::<S_Sandbox_Sphere>(_a0, 98, _a1) } }
+unsafe extern "C" fn s2275(_a0: usize) -> u32 { hit(2275); crate::state::get::<u32>(_a0, 99) }
+unsafe extern "C" fn s2276(_a0: usize, _a1: u32) { hit(2276); crate::state::set(_a0, 99, _a1) }
+unsafe extern "C" fn s2277(_a0: usize) -> u32 { hit(2277); crate::state::get::<u32>(_a0, 100) }
+unsafe extern "C" fn s2278(_a0: usize, _a1: u32) { hit(2278); crate::state::set(_a0, 100, _a1) }
 unsafe extern "C" fn s2279(_a0: i32) -> i32 { hit(2279); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2280(_a0: i32) -> i32 { hit(2280); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2281(_a0: i32) -> i32 { hit(2281); unsafe { core::mem::zeroed() } }
@@ -3871,8 +3599,8 @@ unsafe extern "C" fn s2482(_a0: usize) -> u32 { hit(2482); unsafe { crate::impls
 unsafe extern "C" fn s2483(_a0: usize, _a1: u32) { hit(2483); unsafe { crate::impls::Set__VPhysXBodyPart_t_m_nFlags(_a0, _a1) } }
 unsafe extern "C" fn s2484(_a0: usize) -> f32 { hit(2484); unsafe { crate::impls::Get__VPhysXBodyPart_t_m_flMass(_a0) } }
 unsafe extern "C" fn s2485(_a0: usize, _a1: f32) { hit(2485); unsafe { crate::impls::Set__VPhysXBodyPart_t_m_flMass(_a0, _a1) } }
-unsafe extern "C" fn s2486(_a0: usize) -> u16 { hit(2486); crate::state::get::<u16>(_a0, 375) }
-unsafe extern "C" fn s2487(_a0: usize, _a1: u16) { hit(2487); crate::state::set(_a0, 375, _a1) }
+unsafe extern "C" fn s2486(_a0: usize) -> u16 { hit(2486); crate::state::get::<u16>(_a0, 103) }
+unsafe extern "C" fn s2487(_a0: usize, _a1: u16) { hit(2487); crate::state::set(_a0, 103, _a1) }
 unsafe extern "C" fn s2488(_a0: usize) -> f32 { hit(2488); unsafe { crate::impls::Get__VPhysXBodyPart_t_m_flInertiaScale(_a0) } }
 unsafe extern "C" fn s2489(_a0: usize, _a1: f32) { hit(2489); unsafe { crate::impls::Set__VPhysXBodyPart_t_m_flInertiaScale(_a0, _a1) } }
 unsafe extern "C" fn s2490(_a0: usize) -> f32 { hit(2490); unsafe { crate::impls::Get__VPhysXBodyPart_t_m_flLinearDamping(_a0) } }
@@ -3885,76 +3613,76 @@ unsafe extern "C" fn s2496(_a0: usize) -> i32 { hit(2496); unsafe { crate::impls
 unsafe extern "C" fn s2497(_a0: usize, _a1: i32) { hit(2497); unsafe { crate::impls::Set__VPhysXBodyPart_t_m_bOverrideMassCenter(_a0, _a1) } }
 unsafe extern "C" fn s2498(_a0: usize) -> S_Vector3 { hit(2498); unsafe { crate::impls::Get__VPhysXBodyPart_t_m_vMassCenterOverride(_a0) } }
 unsafe extern "C" fn s2499(_a0: usize, _a1: usize) { hit(2499); unsafe { crate::impls::Set__VPhysXBodyPart_t_m_vMassCenterOverride(_a0, _a1) } }
-unsafe extern "C" fn s2500(_a0: usize) -> f32 { hit(2500); crate::state::get::<f32>(_a0, 382) }
-unsafe extern "C" fn s2501(_a0: usize) -> f32 { hit(2501); crate::state::get::<f32>(_a0, 383) }
-unsafe extern "C" fn s2502(_a0: usize) -> f32 { hit(2502); crate::state::get::<f32>(_a0, 384) }
-unsafe extern "C" fn s2503(_a0: usize) -> f32 { hit(2503); crate::state::get::<f32>(_a0, 385) }
-unsafe extern "C" fn s2504(_a0: usize) -> f32 { hit(2504); crate::state::get::<f32>(_a0, 386) }
-unsafe extern "C" fn s2505(_a0: usize) -> f32 { hit(2505); crate::state::get::<f32>(_a0, 387) }
-unsafe extern "C" fn s2506(_a0: usize, _a1: f32) { hit(2506); crate::state::set(_a0, 382, _a1) }
-unsafe extern "C" fn s2507(_a0: usize, _a1: f32) { hit(2507); crate::state::set(_a0, 383, _a1) }
-unsafe extern "C" fn s2508(_a0: usize, _a1: f32) { hit(2508); crate::state::set(_a0, 384, _a1) }
-unsafe extern "C" fn s2509(_a0: usize, _a1: f32) { hit(2509); crate::state::set(_a0, 385, _a1) }
-unsafe extern "C" fn s2510(_a0: usize, _a1: f32) { hit(2510); crate::state::set(_a0, 386, _a1) }
-unsafe extern "C" fn s2511(_a0: usize, _a1: f32) { hit(2511); crate::state::set(_a0, 387, _a1) }
-unsafe extern "C" fn s2512(_a0: usize) -> u16 { hit(2512); crate::state::get::<u16>(_a0, 388) }
-unsafe extern "C" fn s2513(_a0: usize, _a1: u16) { hit(2513); crate::state::set(_a0, 388, _a1) }
-unsafe extern "C" fn s2514(_a0: usize) -> u16 { hit(2514); crate::state::get::<u16>(_a0, 389) }
-unsafe extern "C" fn s2515(_a0: usize, _a1: u16) { hit(2515); crate::state::set(_a0, 389, _a1) }
-unsafe extern "C" fn s2516(_a0: usize) -> u16 { hit(2516); crate::state::get::<u16>(_a0, 390) }
-unsafe extern "C" fn s2517(_a0: usize, _a1: u16) { hit(2517); crate::state::set(_a0, 390, _a1) }
-unsafe extern "C" fn s2518(_a0: usize) -> u16 { hit(2518); crate::state::get::<u16>(_a0, 391) }
-unsafe extern "C" fn s2519(_a0: usize, _a1: u16) { hit(2519); crate::state::set(_a0, 391, _a1) }
-unsafe extern "C" fn s2520(_a0: usize) -> i32 { hit(2520); crate::state::get::<i32>(_a0, 392) }
-unsafe extern "C" fn s2521(_a0: usize, _a1: i32) { hit(2521); crate::state::set(_a0, 392, _a1) }
-unsafe extern "C" fn s2522(_a0: usize) -> i32 { hit(2522); crate::state::get::<i32>(_a0, 393) }
-unsafe extern "C" fn s2523(_a0: usize, _a1: i32) { hit(2523); crate::state::set(_a0, 393, _a1) }
-unsafe extern "C" fn s2524(_a0: usize) -> i32 { hit(2524); crate::state::get::<i32>(_a0, 394) }
-unsafe extern "C" fn s2525(_a0: usize, _a1: i32) { hit(2525); crate::state::set(_a0, 394, _a1) }
-unsafe extern "C" fn s2526(_a0: usize) -> S_Vector3 { hit(2526); crate::state::get::<S_Vector3>(_a0, 395) }
-unsafe extern "C" fn s2527(_a0: usize, _a1: usize) { hit(2527); unsafe { crate::state::set_from::<S_Vector3>(_a0, 395, _a1) } }
-unsafe extern "C" fn s2528(_a0: usize) -> f32 { hit(2528); crate::state::get::<f32>(_a0, 396) }
-unsafe extern "C" fn s2529(_a0: usize, _a1: f32) { hit(2529); crate::state::set(_a0, 396, _a1) }
-unsafe extern "C" fn s2530(_a0: usize) -> i32 { hit(2530); crate::state::get::<i32>(_a0, 397) }
-unsafe extern "C" fn s2531(_a0: usize, _a1: i32) { hit(2531); crate::state::set(_a0, 397, _a1) }
-unsafe extern "C" fn s2532(_a0: usize) -> i32 { hit(2532); crate::state::get::<i32>(_a0, 398) }
-unsafe extern "C" fn s2533(_a0: usize, _a1: i32) { hit(2533); crate::state::set(_a0, 398, _a1) }
-unsafe extern "C" fn s2534(_a0: usize) -> i32 { hit(2534); crate::state::get::<i32>(_a0, 399) }
-unsafe extern "C" fn s2535(_a0: usize, _a1: i32) { hit(2535); crate::state::set(_a0, 399, _a1) }
-unsafe extern "C" fn s2536(_a0: usize) -> S_Vector3 { hit(2536); crate::state::get::<S_Vector3>(_a0, 400) }
-unsafe extern "C" fn s2537(_a0: usize, _a1: usize) { hit(2537); unsafe { crate::state::set_from::<S_Vector3>(_a0, 400, _a1) } }
-unsafe extern "C" fn s2538(_a0: usize) -> f32 { hit(2538); crate::state::get::<f32>(_a0, 401) }
-unsafe extern "C" fn s2539(_a0: usize, _a1: f32) { hit(2539); crate::state::set(_a0, 401, _a1) }
-unsafe extern "C" fn s2540(_a0: usize) -> f32 { hit(2540); crate::state::get::<f32>(_a0, 402) }
-unsafe extern "C" fn s2541(_a0: usize, _a1: f32) { hit(2541); crate::state::set(_a0, 402, _a1) }
-unsafe extern "C" fn s2542(_a0: usize) -> f32 { hit(2542); crate::state::get::<f32>(_a0, 403) }
-unsafe extern "C" fn s2543(_a0: usize, _a1: f32) { hit(2543); crate::state::set(_a0, 403, _a1) }
-unsafe extern "C" fn s2544(_a0: usize) -> f32 { hit(2544); crate::state::get::<f32>(_a0, 404) }
-unsafe extern "C" fn s2545(_a0: usize, _a1: f32) { hit(2545); crate::state::set(_a0, 404, _a1) }
-unsafe extern "C" fn s2546(_a0: usize) -> f32 { hit(2546); crate::state::get::<f32>(_a0, 405) }
-unsafe extern "C" fn s2547(_a0: usize, _a1: f32) { hit(2547); crate::state::set(_a0, 405, _a1) }
-unsafe extern "C" fn s2548(_a0: usize) -> f32 { hit(2548); crate::state::get::<f32>(_a0, 406) }
-unsafe extern "C" fn s2549(_a0: usize, _a1: f32) { hit(2549); crate::state::set(_a0, 406, _a1) }
-unsafe extern "C" fn s2550(_a0: usize) -> f32 { hit(2550); crate::state::get::<f32>(_a0, 407) }
-unsafe extern "C" fn s2551(_a0: usize, _a1: f32) { hit(2551); crate::state::set(_a0, 407, _a1) }
-unsafe extern "C" fn s2552(_a0: usize) -> i32 { hit(2552); crate::state::get::<i32>(_a0, 408) }
-unsafe extern "C" fn s2553(_a0: usize, _a1: i32) { hit(2553); crate::state::set(_a0, 408, _a1) }
-unsafe extern "C" fn s2554(_a0: usize) -> i32 { hit(2554); crate::state::get::<i32>(_a0, 409) }
-unsafe extern "C" fn s2555(_a0: usize, _a1: i32) { hit(2555); crate::state::set(_a0, 409, _a1) }
-unsafe extern "C" fn s2556(_a0: usize) -> f32 { hit(2556); crate::state::get::<f32>(_a0, 410) }
-unsafe extern "C" fn s2557(_a0: usize, _a1: f32) { hit(2557); crate::state::set(_a0, 410, _a1) }
-unsafe extern "C" fn s2558(_a0: usize) -> f32 { hit(2558); crate::state::get::<f32>(_a0, 411) }
-unsafe extern "C" fn s2559(_a0: usize, _a1: f32) { hit(2559); crate::state::set(_a0, 411, _a1) }
-unsafe extern "C" fn s2560(_a0: usize) -> S_Rotation { hit(2560); crate::state::get::<S_Rotation>(_a0, 412) }
-unsafe extern "C" fn s2561(_a0: usize, _a1: usize) { hit(2561); unsafe { crate::state::set_from::<S_Rotation>(_a0, 412, _a1) } }
-unsafe extern "C" fn s2562(_a0: usize) -> i32 { hit(2562); crate::state::get::<i32>(_a0, 413) }
-unsafe extern "C" fn s2563(_a0: usize, _a1: i32) { hit(2563); crate::state::set(_a0, 413, _a1) }
-unsafe extern "C" fn s2564(_a0: usize) -> f32 { hit(2564); crate::state::get::<f32>(_a0, 414) }
-unsafe extern "C" fn s2565(_a0: usize, _a1: f32) { hit(2565); crate::state::set(_a0, 414, _a1) }
-unsafe extern "C" fn s2566(_a0: usize) -> S_Transform { hit(2566); crate::state::get::<S_Transform>(_a0, 415) }
-unsafe extern "C" fn s2567(_a0: usize, _a1: usize) { hit(2567); unsafe { crate::state::set_from::<S_Transform>(_a0, 415, _a1) } }
-unsafe extern "C" fn s2568(_a0: usize) -> S_Transform { hit(2568); crate::state::get::<S_Transform>(_a0, 416) }
-unsafe extern "C" fn s2569(_a0: usize, _a1: usize) { hit(2569); unsafe { crate::state::set_from::<S_Transform>(_a0, 416, _a1) } }
+unsafe extern "C" fn s2500(_a0: usize) -> f32 { hit(2500); crate::state::get::<f32>(_a0, 110) }
+unsafe extern "C" fn s2501(_a0: usize) -> f32 { hit(2501); crate::state::get::<f32>(_a0, 111) }
+unsafe extern "C" fn s2502(_a0: usize) -> f32 { hit(2502); crate::state::get::<f32>(_a0, 112) }
+unsafe extern "C" fn s2503(_a0: usize) -> f32 { hit(2503); crate::state::get::<f32>(_a0, 113) }
+unsafe extern "C" fn s2504(_a0: usize) -> f32 { hit(2504); crate::state::get::<f32>(_a0, 114) }
+unsafe extern "C" fn s2505(_a0: usize) -> f32 { hit(2505); crate::state::get::<f32>(_a0, 115) }
+unsafe extern "C" fn s2506(_a0: usize, _a1: f32) { hit(2506); crate::state::set(_a0, 110, _a1) }
+unsafe extern "C" fn s2507(_a0: usize, _a1: f32) { hit(2507); crate::state::set(_a0, 111, _a1) }
+unsafe extern "C" fn s2508(_a0: usize, _a1: f32) { hit(2508); crate::state::set(_a0, 112, _a1) }
+unsafe extern "C" fn s2509(_a0: usize, _a1: f32) { hit(2509); crate::state::set(_a0, 113, _a1) }
+unsafe extern "C" fn s2510(_a0: usize, _a1: f32) { hit(2510); crate::state::set(_a0, 114, _a1) }
+unsafe extern "C" fn s2511(_a0: usize, _a1: f32) { hit(2511); crate::state::set(_a0, 115, _a1) }
+unsafe extern "C" fn s2512(_a0: usize) -> u16 { hit(2512); crate::state::get::<u16>(_a0, 116) }
+unsafe extern "C" fn s2513(_a0: usize, _a1: u16) { hit(2513); crate::state::set(_a0, 116, _a1) }
+unsafe extern "C" fn s2514(_a0: usize) -> u16 { hit(2514); crate::state::get::<u16>(_a0, 117) }
+unsafe extern "C" fn s2515(_a0: usize, _a1: u16) { hit(2515); crate::state::set(_a0, 117, _a1) }
+unsafe extern "C" fn s2516(_a0: usize) -> u16 { hit(2516); crate::state::get::<u16>(_a0, 118) }
+unsafe extern "C" fn s2517(_a0: usize, _a1: u16) { hit(2517); crate::state::set(_a0, 118, _a1) }
+unsafe extern "C" fn s2518(_a0: usize) -> u16 { hit(2518); crate::state::get::<u16>(_a0, 119) }
+unsafe extern "C" fn s2519(_a0: usize, _a1: u16) { hit(2519); crate::state::set(_a0, 119, _a1) }
+unsafe extern "C" fn s2520(_a0: usize) -> i32 { hit(2520); crate::state::get::<i32>(_a0, 120) }
+unsafe extern "C" fn s2521(_a0: usize, _a1: i32) { hit(2521); crate::state::set(_a0, 120, _a1) }
+unsafe extern "C" fn s2522(_a0: usize) -> i32 { hit(2522); crate::state::get::<i32>(_a0, 121) }
+unsafe extern "C" fn s2523(_a0: usize, _a1: i32) { hit(2523); crate::state::set(_a0, 121, _a1) }
+unsafe extern "C" fn s2524(_a0: usize) -> i32 { hit(2524); crate::state::get::<i32>(_a0, 122) }
+unsafe extern "C" fn s2525(_a0: usize, _a1: i32) { hit(2525); crate::state::set(_a0, 122, _a1) }
+unsafe extern "C" fn s2526(_a0: usize) -> S_Vector3 { hit(2526); crate::state::get::<S_Vector3>(_a0, 123) }
+unsafe extern "C" fn s2527(_a0: usize, _a1: usize) { hit(2527); unsafe { crate::state::set_from::<S_Vector3>(_a0, 123, _a1) } }
+unsafe extern "C" fn s2528(_a0: usize) -> f32 { hit(2528); crate::state::get::<f32>(_a0, 124) }
+unsafe extern "C" fn s2529(_a0: usize, _a1: f32) { hit(2529); crate::state::set(_a0, 124, _a1) }
+unsafe extern "C" fn s2530(_a0: usize) -> i32 { hit(2530); crate::state::get::<i32>(_a0, 125) }
+unsafe extern "C" fn s2531(_a0: usize, _a1: i32) { hit(2531); crate::state::set(_a0, 125, _a1) }
+unsafe extern "C" fn s2532(_a0: usize) -> i32 { hit(2532); crate::state::get::<i32>(_a0, 126) }
+unsafe extern "C" fn s2533(_a0: usize, _a1: i32) { hit(2533); crate::state::set(_a0, 126, _a1) }
+unsafe extern "C" fn s2534(_a0: usize) -> i32 { hit(2534); crate::state::get::<i32>(_a0, 127) }
+unsafe extern "C" fn s2535(_a0: usize, _a1: i32) { hit(2535); crate::state::set(_a0, 127, _a1) }
+unsafe extern "C" fn s2536(_a0: usize) -> S_Vector3 { hit(2536); crate::state::get::<S_Vector3>(_a0, 128) }
+unsafe extern "C" fn s2537(_a0: usize, _a1: usize) { hit(2537); unsafe { crate::state::set_from::<S_Vector3>(_a0, 128, _a1) } }
+unsafe extern "C" fn s2538(_a0: usize) -> f32 { hit(2538); crate::state::get::<f32>(_a0, 129) }
+unsafe extern "C" fn s2539(_a0: usize, _a1: f32) { hit(2539); crate::state::set(_a0, 129, _a1) }
+unsafe extern "C" fn s2540(_a0: usize) -> f32 { hit(2540); crate::state::get::<f32>(_a0, 130) }
+unsafe extern "C" fn s2541(_a0: usize, _a1: f32) { hit(2541); crate::state::set(_a0, 130, _a1) }
+unsafe extern "C" fn s2542(_a0: usize) -> f32 { hit(2542); crate::state::get::<f32>(_a0, 131) }
+unsafe extern "C" fn s2543(_a0: usize, _a1: f32) { hit(2543); crate::state::set(_a0, 131, _a1) }
+unsafe extern "C" fn s2544(_a0: usize) -> f32 { hit(2544); crate::state::get::<f32>(_a0, 132) }
+unsafe extern "C" fn s2545(_a0: usize, _a1: f32) { hit(2545); crate::state::set(_a0, 132, _a1) }
+unsafe extern "C" fn s2546(_a0: usize) -> f32 { hit(2546); crate::state::get::<f32>(_a0, 133) }
+unsafe extern "C" fn s2547(_a0: usize, _a1: f32) { hit(2547); crate::state::set(_a0, 133, _a1) }
+unsafe extern "C" fn s2548(_a0: usize) -> f32 { hit(2548); crate::state::get::<f32>(_a0, 134) }
+unsafe extern "C" fn s2549(_a0: usize, _a1: f32) { hit(2549); crate::state::set(_a0, 134, _a1) }
+unsafe extern "C" fn s2550(_a0: usize) -> f32 { hit(2550); crate::state::get::<f32>(_a0, 135) }
+unsafe extern "C" fn s2551(_a0: usize, _a1: f32) { hit(2551); crate::state::set(_a0, 135, _a1) }
+unsafe extern "C" fn s2552(_a0: usize) -> i32 { hit(2552); crate::state::get::<i32>(_a0, 136) }
+unsafe extern "C" fn s2553(_a0: usize, _a1: i32) { hit(2553); crate::state::set(_a0, 136, _a1) }
+unsafe extern "C" fn s2554(_a0: usize) -> i32 { hit(2554); crate::state::get::<i32>(_a0, 137) }
+unsafe extern "C" fn s2555(_a0: usize, _a1: i32) { hit(2555); crate::state::set(_a0, 137, _a1) }
+unsafe extern "C" fn s2556(_a0: usize) -> f32 { hit(2556); crate::state::get::<f32>(_a0, 138) }
+unsafe extern "C" fn s2557(_a0: usize, _a1: f32) { hit(2557); crate::state::set(_a0, 138, _a1) }
+unsafe extern "C" fn s2558(_a0: usize) -> f32 { hit(2558); crate::state::get::<f32>(_a0, 139) }
+unsafe extern "C" fn s2559(_a0: usize, _a1: f32) { hit(2559); crate::state::set(_a0, 139, _a1) }
+unsafe extern "C" fn s2560(_a0: usize) -> S_Rotation { hit(2560); crate::state::get::<S_Rotation>(_a0, 140) }
+unsafe extern "C" fn s2561(_a0: usize, _a1: usize) { hit(2561); unsafe { crate::state::set_from::<S_Rotation>(_a0, 140, _a1) } }
+unsafe extern "C" fn s2562(_a0: usize) -> i32 { hit(2562); crate::state::get::<i32>(_a0, 141) }
+unsafe extern "C" fn s2563(_a0: usize, _a1: i32) { hit(2563); crate::state::set(_a0, 141, _a1) }
+unsafe extern "C" fn s2564(_a0: usize) -> f32 { hit(2564); crate::state::get::<f32>(_a0, 142) }
+unsafe extern "C" fn s2565(_a0: usize, _a1: f32) { hit(2565); crate::state::set(_a0, 142, _a1) }
+unsafe extern "C" fn s2566(_a0: usize) -> S_Transform { hit(2566); crate::state::get::<S_Transform>(_a0, 143) }
+unsafe extern "C" fn s2567(_a0: usize, _a1: usize) { hit(2567); unsafe { crate::state::set_from::<S_Transform>(_a0, 143, _a1) } }
+unsafe extern "C" fn s2568(_a0: usize) -> S_Transform { hit(2568); crate::state::get::<S_Transform>(_a0, 144) }
+unsafe extern "C" fn s2569(_a0: usize, _a1: usize) { hit(2569); unsafe { crate::state::set_from::<S_Transform>(_a0, 144, _a1) } }
 unsafe extern "C" fn s2570() -> i32 { hit(2570); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s2571(_a0: i32) -> S_Sandbox_InteropData { hit(2571); crate::trace::text(0) }
 unsafe extern "C" fn s2572() -> S_Sandbox_InteropData { hit(2572); crate::trace::text(0) }

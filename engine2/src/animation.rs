@@ -7,7 +7,7 @@
 //! where ModelHitboxes puts a hitbox.
 //!
 //! The animation is the object's animation graph run (animgraph.rs: the
-//! model's own, or one managed sets), when managed has it use one; else a
+//! model's own, or one managed sets; or an AnimGraph 2 one, anim2/), when managed has it use one; else a
 //! sequence played straight (assets/anim.rs), as a SkinnedModelRenderer
 //! with a sequence asks; with none, the bind pose.
 use std::collections::HashMap;
@@ -83,9 +83,76 @@ pub struct Posed {
     pub instance: Option<crate::animgraph::Instance>,
     /// what managed asked to hear when the graph changes
     pub on_graph_changed: usize,
+    /// its AnimGraph 2 graph, if managed set one (anim2/), running
+    pub graph2: Option<Running>,
+    /// what managed asked to hear when there's one to talk to
+    pub on_controller: usize,
+    /// how far the root moved in the last update
+    pub root: Xf,
     /// where the model is, as managed last said
     pub at: Xf,
     published: Box<Published>,
+}
+
+/// An AnimGraph 2 graph running on a model.
+pub struct Running {
+    pub resource: usize,
+    pub it: crate::anim2::run::Instance,
+    /// for each of the model's bones, the skeleton's of its name
+    bones: Vec<Option<usize>>,
+    /// what it was saying, for managed to hear when it starts and stops
+    said: Vec<u32>,
+    pub tags: Vec<(std::ffi::CString, i32)>,
+    pub events: Vec<crate::anim2::run::Passed>,
+    /// milliseconds its last update took
+    pub took: f32,
+}
+
+impl Running {
+    fn new(resource: usize, model: usize) -> Option<Running> {
+        let g = crate::anim2::graph(resource)?;
+        let ids = g.skeleton.as_ref()?.ids.clone();
+        let bones = crate::models::file(model).map(|f| f.bones.iter().map(|b| { let id = crate::string_token(&b.name.to_string_lossy()); ids.iter().position(|&i| i == id) }).collect()).unwrap_or_default();
+        Some(Running { resource, it: crate::anim2::run::Instance::new(g), bones, said: Vec::new(), tags: Vec::new(), events: Vec::new(), took: 0.0 })
+    }
+
+    /// The model's bones in the pose the graph left: a bone it has goes where
+    /// it has it (from whichever of the model's is above it: a model has only
+    /// the bones it uses), one it hasn't stays as it was made.
+    fn onto(&self, parents: &[i32], bind: &[Xf]) -> Vec<Xf> {
+        let Some(s) = &self.it.g.skeleton else { return bind.to_vec() };
+        let model = crate::anim2::res::to_model(&s.parents, &self.it.pose.bones);
+        let mut done: Vec<Xf> = Vec::with_capacity(bind.len());
+        let mut out = Vec::with_capacity(bind.len());
+        for (i, b) in bind.iter().enumerate() {
+            let up = usize::try_from(parents[i]).ok().filter(|&p| p < i);
+            let above = up.map_or(Xf::IDENTITY, |p| done[p]);
+            let local = match self.bones[i] {
+                Some(j) => match up.and_then(|p| self.bones[p]) { Some(k) => model[k].to_local(&model[j]), None => above.to_local(&model[j]) },
+                None => *b,
+            };
+            done.push(above.to_world(&local));
+            out.push(local);
+        }
+        out
+    }
+
+    fn run(&mut self, dt: f32, at: Xf) {
+        let started = std::time::Instant::now();
+        self.it.run(dt, at);
+        self.took = started.elapsed().as_secs_f32() * 1000.0;
+        self.events = self.it.loud().cloned().collect();
+        // a tag that wasn't said starts, one that isn't any more ends
+        let mut now: Vec<u32> = self.it.said.iter().map(|s| s.id).filter(|&id| self.it.tagged(id)).collect();
+        now.sort_unstable();
+        now.dedup();
+        let name = |id: &u32| self.it.name(*id);
+        self.tags.extend(self.said.iter().filter(|id| !now.contains(id)).filter_map(|id| Some((name(id)?, 2))));
+        self.tags.extend(now.iter().filter(|id| !self.said.contains(id)).filter_map(|id| Some((name(id)?, 1))));
+        let many = self.tags.len().saturating_sub(256);
+        self.tags.drain(..many);
+        self.said = now;
+    }
 }
 
 /// AnimationPose_t, which managed reads in place: the bones in the world and
@@ -136,6 +203,7 @@ impl Posed {
             model, local, model_space, world: vec![Xf::IDENTITY; n], previous: vec![Xf::IDENTITY; n], overrides: HashMap::new(), delta: 0.0,
             sequence: None, cycle: 0.0, looping: None, rate: None, begun: false, events: Vec::new(), tag_events: Vec::new(),
             graph: crate::models::file(model).map(crate::animgraph::of_model).unwrap_or(0), instance: None, on_graph_changed: 0,
+            graph2: None, on_controller: 0, root: Xf::IDENTITY,
             at: Xf::IDENTITY,
             published: Box::new(Published {
                 pose: AnimationPose { bones: core::ptr::null(), previous: core::ptr::null(), flex_weights: core::ptr::null(), bone_count: 0, flex_weight_count: 0, version: 0, padding: 0 },
@@ -238,6 +306,15 @@ impl Posed {
         self.local = pose.iter().map(|p| Xf { pos: p.pos, rot: p.rot, scale: Vector::splat(p.scale) }).collect();
     }
 
+    fn run_graph2(&mut self, delta: f32) {
+        let (parents, at, dt) = (self.parents(), self.at, delta * self.rate.unwrap_or(1.0));
+        let (bind, _) = bind_pose(self.model);
+        let Some(r) = &mut self.graph2 else { return };
+        r.run(dt, at);
+        self.root = r.it.root;
+        if bind.len() == self.local.len() && r.bones.len() == bind.len() { self.local = r.onto(&parents, &bind); }
+    }
+
     /// Play a sequence by name from its start (an unknown name, or none: stop).
     pub fn play(&mut self, name: &str) {
         self.sequence = crate::models::file(self.model).and_then(|f| f.anim.sequences.iter().position(|s| s.name.eq_ignore_ascii_case(name)));
@@ -261,17 +338,40 @@ pub fn create(obj: usize, model: usize, at: Xf) {
 /// that one's bind pose, and that one's graph. What managed holds of it, the
 /// pose's address and its callback, stays.
 pub fn set_model(obj: usize, model: usize, at: Xf) {
-    with(obj, |p| {
+    let graph2 = with(obj, |p| {
         let mut new = Posed::new(model);
         new.at = at;
         new.on_graph_changed = p.on_graph_changed;
+        new.on_controller = p.on_controller;
+        new.rate = p.rate;
+        let graph2 = p.graph2.as_ref().map(|g| g.resource);
         std::mem::swap(&mut new.published, &mut p.published);
         new.published.pose.version += 1;
         new.calculate();
         new.previous = new.world.clone();
         new.publish();
         *p = new;
-    });
+        graph2
+    }).flatten();
+    if let Some(g) = graph2 { set_graph2(obj, g); }
+}
+
+/// The object runs an AnimGraph 2 graph now (0: none), from its start: managed
+/// is told there's one to set parameters on (never under the lock).
+pub fn set_graph2(obj: usize, resource: usize) {
+    let callback = with(obj, |p| {
+        p.graph2 = Running::new(resource, p.model);
+        p.root = Xf::IDENTITY;
+        if p.graph2.is_some() { p.on_controller } else { 0 }
+    }).unwrap_or(0);
+    if callback != 0 {
+        let f: extern "C" fn() = unsafe { std::mem::transmute(callback) };
+        f();
+    }
+}
+/// The graph running on an object, for managed to ask of or tell.
+pub fn with_graph2<R>(obj: usize, f: impl FnOnce(&mut Running) -> R) -> Option<R> {
+    all().get_mut(&obj)?.graph2.as_mut().map(f)
 }
 
 /// The object runs `graph` now (0: none), from its start.
@@ -312,7 +412,7 @@ pub fn update(obj: usize, delta: f32) {
     let use_graph = crate::state::get::<i32>(obj, crate::slots::PROP_ShouldUseAnimGraph) != 0;
     with(obj, |p| {
         p.delta = delta;
-        if use_graph && p.graph != 0 { p.run_graph(delta) } else { p.step(delta) }
+        if use_graph && p.graph2.is_some() { p.run_graph2(delta) } else if use_graph && p.graph != 0 { p.run_graph(delta) } else { p.step(delta) }
         // nobody listening: keep the newest
         let n = p.events.len().saturating_sub(256);
         p.events.drain(..n);

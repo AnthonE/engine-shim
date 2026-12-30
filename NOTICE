@@ -3,7 +3,8 @@ is what in it is other people's, or made from theirs, and the notice each
 came with.
 
 engine2/src/slots.rs is generated from s&box's engine source (the interop
-definitions and the generated managed interop), which carries this notice:
+definitions and the generated managed interop), and engine2/src/anim2/tests.rs
+and res.rs's tests port some of its own, which carries this notice:
 
 Copyright (c) 2025 Facepunch Studios Ltd
 

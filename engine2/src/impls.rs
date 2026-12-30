@@ -2726,6 +2726,302 @@ pub unsafe fn CCameraRenderer_RenderToBitmap(camera: usize, pixels: usize, width
 
 
 
+// ---- AnimGraph 2 (anim2/): resources, builders, and a graph running on a model
+
+use crate::anim2::{self, builder, def::Kind as Holds, run::{Aim, Val as Told}, Res, What};
+
+fn returned_text(s: &str) -> Data { returned_bytes(s.as_bytes().to_vec()) }
+/// A GUID as text; none, if it's all zeroes.
+fn guid_text(g: S_System_Guid) -> String {
+    if (g.f__a, g.f__b, g.f__c, g.f__d, g.f__k) == (0, 0, 0, 0, 0) { return String::new(); }
+    format!("{:08x}-{:04x}-{:04x}-{:02x}{:02x}-{:02x}{:02x}{:02x}{:02x}{:02x}{:02x}", g.f__a, g.f__b, g.f__c, g.f__d, g.f__e, g.f__f, g.f__g, g.f__h, g.f__i, g.f__j, g.f__k)
+}
+
+pub unsafe fn EngineGlue_JsonToKeyValues3(json: usize) -> usize {
+    match serde_json::from_str::<serde_json::Value>(&unsafe { read(json) }) { Ok(v) => tree::make(anim2::from_json(&v)), Err(_) => 0 }
+}
+/// Made by managed, not loaded by a name.
+pub unsafe fn Glue_Resources_IsAnonymousResource(p: usize) -> i32 { anim2::is_built(p) as i32 }
+pub unsafe fn Glue_Resources_GetAnimSkeleton(name: usize, _: S_System_Guid) -> usize { anim2::load(&unsafe { read(name) }, What::Skeleton) }
+pub unsafe fn Glue_Resources_GetAnimClip(name: usize, _: S_System_Guid) -> usize { anim2::load(&unsafe { read(name) }, What::Clip) }
+pub unsafe fn Glue_Resources_GetAnimGraph2(name: usize, _: S_System_Guid) -> usize { anim2::load(&unsafe { read(name) }, What::Graph) }
+fn made_graph(name: &str, g: Result<anim2::run::Loaded, String>) -> usize {
+    match g { Ok(g) => anim2::made(name, Res::Graph(std::sync::Arc::new(g))), Err(e) => { crate::trace::note(&format!("animation: {name}: {e}")); 0 } }
+}
+pub unsafe fn Glue_Resources_CreateCompiledAnimGraph2(name: usize, data: Data) -> usize {
+    let name = unsafe { read(name) };
+    let (at, n) = (data.f_data, data.f_byteLength);
+    if at == 0 || n <= 0 { return 0; }
+    let read = crate::assets::kv3::read(unsafe { std::slice::from_raw_parts(at as *const u8, n as usize) }).map_err(|e| format!("{e:?}"));
+    made_graph(&name, read.and_then(|v| anim2::compiled(&name, &v)))
+}
+pub unsafe fn Glue_Resources_CreateBuiltAnimGraph2(name: usize, b: usize, root: i32) -> usize {
+    let name = unsafe { read(name) };
+    let Some(v) = builder::compile(b, root, "", "Default") else { return 0 };
+    let Some((rig, clips, graphs)) = builder::with(b, |g| (g.rig.clone(), g.clips.clone(), g.graphs.clone())) else { return 0 };
+    let g = anim2::linked(&name, &v, rig, &clips, &graphs);
+    if let Err(e) = &g { let e = e.clone(); builder::with(b, |g| g.error = e); }
+    made_graph(&name, g)
+}
+
+pub unsafe fn CGraphBuilder_Create() -> usize { builder::create() }
+pub unsafe fn CGraphBuilder_DeleteThis(b: usize) { builder::delete(b) }
+pub unsafe fn CGraphBuilder_GetErrorString(b: usize) -> Data { returned_text(&builder::with(b, |g| g.error.clone()).unwrap_or_default()) }
+pub unsafe fn CGraphBuilder_Compile(b: usize, root: i32, model: usize, variation: usize) -> Data {
+    let Some(v) = builder::compile(b, root, &unsafe { read(model) }, &unsafe { read(variation) }) else { return returned_bytes(Vec::new()) };
+    // one that wouldn't run isn't compiled
+    if let Err(e) = anim2::def::Graph::read("", &v) { builder::with(b, |g| g.error = e); return returned_bytes(Vec::new()); }
+    returned_kv3(&v)
+}
+pub unsafe fn CGraphBuilder_AddAnimation(b: usize, path: usize, guid: S_System_Guid) -> i32 { let p = unsafe { read(path) }; builder::with(b, |g| g.add_animation(&p, &guid_text(guid))).unwrap_or(-1) }
+pub unsafe fn CGraphBuilder_AddReferencedGraph(b: usize, path: usize, guid: S_System_Guid, variation: usize) -> i32 { let (p, v) = unsafe { (read(path), read(variation)) }; builder::with(b, |g| g.add_graph(&p, &guid_text(guid), &v)).unwrap_or(-1) }
+pub unsafe fn CGraphBuilder_InternID(b: usize, name: usize) -> u32 { let n = unsafe { read(name) }; builder::with(b, |g| g.intern(&n)).unwrap_or(0) }
+pub unsafe fn CGraphBuilder_SetSkeleton(b: usize, path: usize, guid: S_System_Guid) { let p = unsafe { read(path) }; builder::with(b, |g| g.set_skeleton(&p, &guid_text(guid))); }
+pub unsafe fn CGraphBuilder_SetSkeletonResource(b: usize, s: usize) { let s = anim2::skeleton(s); builder::with(b, |g| g.rig = s); }
+fn into_slot<T: Clone>(v: &mut Vec<Option<T>>, i: i32, t: Option<T>) { if let Ok(i) = usize::try_from(i) { if v.len() <= i { v.resize(i + 1, None); } v[i] = t; } }
+pub unsafe fn CGraphBuilder_SetAnimationResource(b: usize, i: i32, c: usize) { let c = anim2::clip(c); builder::with(b, |g| into_slot(&mut g.clips, i, c)); }
+pub unsafe fn CGraphBuilder_SetReferencedGraphResource(b: usize, i: i32, r: usize) { let r = anim2::graph(r); builder::with(b, |g| into_slot(&mut g.graphs, i, r)); }
+pub unsafe fn CGraphBuilder_AddPersistentNode(b: usize, i: i32) { builder::with(b, |g| g.persistent.push(i)); }
+pub unsafe fn CGraphBuilder_AddControlParameter(b: usize, name: usize) { let n = unsafe { read(name) }; builder::with(b, |g| { g.intern(&n); g.parameters.push(n) }); }
+pub unsafe fn CGraphBuilder_AddParameterDescription(b: usize, name: usize, kind: i64, min: f32, max: f32) { let n = unsafe { read(name) }; builder::with(b, |g| g.described.push((n, kind, min, max, Vec::new()))); }
+pub unsafe fn CGraphBuilder_AddParameterOption(b: usize, option: usize) { let o = unsafe { read(option) }; builder::with(b, |g| if let Some(d) = g.described.last_mut() { d.4.push(o) }); }
+pub unsafe fn CGraphBuilder_AddVirtualParameter(b: usize, name: usize, i: i32) { let n = unsafe { read(name) }; builder::with(b, |g| { g.intern(&n); g.virtuals.push((n, i)) }); }
+pub unsafe fn CGraphBuilder_AddExternalGraphSlot(b: usize, name: usize, i: i32) { let n = unsafe { read(name) }; builder::with(b, |g| g.graph_slots.push((n, i))); }
+pub unsafe fn CGraphBuilder_AddExternalPoseSlot(b: usize, name: usize, i: i32) { let n = unsafe { read(name) }; builder::with(b, |g| g.pose_slots.push((n, i))); }
+/// A float onto a node's list of them.
+pub unsafe fn CtlVctrflt_Add(list: usize, v: f32) { if builder::is_part(list) { builder::push(list, v) } }
+
+/// Transforms as managed has them, their scale as it is (0 adds none).
+unsafe fn transforms(at: usize, n: i32) -> Vec<Xf> {
+    (0..n.max(0) as usize).map(|i| {
+        let t = unsafe { core::ptr::read_unaligned((at as *const S_Transform).add(i)) };
+        Xf { scale: crate::physics::vec(t.f_Scale), ..Xf::from_managed(&t) }
+    }).collect()
+}
+unsafe fn floats_at(at: usize, n: i32) -> Vec<f32> { (0..n.max(0) as usize).map(|i| unsafe { core::ptr::read_unaligned((at as *const f32).add(i)) }).collect() }
+
+pub unsafe fn CnmSkltnBldr_Create() -> usize { builder::SKELETONS.add(Default::default()) }
+pub unsafe fn CnmSkltnBldr_DeleteThis(b: usize) { builder::SKELETONS.take(b); }
+pub unsafe fn CnmSkltnBldr_AddBone(b: usize, name: usize, parent: i32, at: usize) {
+    let bone = unsafe { (read(name), parent, transforms(at, 1)[0]) };
+    builder::SKELETONS.with(b, |s| s.bones.push(bone));
+}
+pub unsafe fn CnmSkltnBldr_AddFloatChannelSet(b: usize, name: usize) -> i32 { let n = unsafe { read(name) }; builder::SKELETONS.with(b, |s| { s.sets.push(n); s.sets.len() as i32 - 1 }).unwrap_or(-1) }
+pub unsafe fn CnmSkltnBldr_AddFloatChannel(b: usize, set: i32, name: usize) -> i32 { let n = unsafe { read(name) }; builder::SKELETONS.with(b, |s| { let ok = set >= 0 && (set as usize) < s.sets.len(); if ok { s.channels.push((set as usize, n)); } ok as i32 }).unwrap_or(0) }
+pub unsafe fn CnmSkltnBldr_AddBoneMask(b: usize, name: usize, weights: usize, n: i32, others: f32) -> i32 { let m = unsafe { (read(name), floats_at(weights, n), others) }; builder::SKELETONS.with(b, |s| s.masks.push(m)).is_some() as i32 }
+pub unsafe fn CnmSkltnBldr_CreateResource(b: usize, name: usize, low: i32, prop: i32, compiled: usize) -> usize {
+    let name = unsafe { read(name) };
+    let s = if compiled != 0 { said(compiled, |v| anim2::res::Skeleton::read(&name, v)).flatten() } else { builder::SKELETONS.with(b, |s| s.finish(&name, low, prop != 0)).flatten() };
+    s.map_or(0, |s| anim2::made(&name, Res::Skeleton(std::sync::Arc::new(s))))
+}
+
+pub unsafe fn CAnimClipBuilder_Create(s: usize) -> usize { builder::CLIPS.add(builder::Frames { rig: anim2::skeleton(s), ..Default::default() }) }
+pub unsafe fn CAnimClipBuilder_DeleteThis(b: usize) { builder::CLIPS.take(b); }
+pub unsafe fn CAnimClipBuilder_AddFrame(b: usize, bones: usize, n: i32, root: usize) -> i32 {
+    let (bones, root) = unsafe { (transforms(bones, n), transforms(root, 1)[0]) };
+    builder::CLIPS.with(b, |c| { let ok = c.rig.as_ref().is_some_and(|r| r.bones.len() == bones.len()); if ok { c.bones.push(bones); c.root.push(root); } ok as i32 }).unwrap_or(0)
+}
+pub unsafe fn CAnimClipBuilder_AddFloatChannelTrack(b: usize, set: usize, channel: usize, values: usize, n: i32) -> i32 {
+    let (set, channel, v) = unsafe { (crate::string_token(&read(set)), crate::string_token(&read(channel)), floats_at(values, n)) };
+    builder::CLIPS.with(b, |c| { let k = c.rig.as_ref().and_then(|r| r.channel(set, channel)).filter(|_| v.len() == c.bones.len()); if let Some(k) = k { c.channels.push((k, v)); } k.is_some() as i32 }).unwrap_or(0)
+}
+pub unsafe fn CAnimClipBuilder_AddSyncEvent(b: usize, time: f32, name: usize) { let id = anim2::res::id_of(&unsafe { read(name) }); builder::CLIPS.with(b, |c| c.sync.push((id, time))); }
+pub unsafe fn CAnimClipBuilder_AddManagedEvent(b: usize, time: f32, duration: f32, kind: usize, json: usize) {
+    let data = Value::Object(vec![("Type".into(), Value::String(unsafe { read(kind) })), ("Data".into(), Value::String(unsafe { read(json) }))]);
+    builder::CLIPS.with(b, |c| c.events.push(anim2::res::ClipEvent { start: time, duration, name: c"AE_MANAGED_EVENT".into(), data }));
+}
+pub unsafe fn CAnimClipBuilder_CreateResource(b: usize, name: usize, skeleton: usize, fps: f32, additive: i32, hold: i32, compiled: usize) -> usize {
+    let (name, skeleton) = unsafe { (read(name), read(skeleton)) };
+    let made = if compiled != 0 {
+        let rig = builder::CLIPS.with(b, |c| c.rig.clone()).flatten();
+        said(compiled, |v| anim2::res::Clip::read(&name, v, |_| rig.clone())).flatten().filter(|c| c.bound())
+    } else { builder::CLIPS.take(b).and_then(|c| c.finish(&name, &skeleton, fps, additive != 0, hold != 0)) };
+    made.map_or(0, |c| anim2::made(&name, Res::Clip(std::sync::Arc::new(c))))
+}
+
+fn managed_xf(x: Option<Xf>) -> S_Transform { x.unwrap_or(Xf { scale: rapier3d::math::Vector::ZERO, ..Xf::IDENTITY }).managed() }
+
+pub unsafe fn CnmSkltnRsrc_DestroyStrongHandle(p: usize) { anim2::release(p) }
+pub unsafe fn CnmSkltnRsrc_IsStrongHandleValid(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmSkltnRsrc_IsError(p: usize) -> i32 { !anim2::is(p) as i32 }
+pub unsafe fn CnmSkltnRsrc_IsStrongHandleLoaded(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmSkltnRsrc_CopyStrongHandle(p: usize) -> usize { anim2::copy(p) }
+pub unsafe fn CnmSkltnRsrc_GetBindingPtr(p: usize) -> usize { p }
+pub unsafe fn CnmSkltnRsrc_GetNumBones(p: usize) -> i32 { anim2::skeleton(p).map_or(0, |s| s.bones.len() as i32) }
+pub unsafe fn CnmSkltnRsrc_HasFloatChannel(p: usize, set: usize, channel: usize) -> i32 { let (a, b) = unsafe { (read(set), read(channel)) }; anim2::skeleton(p).is_some_and(|s| s.channel(crate::string_token(&a), crate::string_token(&b)).is_some()) as i32 }
+pub unsafe fn CnmSkltnRsrc_GetLowLODBoneCount(p: usize) -> i32 { anim2::skeleton(p).map_or(0, |s| s.low_lod as i32) }
+pub unsafe fn CnmSkltnRsrc_GetBoneName(p: usize, i: i32) -> Data { returned_text(anim2::skeleton(p).as_ref().and_then(|s| at(&s.bones, i)).map_or("", |s| s)) }
+pub unsafe fn CnmSkltnRsrc_GetParentBoneIndex(p: usize, i: i32) -> i32 { anim2::skeleton(p).and_then(|s| at(&s.parents, i).copied()).unwrap_or(-1) }
+pub unsafe fn CnmSkltnRsrc_GetBoneParentSpaceTransformS2(p: usize, i: i32) -> S_Transform { managed_xf(anim2::skeleton(p).and_then(|s| at(&s.reference, i).copied())) }
+pub unsafe fn CnmSkltnRsrc_GetBoneModelSpaceTransformS2(p: usize, i: i32) -> S_Transform { managed_xf(anim2::skeleton(p).and_then(|s| at(&s.model, i).copied())) }
+pub unsafe fn CnmSkltnRsrc_IsPropSkeleton(p: usize) -> i32 { anim2::skeleton(p).is_some_and(|s| s.prop) as i32 }
+pub unsafe fn CnmSkltnRsrc_HasSyntheticRootBone(_: usize) -> i32 { 0 }
+pub unsafe fn CnmSkltnRsrc_GetNumSecondarySkeletons(_: usize) -> i32 { 0 }
+pub unsafe fn CnmSkltnRsrc_GetNumMaskDefinitions(p: usize) -> i32 { anim2::skeleton(p).map_or(0, |s| s.masks.len() as i32) }
+pub unsafe fn CnmSkltnRsrc_GetMaskDefinitionName(p: usize, i: i32) -> Data { returned_text(anim2::skeleton(p).as_ref().and_then(|s| at(&s.masks, i)).map_or("", |m| &m.name)) }
+
+pub unsafe fn CnmClpRsrc_DestroyStrongHandle(p: usize) { anim2::release(p) }
+pub unsafe fn CnmClpRsrc_IsStrongHandleValid(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmClpRsrc_IsError(p: usize) -> i32 { !anim2::is(p) as i32 }
+pub unsafe fn CnmClpRsrc_IsStrongHandleLoaded(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmClpRsrc_CopyStrongHandle(p: usize) -> usize { anim2::copy(p) }
+pub unsafe fn CnmClpRsrc_GetBindingPtr(p: usize) -> usize { p }
+pub unsafe fn CnmClpRsrc_GetNumFrames(p: usize) -> i32 { anim2::clip(p).map_or(0, |c| c.frames as i32) }
+pub unsafe fn CnmClpRsrc_GetDuration(p: usize) -> f32 { anim2::clip(p).map_or(0.0, |c| c.duration) }
+pub unsafe fn CnmClpRsrc_GetFPS(p: usize) -> f32 { anim2::clip(p).map_or(0.0, |c| c.fps()) }
+pub unsafe fn CnmClpRsrc_IsAdditive(p: usize) -> i32 { anim2::clip(p).is_some_and(|c| c.additive) as i32 }
+pub unsafe fn CnmClpRsrc_GetNumTracks(p: usize) -> i32 { anim2::clip(p).map_or(0, |c| c.bones[0].len() as i32) }
+pub unsafe fn CnmClpRsrc_GetNumSyncEvents(p: usize) -> i32 { anim2::clip(p).map_or(0, |c| c.sync.len() as i32) }
+pub unsafe fn CnmClpRsrc_GetNumEvents(p: usize) -> i32 { anim2::clip(p).map_or(0, |c| c.events.len() as i32) }
+pub unsafe fn CnmClpRsrc_GetEventName(p: usize, i: i32) -> Data { returned_text(&anim2::clip(p).and_then(|c| at(&c.events, i).map(|e| e.name.to_string_lossy().into_owned())).unwrap_or_default()) }
+pub unsafe fn CnmClpRsrc_GetEventData(p: usize, i: i32, start: usize, duration: usize) -> usize {
+    let Some(c) = anim2::clip(p) else { return 0 };
+    let Some(e) = at(&c.events, i) else { return 0 };
+    unsafe { out(start, e.start * c.duration); out(duration, e.duration * c.duration) };
+    // the same one each time it's asked for
+    static MADE: Mutex<Vec<((usize, i32), usize)>> = Mutex::new(Vec::new());
+    let mut m = MADE.lock().unwrap();
+    if let Some((_, kv)) = m.iter().find(|(k, _)| *k == (p, i)) { return *kv; }
+    let kv = tree::make(e.data.clone());
+    m.push(((p, i), kv));
+    kv
+}
+pub unsafe fn CnmClpRsrc_GetSkeletonName(p: usize) -> Data { returned_text(&anim2::clip(p).map(|c| c.skeleton_name.clone()).unwrap_or_default()) }
+pub unsafe fn CnmClpRsrc_GetSkeleton(p: usize) -> usize { anim2::clip(p).and_then(|c| c.skeleton.clone()).map_or(0, |s| anim2::object_of(&s)) }
+pub unsafe fn CnmClpRsrc_IsBound(p: usize) -> i32 { anim2::clip(p).is_some_and(|c| c.bound()) as i32 }
+pub unsafe fn CnmClpRsrc_GetFloatChannelValue(p: usize, t: f32, set: usize, channel: usize, dest: usize) -> i32 {
+    let (a, b) = unsafe { (crate::string_token(&read(set)), crate::string_token(&read(channel))) };
+    let v = anim2::clip(p).and_then(|c| c.channel(t, c.skeleton.as_ref()?.channel(a, b)?));
+    unsafe { out(dest, v.unwrap_or(0.0)) };
+    v.is_some() as i32
+}
+pub unsafe fn CnmClpRsrc_GetBoneParentSpaceTransformS2(p: usize, t: f32, i: i32) -> S_Transform { managed_xf(anim2::clip(p).and_then(|c| c.bone(t, usize::try_from(i).ok()?))) }
+pub unsafe fn CnmClpRsrc_GetRootMotionTransformS2(p: usize, t: f32) -> S_Transform { managed_xf(anim2::clip(p).map(|c| c.root_at(t))) }
+pub unsafe fn CnmClpRsrc_GetAverageLinearVelocity(p: usize) -> f32 { anim2::clip(p).map_or(0.0, |c| c.speed()) }
+
+pub unsafe fn CnmGrph2Rsrc_DestroyStrongHandle(p: usize) { anim2::release(p) }
+pub unsafe fn CnmGrph2Rsrc_IsStrongHandleValid(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmGrph2Rsrc_IsError(p: usize) -> i32 { !anim2::is(p) as i32 }
+pub unsafe fn CnmGrph2Rsrc_IsStrongHandleLoaded(p: usize) -> i32 { anim2::is(p) as i32 }
+pub unsafe fn CnmGrph2Rsrc_CopyStrongHandle(p: usize) -> usize { anim2::copy(p) }
+pub unsafe fn CnmGrph2Rsrc_GetBindingPtr(p: usize) -> usize { p }
+pub unsafe fn CnmGrph2Rsrc_GetNumAnimationSlots(p: usize) -> i32 { anim2::graph(p).map_or(0, |g| g.graph.clips.len() as i32) }
+pub unsafe fn CnmGrph2Rsrc_GetAnimationSlotName(p: usize, i: i32) -> Data { returned_text(&anim2::graph(p).and_then(|g| at(&g.graph.clips, i).map(|v| anim2::path_of(v).to_string())).unwrap_or_default()) }
+pub unsafe fn CnmGrph2Rsrc_GetVariationID(p: usize) -> Data { returned_text(&anim2::graph(p).map(|g| g.graph.variation.to_string_lossy().into_owned()).unwrap_or_default()) }
+pub unsafe fn CnmGrph2Rsrc_GetModelName(p: usize) -> Data { returned_text(&anim2::graph(p).map(|g| g.graph.model.to_string_lossy().into_owned()).unwrap_or_default()) }
+fn described<R>(p: usize, i: i32, f: impl FnOnce(&anim2::def::Described) -> R) -> Option<R> { anim2::graph(p).and_then(|g| at(&g.graph.described, i).map(f)) }
+pub unsafe fn CnmGrph2Rsrc_GetNumParameters(p: usize) -> i32 { anim2::graph(p).map_or(0, |g| g.graph.described.len() as i32) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterName(p: usize, i: i32) -> Data { returned_text(&described(p, i, |d| d.name.to_string_lossy().into_owned()).unwrap_or_default()) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterType(p: usize, i: i32) -> i32 { described(p, i, |d| d.kind).unwrap_or(0) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterMin(p: usize, i: i32) -> f32 { described(p, i, |d| d.min).unwrap_or(0.0) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterMax(p: usize, i: i32) -> f32 { described(p, i, |d| d.max).unwrap_or(0.0) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterOptionCount(p: usize, i: i32) -> i32 { described(p, i, |d| d.options.len() as i32).unwrap_or(0) }
+pub unsafe fn CnmGrph2Rsrc_GetParameterOption(p: usize, i: i32, o: i32) -> Data { returned_text(&described(p, i, |d| at(&d.options, o).map(|s| s.to_string_lossy().into_owned())).flatten().unwrap_or_default()) }
+
+pub unsafe fn CMdlnmtnnstnc_SetAnimGraph2(obj: usize, g: usize) { animation::set_graph2(obj, g) }
+pub unsafe fn CMdlnmtnnstnc_SetAnimGraph2ControllerCreatedCallback(obj: usize, callback: usize) { animation::with(obj, |p| p.on_controller = callback); }
+/// What managed talks to a running graph through: the instance itself.
+pub unsafe fn CMdlnmtnnstnc_GetAnimGraph2Controller(obj: usize) -> usize { if animation::with_graph2(obj, |_| ()).is_some() { obj } else { 0 } }
+pub unsafe fn CMdlnmtnnstnc_GetAnimGraph2UpdateTimeMs(obj: usize) -> f32 { animation::with_graph2(obj, |g| g.took).unwrap_or(0.0) }
+pub unsafe fn CMdlnmtnnstnc_GetRootMotion(obj: usize) -> S_Transform { animation::with(obj, |p| p.root).unwrap_or(Xf::IDENTITY).managed() }
+
+fn running<R>(obj: usize, f: impl FnOnce(&mut anim2::run::Instance) -> R) -> Option<R> { animation::with_graph2(obj, |g| f(&mut g.it)) }
+fn set_param(obj: usize, name: S_Sandbox_StringToken, v: Told) -> i32 { running(obj, |g| g.set(name.f_Value, v)).unwrap_or(false) as i32 }
+fn param(obj: usize, name: S_Sandbox_StringToken) -> Told { running(obj, |g| g.parameter(name.f_Value).map(|i| g.params[i].clone())).flatten().unwrap_or(Told::None) }
+
+pub unsafe fn CnmGrph2Cntrllr_GetControlParameterIndex(c: usize, name: S_Sandbox_StringToken) -> i32 { running(c, |g| g.parameter(name.f_Value)).flatten().map_or(-1, |i| i as i32) }
+pub unsafe fn CnmGrph2Cntrllr_GetControlParameterType(c: usize, i: i32) -> i64 { running(c, |g| at(&g.g.graph.parameters, i).map(|p| p.1)).flatten().unwrap_or(Holds::Unknown) as i64 }
+pub unsafe fn CnmGrph2Cntrllr_GetControlParameterIDHash(c: usize, i: i32) -> u32 { running(c, |g| at(&g.g.graph.parameters, i).map(|p| p.0)).flatten().unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_SetParamFloat(c: usize, name: S_Sandbox_StringToken, v: f32) -> i32 { set_param(c, name, Told::Float(v)) }
+pub unsafe fn CnmGrph2Cntrllr_SetParamBool(c: usize, name: S_Sandbox_StringToken, v: i32) -> i32 { set_param(c, name, Told::Bool(v != 0)) }
+pub unsafe fn CnmGrph2Cntrllr_SetParamID(c: usize, name: S_Sandbox_StringToken, v: S_Sandbox_StringToken) -> i32 { set_param(c, name, Told::Id(v.f_Value)) }
+pub unsafe fn CnmGrph2Cntrllr_SetParamVector(c: usize, name: S_Sandbox_StringToken, v: usize) -> i32 { set_param(c, name, Told::Vector(crate::physics::vec(unsafe { core::ptr::read_unaligned(v as *const S_Vector3) }))) }
+pub unsafe fn CnmGrph2Cntrllr_SetParamTarget(c: usize, name: S_Sandbox_StringToken, v: usize, set: i32, bone: i32, id: S_Sandbox_StringToken) -> i32 {
+    let mut t = Aim::default();
+    if set != 0 { if bone != 0 { t.bone = Some(id.f_Value) } else if v != 0 { t.at = Some(Xf::from_managed(&unsafe { core::ptr::read_unaligned(v as *const S_Transform) })) } }
+    set_param(c, name, Told::Target(t))
+}
+pub unsafe fn CnmGrph2Cntrllr_GetParamFloat(c: usize, name: S_Sandbox_StringToken) -> f32 { match param(c, name) { Told::Float(f) => f, _ => 0.0 } }
+pub unsafe fn CnmGrph2Cntrllr_GetParamBool(c: usize, name: S_Sandbox_StringToken) -> i32 { matches!(param(c, name), Told::Bool(true)) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_GetParamVector(c: usize, name: S_Sandbox_StringToken) -> S_Vector3 { crate::physics::v3(match param(c, name) { Told::Vector(v) => v, _ => rapier3d::math::Vector::ZERO }) }
+pub unsafe fn CnmGrph2Cntrllr_GetParamTarget(c: usize, name: S_Sandbox_StringToken, dest: usize) -> i32 {
+    match param(c, name) { Told::Target(Aim { at: Some(x), .. }) => { unsafe { out(dest, x.managed()) }; 1 } _ => { unsafe { out(dest, Xf::IDENTITY.managed()) }; 0 } }
+}
+pub unsafe fn CnmGrph2Cntrllr_ResetControlParameters(c: usize) { running(c, |g| for i in 0..g.params.len() { g.reset_parameter(i) }); }
+pub unsafe fn CnmGrph2Cntrllr_ResetControlParameter(c: usize, name: S_Sandbox_StringToken) -> i32 { running(c, |g| g.parameter(name.f_Value).map(|i| g.reset_parameter(i))).flatten().is_some() as i32 }
+pub unsafe fn CnmGrph2Cntrllr_TriggerParamBool(c: usize, name: S_Sandbox_StringToken) -> i32 { running(c, |g| g.pulse(name.f_Value)).unwrap_or(false) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_IsParamBoolTriggerPending(c: usize, name: S_Sandbox_StringToken) -> i32 { running(c, |g| g.parameter(name.f_Value).is_some_and(|i| g.pulsed[i])).unwrap_or(false) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_IsTagActive(c: usize, tag: S_Sandbox_StringToken) -> i32 { running(c, |g| g.tagged(tag.f_Value)).unwrap_or(false) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_GetFloatChannelValue(c: usize, set: S_Sandbox_StringToken, channel: S_Sandbox_StringToken, dest: usize) -> i32 {
+    let v = running(c, |g| g.g.skeleton.as_ref()?.channel(set.f_Value, channel.f_Value).and_then(|i| g.pose.channels.get(i).copied())).flatten();
+    unsafe { out(dest, v.unwrap_or(0.0)) };
+    v.is_some() as i32
+}
+fn graph_slot(g: &anim2::run::Instance, slot: u32) -> Option<usize> { g.g.graph.slots.iter().find(|s| s.0 == slot).map(|s| s.1) }
+pub unsafe fn CnmGrph2Cntrllr_HasExternalGraphSlot(c: usize, slot: S_Sandbox_StringToken) -> i32 { running(c, |g| graph_slot(g, slot.f_Value)).flatten().is_some() as i32 }
+pub unsafe fn CnmGrph2Cntrllr_IsExternalGraphSlotConnected(c: usize, slot: S_Sandbox_StringToken) -> i32 { running(c, |g| g.external.contains_key(&slot.f_Value)).unwrap_or(false) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_ConnectExternalGraph(c: usize, slot: S_Sandbox_StringToken, graph: usize) -> i32 {
+    let Some(l) = anim2::graph(graph) else { return 0 };
+    running(c, |g| graph_slot(g, slot.f_Value).map(|_| g.external.insert(slot.f_Value, l))).flatten().is_some() as i32
+}
+pub unsafe fn CnmGrph2Cntrllr_DisconnectExternalGraph(c: usize, slot: S_Sandbox_StringToken) -> i32 { running(c, |g| g.external.remove(&slot.f_Value).is_some()).unwrap_or(false) as i32 }
+pub unsafe fn CnmGrph2Cntrllr_GetExternalGraphTiming(c: usize, slot: S_Sandbox_StringToken, duration: usize, time: usize, active: usize) -> i32 {
+    let Some((d, t, a)) = running(c, |g| { let i = graph_slot(g, slot.f_Value).filter(|_| g.external.contains_key(&slot.f_Value))?; Some((g.st[i].duration, g.st[i].time, g.active(i))) }).flatten() else { return 0 };
+    unsafe { out(duration, d); out(time, t); out(active, a as i32) };
+    1
+}
+// what a node is doing, for managed's GraphDebug
+fn node<R>(c: usize, i: i32, f: impl FnOnce(&anim2::run::Instance, usize) -> Option<R>) -> Option<R> { running(c, |g| usize::try_from(i).ok().filter(|&i| i < g.st.len()).and_then(|i| f(g, i))).flatten() }
+pub unsafe fn CnmGrph2Cntrllr_IsGraphNodeActive(c: usize, i: i32) -> i32 { node(c, i, |g, i| Some(g.active(i))).unwrap_or(false) as i32 }
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn CnmGrph2Cntrllr_GetNodeDebugInfo(c: usize, i: i32, flags: usize, kind: usize, duration: usize, time: usize, previous: usize, events: usize, event: usize, through: usize) -> i32 {
+    node(c, i, |g, i| {
+        let (s, pose, on) = (&g.st[i], g.g.graph.kind(i) == Holds::Pose, g.active(i));
+        let p = s.track.pos(s.time);
+        let k = (p as usize).min(s.track.count() - 1);
+        unsafe {
+            out(flags, on as i32 | (on as i32) << 1 | ((on && (!pose || s.valid || s.duration == 0.0)) as i32) << 2);
+            out(kind, g.g.graph.kind(i) as i32);
+            out(duration, s.duration); out(time, s.time); out(previous, s.previous);
+            out(events, if pose { s.track.count() as i32 } else { 0 }); out(event, k as i32); out(through, p - k as f32);
+        }
+        Some(1)
+    }).unwrap_or(0)
+}
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn CnmGrph2Cntrllr_GetNodeDebugValue(c: usize, i: i32, b: usize, f: usize, id: usize, v: usize, target: usize, flags: usize, bone: usize) -> i32 {
+    let Some(val) = node(c, i, |g, i| g.value(i).cloned()) else { return 0 };
+    unsafe { out(b, 0i32); out(f, 0f32); out(id, 0u32); out(v, crate::physics::v3(rapier3d::math::Vector::ZERO)); out(target, Xf::IDENTITY.managed()); out(flags, 0i32); out(bone, 0u32) };
+    match val {
+        Told::Bool(x) => unsafe { out(b, x as i32) },
+        Told::Float(x) => unsafe { out(f, x) },
+        Told::Id(x) => unsafe { out(id, x) },
+        Told::Vector(x) => unsafe { out(v, crate::physics::v3(x)) },
+        Told::Target(t) => unsafe { out(target, t.at.unwrap_or(Xf::IDENTITY).managed()); out(flags, (t.at.is_some() || t.bone.is_some()) as i32 | (t.bone.is_some() as i32) << 1); out(bone, t.bone.unwrap_or(0)) },
+        _ => return 0,
+    }
+    1
+}
+pub unsafe fn CnmGrph2Cntrllr_GetDebugIDName(c: usize, id: S_Sandbox_StringToken) -> Data { returned_text(&running(c, |g| g.name(id.f_Value)).flatten().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()) }
+pub unsafe fn CnmGrph2Cntrllr_GetSyncTrackEvent(c: usize, i: i32, event: i32, id: usize, start: usize, duration: usize) -> i32 {
+    node(c, i, |g, i| { let (n, s, d) = g.st[i].track.event(usize::try_from(event).ok()?)?; unsafe { out(id, n); out(start, s); out(duration, d) }; Some(1) }).unwrap_or(0)
+}
+pub unsafe fn CnmGrph2Cntrllr_GetStateMachineTransitionState(c: usize, i: i32, active: usize, source: usize, taken: usize, progress: usize) -> i32 {
+    node(c, i, |g, i| {
+        let m = g.machine(i)?;
+        let (s, n, p) = m.taken.as_ref().map_or((-1, -1, 0.0), |t| (match &t.from { anim2::run::From::State(s) => *s as i32, _ => -1 }, t.node as i32, t.progress));
+        unsafe { out(active, m.active as i32); out(source, s); out(taken, n); out(progress, p) };
+        Some(1)
+    }).unwrap_or(0)
+}
+pub unsafe fn CnmGrph2Cntrllr_GetSelectorState(c: usize, i: i32, option: usize) -> i32 { node(c, i, |g, i| { let o = g.choice(i)?; unsafe { out(option, o as i32) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_GetTransitionProgressPercentage(c: usize, i: i32, progress: usize) -> i32 { node(c, i, |g, i| { let p = g.progress(i)?; unsafe { out(progress, p) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_GetParameterizedBlendDebugInfo(c: usize, i: i32, a: usize, b: usize, weight: usize) -> i32 { node(c, i, |g, i| { let (of, w, _) = g.blending(i)?; unsafe { out(a, of.0 as i32); out(b, of.1 as i32); out(weight, w) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_GetBlend2DParameter(c: usize, i: i32, dest: usize) -> i32 { node(c, i, |g, i| { let (_, _, at) = g.blending(i)?; unsafe { out(dest, at) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_GetLayerWeight(c: usize, i: i32, layer: i32, dest: usize) -> i32 { node(c, i, |g, i| { let w = g.layer(i, usize::try_from(layer).ok()?)?; unsafe { out(dest, w) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_GetIKWeight(c: usize, i: i32, dest: usize) -> i32 { node(c, i, |g, i| { let w = g.weight(i)?; unsafe { out(dest, w) }; Some(1) }).unwrap_or(0) }
+pub unsafe fn CnmGrph2Cntrllr_HasDebuggableGraphInstance(c: usize, i: i32, dest: usize) -> i32 { node(c, i, |g, i| { let has = g.within(i).is_some(); unsafe { out(dest, has as i32) }; Some(1) }).unwrap_or(0) }
+
 // ---- a model's animation (ModelAnimationInstance): animation.rs. Managed's
 // SceneModel holds one, tells it where the model is, and reads its pose in place
 
@@ -2773,25 +3069,35 @@ pub unsafe fn CMdlnmtnnstnc_TryGetWorldSpaceRenderBoneTransform(obj: usize, name
 pub unsafe fn CMdlnmtnnstnc_TryGetLocalSpaceRenderBoneTransform(obj: usize, name: S_Sandbox_StringToken, tx: usize) -> i32 { unsafe { named_bone(obj, name.f_Value, tx, |p| &p.model_space) } }
 pub unsafe fn CMdlnmtnnstnc_TryGetWorldSpaceAnimationTransform(obj: usize, name: S_Sandbox_StringToken, tx: usize) -> i32 { unsafe { named_bone(obj, name.f_Value, tx, |p| &p.world) } }
 
-/// How many animation events the object's sequences passed since managed last heard.
-pub unsafe fn CMdlnmtnnstnc_PendingAnimationEvents(obj: usize) -> i32 { animation::with(obj, |p| p.events.len() as i32).unwrap_or(0) }
+/// How many animation events the object passed: its sequences' since managed
+/// last heard, its AnimGraph 2 graph's in its last update.
+pub unsafe fn CMdlnmtnnstnc_PendingAnimationEvents(obj: usize) -> i32 { animation::with(obj, |p| (p.events.len() + p.graph2.as_ref().map_or(0, |g| g.events.len())) as i32).unwrap_or(0) }
 /// Each event passed, to managed's callback: its kind, where in its clip
 /// (cycle and seconds), and what it carries, a KeyValues3 of the model's.
 pub unsafe fn CMdlnmtnnstnc_RunAnimationEvents(obj: usize, callback: usize) {
-    let Some((model, events)) = animation::with(obj, |p| (p.model, std::mem::take(&mut p.events))) else { return };
-    let (Some(f), true) = (models::file(model), callback != 0) else { return };
+    let Some((model, events, graph)) = animation::with(obj, |p| (p.model, std::mem::take(&mut p.events), p.graph2.as_mut().map(|g| std::mem::take(&mut g.events)).unwrap_or_default())) else { return };
+    if callback == 0 { return; }
     let callback: extern "C" fn(usize, f32, f32, usize) = unsafe { std::mem::transmute(callback) };
-    for (clip, e, time) in events {
-        let Some(e) = f.anim.clips.get(clip).and_then(|c| c.events.get(e)) else { continue };
-        callback(e.name.as_ptr() as usize, e.cycle, time, handed(Some(&e.data)));
+    if let Some(f) = models::file(model) {
+        for (clip, e, time) in events {
+            let Some(e) = f.anim.clips.get(clip).and_then(|c| c.events.get(e)) else { continue };
+            callback(e.name.as_ptr() as usize, e.cycle, time, handed(Some(&e.data)));
+        }
+    }
+    for p in graph {
+        let e = p.at();
+        let data = tree::make(e.data.clone());
+        callback(e.name.as_ptr() as usize, e.start, e.start * p.clip.duration, data);
+        tree::delete(data);
     }
 }
 /// Each tag of the graph's that came on, went off, or both since managed last heard.
 pub unsafe fn CMdlnmtnnstnc_DispatchTagEvents(obj: usize, callback: usize) {
-    let Some(tags) = animation::with(obj, |p| std::mem::take(&mut p.tag_events)) else { return };
+    let Some((tags, tags2)) = animation::with(obj, |p| (std::mem::take(&mut p.tag_events), p.graph2.as_mut().map(|g| std::mem::take(&mut g.tags)).unwrap_or_default())) else { return };
     if callback == 0 { return; }
     let callback: extern "C" fn(usize, i32) = unsafe { std::mem::transmute(callback) };
     for (name, status) in tags { callback(name, status); }
+    for (name, status) in &tags2 { callback(name.as_ptr() as usize, *status); }
 }
 
 fn bone_of(obj: usize, name: usize) -> i32 {

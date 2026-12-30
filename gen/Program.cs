@@ -224,6 +224,48 @@ foreach (var (_, g) in sigs)
     if (!into.TryGetValue(p.key, out var l)) into[p.key] = l = new();
     l.Add(t);
 }
+
+// A graph builder's nodes and their parts (AnimGraph 2): each slot sets a field
+// of a C++ object, whose real name the slot's (abbreviated) doesn't say but its
+// definition does. engine2/src/anim2/builder.rs keeps them by those names.
+var nodeClass = new Dictionary<string, string>();
+var nodeMethod = new Dictionary<(string, string), string>();
+foreach (Match m in Regex.Matches(File.ReadAllText(Path.Combine(root, "engine", "Definitions", "resources", "animgraphbuilder.def")).Replace("\r", ""),
+             @"^native class ([^\n]+?) as NativeEngine\.(\w+)[^\n]*\n\{\n(.*?)^\}", RegexOptions.Multiline | RegexOptions.Singleline))
+{
+    nodeClass[m.Groups[2].Value] = m.Groups[1].Value;
+    foreach (Match b in Regex.Matches(m.Groups[3].Value, @"^\t(?:inline )?(?:static )?[\w\*]+ (\w+)\([^\n]*\)\n\t\{\n(.*?)^\t\}", RegexOptions.Multiline | RegexOptions.Singleline))
+        nodeMethod[(m.Groups[2].Value, b.Groups[1].Value)] = b.Groups[2].Value;
+}
+nodeClass.Remove("AnimationGraphNodeDefinition");
+int built = 0;
+string Built(string wrapper, string field, Type[] ps, Type ret)
+{
+    var cls = wrapper.Replace(".__N", "").Split('.').Last();
+    if (!nodeClass.TryGetValue(cls, out var native) || Regex.IsMatch(field, @"^(From|To)_")) return null;
+    var f = Regex.Match(field, @"^(Get|Set)__\w+?_(m_\w+)$");
+    if (f.Success)
+    {
+        var n = f.Groups[2].Value;
+        if (f.Groups[1].Value == "Get") return $"crate::anim2::builder::get::<{Rust(ret)}>(_a0, \"{n}\")";
+        return ps[1].IsPointer ? $"unsafe {{ crate::anim2::builder::set_from::<{Rust(ps[1].GetElementType())}>(_a0, \"{n}\", _a1) }}" : $"crate::anim2::builder::set(_a0, \"{n}\", _a1)";
+    }
+    var method = Regex.Match(field, @"_([A-Z]\w*)$").Groups[1].Value;
+    if (field.EndsWith("_Add"))
+    {
+        if (native.EndsWith("Node::Definition")) return $"crate::anim2::builder::node(_a0, \"{native.Replace("::Definition", "")}\")";
+        if (ps.Length == 1) return "crate::anim2::builder::add_part(_a0)";
+        if (native.Contains("StringID")) return "crate::anim2::builder::push_id(_a0, _a1)";
+        return ps[1].IsPointer ? $"unsafe {{ crate::anim2::builder::push_from::<{Rust(ps[1].GetElementType())}>(_a0, _a1) }}" : "crate::anim2::builder::push(_a0, _a1)";
+    }
+    method = nodeMethod.Keys.Where(k => k.Item1 == cls && field.EndsWith("_" + k.Item2)).Select(k => k.Item2).FirstOrDefault();
+    if (method == null) return null;
+    var body = nodeMethod[(cls, method)];
+    var name = Regex.Match(body, @"self->(m_\w+)").Groups[1].Value;
+    if (body.Contains("return &self->")) return $"crate::anim2::builder::part(_a0, \"{name}\")";
+    return body.Contains("m_nHashCode") ? $"crate::anim2::builder::set_id(_a0, \"{name}\", _a1)" : $"crate::anim2::builder::set(_a0, \"{name}\", _a1)";
+}
+
 var propKeys = new Dictionary<string, int>();
 int remembered = 0;
 
@@ -244,6 +286,14 @@ for (int i = 0; i < total; i++)
     // a string (or an array) by value: an empty one, not a null
     var data = r == "S_Sandbox_InteropData";
     if (data) body = "crate::trace::text(0)";
+    if (Built(s.type, s.field, ps, ret) is { } mine)
+    {
+        stubs.AppendLine($"unsafe extern \"C\" fn s{i}({argList}){(r == "()" ? "" : $" -> {r}")} {{ hit({i}); {mine} }}");
+        names.AppendLine($"    \"{s.field}\",");
+        table.AppendLine($"    s{i} as *const () as usize,");
+        built++;
+        continue;
+    }
     // a handle the stub engine made is valid: "is it valid" answers yes
     if (r == "i32" && Regex.IsMatch(s.field, @"(IsValid|IsStrongHandleValid|IsLoaded|IsInitialized)$")) body = "1";
     // a cast between classes (C++'s dynamic_cast) is the same object here
@@ -325,5 +375,5 @@ o.AppendLine($"pub fn table() -> [usize; {total}] {{ [");
 o.Append(table);
 o.AppendLine("] }");
 File.WriteAllText(outPath, o.ToString());
-Console.WriteLine($"igen_{ident}: {total} slots ({implemented} implemented in impls.rs, {registered} creating handles, {remembered} remembering {propKeys.Count} properties, the rest stubs), {structs.Count} struct types, {callbacks.Count} managed callbacks, hash {hash} -> {outPath}");
+Console.WriteLine($"igen_{ident}: {total} slots ({implemented} implemented in impls.rs, {built} of a graph builder's nodes, {registered} creating handles, {remembered} remembering {propKeys.Count} properties, the rest stubs), {structs.Count} struct types, {callbacks.Count} managed callbacks, hash {hash} -> {outPath}");
 foreach (var w in warnings) Console.WriteLine("  " + w);

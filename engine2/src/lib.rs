@@ -13,6 +13,7 @@ mod elo;
 mod handles;
 mod kv3tree;
 mod impls;
+mod anim2;
 mod animation;
 mod camera;
 mod animgraph;
