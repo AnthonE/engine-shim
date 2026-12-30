@@ -8,6 +8,10 @@
 # - the engine's shaders (MIT, game/core/shaders), compiled here by s&box's
 #   ShaderCompiler. That takes some minutes of every core, once: only what
 #   changed is compiled again
+# - the engine's materials and simple models (MIT, game/core), compiled by
+#   tools/content. s&box's repository has no images, so they're plain colours.
+#   For a game's own: dotnet run --project tools/content -c Release
+#   -p:Sbox=<sbox-public> -- <sbox-public> <game>/Assets .
 # Run after tools/setup.sh, from the repository's root. Wants a C++ compiler,
 # python3 and unzip.
 #   sh tools/client.sh [sbox-public dir]
@@ -38,4 +42,7 @@ fi
 
 dotnet build "$SBOX/engine/Tools/ShaderCompiler/ShaderCompiler.csproj" -c Release -v q -p:ApplicationIcon=
 (cd "$SBOX/game" && ./bin/managed/ShaderCompiler -slang)
+# what it can't make yet (models of mesh files, a sky's cubemap) it lists
+dotnet build "$ROOT/tools/content" -c Release -v q -p:Sbox="$SBOX"
+dotnet "$ROOT/tools/content/bin/Release/net11.0/shimcontent.dll" "$SBOX" "$SBOX/game/core" . | grep -v 'default colour instead' || true
 echo "client: ready"

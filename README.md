@@ -25,8 +25,13 @@ Works, on this library, with none of Facepunch's downloads:
   game's code, compiles it, and is in ("joined in 1.4s")
 - physics: `tools/physdrop.sh`, `jointrig.sh` and `surfacerig.sh` measure
   what they did (below)
-- s&box's own renderer starts, on lavapipe, and presents its loading screen
-  to a window; that player joins too
+- **a player in a window, drawn by Borealis**, s&box's own renderer: Sweeper
+  hosted by one process and played in another (`+shimwindow`), its cubes lit
+  and shadowed, its text drawn, and the keys drive the cube through them.
+  Seen on lavapipe under Xvfb only, no real GPU yet. What it draws is
+  compiled here from s&box's open repository (`tools/client.sh`): its
+  shaders, its materials, and those models that are only primitives
+  (`tools/content`)
 
 Doesn't yet, or isn't known to:
 
@@ -34,16 +39,15 @@ Doesn't yet, or isn't known to:
   and `render/`) drew the scene native kept. Native keeps none now, so it
   doesn't build against this s&box; the `render` feature is off by default.
   What it did is in the sections below, and builds at 7336e94
-- **a frame of a game** in that window hasn't been seen: it stayed on the
-  loading screen or black for as long as it was watched (up to 170 s). The
-  player's load also waits its full 60 seconds on a model that isn't there
-  (`models=True` in "Borealis content still loading")
+- **models of mesh files** (FBX, DMX), a sky's cubemap and animations:
+  s&box compiles those natively, and `tools/content` doesn't yet, so they're
+  not drawn (core's `error.vmdl` among them). Nor does s&box's repository
+  have its images, so core's materials are their shaders' plain default
+  colours. Textures are written uncompressed (RGBA8888)
 - **sound**: s&box mixes in C# and wants a device to play to
   (`AudioNative`): not answered yet, so a client is silent
 - **models**: `ModelAnimationInstance` (a model's pose) is ported and
-  tested by itself, not yet seen in a game. The engine's own models
-  (`models/dev/box`) come compiled only in Facepunch's download, as before.
-  s&box's new animation graphs (`HAnimGraph2`) are stubs
+  tested by itself, not yet seen in a game. s&box's new animation graphs (`HAnimGraph2`) are stubs
 - **Sandbox and Grubs** (`SANDBOX_COMMIT`, `tools/fullgame.sh`,
   `tools/grubs.sh`), the Windows build and `tools/build.sh`'s packages
   haven't been tried on it
@@ -1739,8 +1743,10 @@ sh tools/setup.sh
 SBOX=../sbox-public sh spike.sh 90 +shimgame $PWD/../sbox-public/game/samples/sweeper/.sbproj
 ```
 
-A client that draws wants its shaders compiled too, some minutes of every
-core, once: `sh tools/client.sh`. A headless player (`+shimclient` without
+A client that draws wants its shaders and the engine's materials compiled
+too, some minutes of every core, once: `sh tools/client.sh`. Then, against a
+server hosting the same game: `./sbox-server +shimclient 127.0.0.1:27015
++shimwindow +instanceid 2`. A headless player (`+shimclient` without
 `+shimwindow`) doesn't.
 
 A checkout from before, with the old patch in it, is in the new commit's
@@ -1872,6 +1878,8 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `tools/map.sh` | a map package's paks from sbox.game, into a project |
 | `tools/package.sh` | a package's files from sbox.game, at their game paths, for development (never committed) |
 | `tools/surfacerig.sh`, `tools/surfacerig/` | balls and boxes of core's surfaces, and how they bounce, slide, weigh and trace |
+| `tools/client.sh` | what a client that draws needs: meshoptimizer, Slang, the engine's shaders and content compiled |
+| `tools/content/` | compiles materials (s&box's own open `MaterialCompile`), the textures their shaders make of their images, and models that are only primitives |
 | `tools/play.sh` | Sandbox hosted here and joined in a window: play it |
 | `tools/build.sh` | a game as a player installs it: one folder with the runtime, the engine and the game, and its `host` and `play` (Linux, or Windows cross-compiled) |
 | `tools/depot.py` | a build as the Elo Pros launcher installs it: its depot and manifest, and the files to serve |
@@ -1938,7 +1946,8 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
   `Facepunch.ActionGraphs` (NuGet) declares no licence; ask before bundling it.
 - **The creator's own terms** with Facepunch decide where their game may
   run; read them for each game.
-- **A game's shaders.** The renderer is decided: our own, on wgpu
+- **A game's shaders.** On a desktop s&box's own renderer draws now, and
+  compiles them with Slang, which is open. In a browser it's still ours, on wgpu
   (Vulkan, Metal, DX12; WebGPU in a browser), not Bevy or Godot. What's
   open is a game's own shaders: s&box compiles them with the closed
   `vfx_vulkan`, and so far each one drawn here is ported to WGSL by hand.
