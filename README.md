@@ -51,6 +51,9 @@ Works, on this library, with none of Facepunch's downloads:
   on this library (`tools/graphs`); skeletons and clips from their FBX files
   by `tools/content`. All ten of Grubs' graphs, nine skeletons and 54 clips
   compile. See "AnimGraph 2", below, for what was checked and what isn't there
+- **sound** (`engine2/src/sound.rs`): a player hears the game, and a
+  microphone is heard and sent. s&box mixes in C#; the sound card, the files,
+  the decoders and voices' Opus are this library's. See "What a player hears"
 
 Doesn't yet, or isn't known to:
 
@@ -72,8 +75,6 @@ Doesn't yet, or isn't known to:
   shaders. Whether a real GPU minds isn't known. Grubs was seen with
   `game/core/shaders/ui/ui_filter.shader_c` moved away, its filtered panels
   missing or drawn over others
-- **sound**: s&box mixes in C# and wants a device to play to
-  (`AudioNative`): not answered yet, so a client is silent
 - **the rest of AnimGraph 2** (below): aim IK, warps, events in clips that a
   graph asks about, morphs, and recording
 - **Sandbox** (`SANDBOX_COMMIT`, `tools/fullgame.sh`), the Windows build and `tools/build.sh`'s packages
@@ -1759,31 +1760,47 @@ Sandbox's zoo, hosted and joined as above, asks for none.
 
 ## What a player hears
 
-`engine2/src/audio.rs`. s&box mixes in C# (`Sandbox.Audio.MixingThread`);
-native reads its sounds, keeps its buffers, paces it and takes the mix.
+`engine2/src/sound.rs`, and what of `audio.rs` s&box still asks for. s&box
+mixes in C# (`Sandbox.Audio`), and native has the ends of it:
 
-- **The device**: stereo at 44.1 kHz. A thread asks managed for each 512
-  samples (`MixOneBuffer`) at the pace a sound card plays them, and takes
-  what managed sends back (`SendOutput`): to the sound card (below), and
-  to a WAV file at `ENGINE2_AUDIO_CAPTURE`. A dedicated server mixes
-  nothing.
-- **Sounds**: a compiled sound (`.vsnd_c`: rate, format, channels, loop
-  and length in its DATA block, the samples after the resource), or a
-  project's source (`.wav`, `.mp3`, decoded in pure Rust), read once.
-- **Voices**: each playing sound's mixer reads it 512 samples at a time
-  at the pitch managed asks (between samples, linearly), loops where the
-  sound says, waits out a delay, stops at an end.
+- **The sound card** (`AudioNative`), through SDL3, which s&box's client has
+  for its window: stereo at 44.1 kHz, managed keeping a little ahead and asked
+  for more (`OnDemand`) when the card runs short. `ENGINE2_AUDIO_DEVICE=none`
+  for no card. `ENGINE2_AUDIO_CAPTURE` names a WAV file for what's played,
+  with a card or without. A dedicated server opens nothing.
+- **Files** (`AudioRead`): a compiled sound (`.vsnd_c`), or, where a project
+  has only its source, that: MP3 and Ogg as they are, WAV as 16-bit samples,
+  with its `.meta`'s loop, gain and mono. Nothing has to be compiled first.
+- **Decoders** (`AudioDecoder`), in pure Rust: MP3 (nanomp3), Ogg Vorbis
+  (lewton) and Opus (unsafe-libopus), a mixer's block at a time, from anywhere
+  in them. Games' own decoding (`SoundFile.FromMp3`, `FromOgg`, Opus packets)
+  uses the same.
+- **Voices** (`VoiceGlue`): a microphone through SDL3, and Opus both ways.
 - **Where it comes from**: Steam Audio's effects, simpler. The direct
   path (distance, air, what's in the way) as one gain where Steam Audio
   has a three-band EQ, gliding from buffer to buffer; a sound's direction
   as managed's own fallback pans it (`snd_steamaudio 0`), where Steam
-  Audio has an HRTF. Reverb and pathing add nothing yet.
+  Audio has an HRTF. Reverb and pathing add nothing yet, and a room's DSP
+  preset (Valve's, not open) lets the sound through as it is.
 
-Measured: a headless player of Sandbox's zoo, its mix captured, hears its
-weapon drawn (peak 0.31 in the first second) and, when its watcher plays
-Sandbox's own `rpg_shoot.sound` (a WAV source) where the camera is, the
-shot at 0.96, dying away over four seconds; the physgun's idle hum (an
-MP3 at 48 kHz) under it. Managed takes 0.3 ms of each buffer's 11.6.
+Checked:
+
+- a match of Grubs, played in a window with no card, its mix captured for
+  three minutes: its beach's ambience is there at the level its settings give
+  it, with nothing dropped (140 seconds of it on in 140), and a jump sounds
+  when space is pressed
+- from C#, with SDL writing to a file in a card's place: s&box's own test of
+  how far ahead it's filled, a sound played through its mixer arriving whole,
+  and a tone from a microphone through Opus and back
+- seeking to the sample in MP3 and Vorbis, near it in Opus (it has to
+  settle), Vorbis files of several streams, and what isn't what it says
+  refused (`cargo test`)
+- 19 MP3s s&box compiled: each as long, to the sample, as it says
+
+Not known, or not there: it hasn't been heard on a real card since s&box took
+its mixing into C#; no Opus sound s&box compiled was found, so how its seek
+table counts the encoder's lead-in is a guess; FLAC sources aren't read, nor
+`trimSilence` and `normalize`; lip sync and videos' sound aren't answered.
 Core's own sounds (footsteps, impacts) come only with Facepunch's closed
 download, and are not found.
 
@@ -1919,7 +1936,8 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `engine2/src/gpu.rs` | the render device as data: render attributes, GPU buffers, textures managed makes and samplers, bindless indices, scene views and managed layers, render contexts that record draws |
 | `engine2/src/render/ui.rs`, `ui.wgsl` | the UI: s&box's batched UI box shader ported to WGSL, its draws split where their images outgrow a draw's bindings |
 | `engine2/src/window.rs` | a client's window: SDL3's windows and events on winit, its swap chain a wgpu surface the main camera draws to |
-| `engine2/src/audio.rs` | sound: the device and its pace, sounds read and decoded, voices' mixers, mix buffers, Steam Audio's effects |
+| `engine2/src/sound.rs` | sound: the card and microphone (SDL3), sounds' files, decoders, voices' Opus |
+| `engine2/src/audio.rs` | WAV files, Steam Audio's effects, and the device, sounds and mixers of s&box before it mixed all in C# (unused now) |
 | `engine2/src/rendermesh.rs` | meshes made at runtime: MeshGlue's render meshes, their vertex and index buffers, managed's vertex layouts |
 | `engine2/src/assets/` | compiled Source 2 resources: the container (`resource.rs`), binary KeyValues 3 (`kv3.rs`) and as text (`kv3text.rs`), models (`model.rs`) and their animations (`anim.rs`), meshes' buffers (`mesh.rs`), textures (`texture.rs`), materials (`material.rs`), paks (`vpk.rs`), entity lumps (`entities.rs`) |
 | `engine2/src/render/` | what a client draws, begun: models on wgpu, with our own `complex` and `blendable` shaders (`shader.wgsl`) |
