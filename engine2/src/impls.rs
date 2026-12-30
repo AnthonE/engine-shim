@@ -481,6 +481,87 @@ pub unsafe fn CReverbEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CReverbEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CPathEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CPathEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
+/// A room's DSP preset (Valve's, not open): the sound goes through as it is.
+pub unsafe fn DspInstance_ProcessChannel(_p: usize, input: usize, output: usize, _channel: i32) {
+    if input != 0 && output != 0 { unsafe { core::ptr::copy(input as *const f32, output as *mut f32, audio::SAMPLES) } }
+}
+
+// what's played, decoded and said (sound.rs). An object here is its own box
+use crate::sound;
+fn boxed<T>(t: Option<T>) -> usize { t.map_or(0, |t| Box::into_raw(Box::new(t)) as usize) }
+unsafe fn unbox<T>(p: usize) { if p != 0 { drop(unsafe { Box::from_raw(p as *mut T) }) } }
+unsafe fn at_box<'a, T>(p: usize) -> Option<&'a mut T> { unsafe { (p as *mut T).as_mut() } }
+/// `n` of managed's, or none.
+unsafe fn lent<'a, T>(p: usize, n: i32) -> &'a [T] { if p == 0 || n <= 0 { &[] } else { unsafe { core::slice::from_raw_parts(p as *const T, n as usize) } } }
+unsafe fn lent_mut<'a, T>(p: usize, n: i32) -> &'a mut [T] { if p == 0 || n <= 0 { &mut [] } else { unsafe { core::slice::from_raw_parts_mut(p as *mut T, n as usize) } } }
+
+pub unsafe fn AudioNative_Initialize() -> i32 { sound::start() as i32 }
+pub unsafe fn AudioNative_Shutdown() { sound::stop() }
+pub unsafe fn AudioNative_Open(device: u32, rate: i32) -> usize { sound::open(device, rate) }
+pub unsafe fn AudioNative_Close(p: usize) { sound::close(p) }
+pub unsafe fn AudioNative_Resume(p: usize) -> i32 { sound::resume(p) as i32 }
+pub unsafe fn AudioNative_QueuedFrames(p: usize) -> i32 { sound::queued(p) }
+pub unsafe fn AudioNative_Submit(p: usize, samples: usize, frames: i32) { unsafe { sound::submit(p, samples, frames) } }
+pub unsafe fn AudioNative_ClearBuffer(p: usize) { sound::clear(p) }
+pub unsafe fn AudioNative_GetDevices(count: usize) -> usize { let mut n = 0; let p = sound::devices(&mut n); unsafe { out(count, if p == 0 { 0 } else { n }) }; p }
+pub unsafe fn AudioNative_FreeDevices(p: usize) { sound::free(p) }
+pub unsafe fn AudioNative_DeviceName(id: u32) -> Data { returned_text(&sound::device_name(id)) }
+
+pub unsafe fn AudioRead_Begin(path: usize) -> usize { boxed(Some(sound::Read::begin(unsafe { read(path) }))) }
+pub unsafe fn AudioRead_IsComplete(p: usize) -> i32 { unsafe { at_box::<sound::Read>(p) }.is_none_or(|r| r.done().is_some()) as i32 }
+pub unsafe fn AudioRead_Size(p: usize) -> i32 { unsafe { at_box::<sound::Read>(p) }.and_then(|r| r.done().map(|b| b.len() as i32)).unwrap_or(0) }
+pub unsafe fn AudioRead_CopyTo(p: usize, into: usize, n: i32) -> i32 {
+    let Some(b) = unsafe { at_box::<sound::Read>(p) }.and_then(|r| r.done()).filter(|b| into != 0 && b.len() == n.max(0) as usize) else { return 0 };
+    unsafe { lent_mut(into, n) }.copy_from_slice(b);
+    1
+}
+pub unsafe fn AudioRead_Dispose(p: usize) { unsafe { unbox::<sound::Read>(p) } }
+
+/// Its bytes are managed's, kept where they are for as long as the decoder is.
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn AudioDecoder_Open(format: i32, rate: i32, channels: i32, frames: i32, data: usize, bytes: i32, header: usize, header_size: i32, seek: usize, count: i32) -> usize {
+    boxed(unsafe { sound::Decoder::open(format, rate, channels, frames, lent(data, bytes), lent(header, header_size), lent(seek, count)) })
+}
+pub unsafe fn AudioDecoder_Seek(p: usize, frame: i32) -> i32 { unsafe { at_box::<sound::Decoder>(p) }.is_some_and(|d| d.seek(frame.max(0) as usize)) as i32 }
+pub unsafe fn AudioDecoder_Read(p: usize, into: usize, frames: i32) -> i32 { unsafe { at_box::<sound::Decoder>(p) }.map_or(0, |d| { let c = d.channels(); d.read(unsafe { lent_mut(into, frames.saturating_mul(c)) }) as i32 }) }
+pub unsafe fn AudioDecoder_Dispose(p: usize) { unsafe { unbox::<sound::Decoder>(p) } }
+
+pub unsafe fn OpusDecoder_Open(rate: i32, channels: i32) -> usize { boxed(sound::Live::new(rate, channels)) }
+pub unsafe fn OpusDecoder_Decode(p: usize, packet: usize, bytes: i32, into: usize, most: i32) -> i32 { unsafe { at_box::<sound::Live>(p) }.map_or(-1, |d| { let c = d.channels(); unsafe { d.decode(lent(packet, bytes), lent_mut(into, most.saturating_mul(c))) } }) }
+pub unsafe fn OpusDecoder_Close(p: usize) { unsafe { unbox::<sound::Live>(p) } }
+
+pub unsafe fn VoiceGlue_GetRecordingDeviceCount() -> i32 { sound::microphones().len() as i32 }
+pub unsafe fn VoiceGlue_GetRecordingDeviceName(i: i32) -> Data { returned_text(&at(&sound::microphones(), i).map(|&m| sound::device_name(m)).unwrap_or_default()) }
+pub unsafe fn VoiceGlue_GetDefaultRecordingDeviceName() -> Data { returned_text(&sound::default_microphone()) }
+pub unsafe fn VoiceGlue_OpenCapture(name: usize, rate: i32) -> usize { sound::listen(&unsafe { read(name) }, rate) }
+pub unsafe fn VoiceGlue_CloseCapture(p: usize) { sound::close(p) }
+pub unsafe fn VoiceGlue_ReadCapture(p: usize, into: usize, most: i32) -> i32 { sound::heard(p, into, most) }
+pub unsafe fn VoiceGlue_CreateEncoder(rate: i32, bitrate: i32) -> usize { boxed(sound::Encoder::new(rate, bitrate)) }
+pub unsafe fn VoiceGlue_DestroyEncoder(p: usize) { unsafe { unbox::<sound::Encoder>(p) } }
+pub unsafe fn VoiceGlue_Encode(p: usize, samples: usize, n: i32, into: usize, most: i32) -> i32 { unsafe { at_box::<sound::Encoder>(p) }.map_or(-1, |e| unsafe { e.encode(lent(samples, n), lent_mut(into, most)) }) }
+pub unsafe fn VoiceGlue_CreateDecoder(rate: i32) -> usize { boxed(sound::Live::new(rate, 1)) }
+pub unsafe fn VoiceGlue_DestroyDecoder(p: usize) { unsafe { unbox::<sound::Live>(p) } }
+pub unsafe fn VoiceGlue_Decode(p: usize, data: usize, bytes: i32, into: usize, most: i32) -> i32 { unsafe { OpusDecoder_Decode(p, data, bytes, into, most) } }
+
+/// A whole file decoded for managed (SoundFile.FromMp3, FromOgg): 16-bit samples.
+#[derive(Default)]
+struct Pcm { bytes: Vec<u8> }
+pub unsafe fn CSmplPCMWvDt_Create() -> usize { boxed(Some(Pcm::default())) }
+pub unsafe fn CSmplPCMWvDt_Dispose(p: usize) { unsafe { unbox::<Pcm>(p) } }
+unsafe fn parsed(p: usize, s: Option<(u32, usize, Vec<i16>)>) -> i32 {
+    let (Some(pcm), Some((rate, channels, samples))) = (unsafe { at_box::<Pcm>(p) }, s) else { return 0 };
+    let frames = samples.len() / channels.max(1);
+    if frames == 0 || rate == 0 { return 0; }
+    use crate::slots::*;
+    for (key, v) in [(PROP__CSmplPCMWvDt_m_nFormat, 1), (PROP__CSmplPCMWvDt_m_nSampleRate, rate), (PROP__CSmplPCMWvDt_m_nChannels, channels as u32), (PROP__CSmplPCMWvDt_m_nSampleCount, frames as u32), (PROP__CSmplPCMWvDt_m_nBits, 16)] { crate::state::set(p, key, v); }
+    crate::state::set(p, PROP__CSmplPCMWvDt_m_flDuration, frames as f32 / rate as f32);
+    pcm.bytes = samples.iter().flat_map(|s| s.to_le_bytes()).collect();
+    1
+}
+pub unsafe fn CSmplPCMWvDt_ParseMP3File(p: usize, data: usize, n: i32) { unsafe { parsed(p, sound::mp3(lent(data, n))) }; }
+pub unsafe fn CSmplPCMWvDt_ParseOGGFile(p: usize, data: usize, n: i32) -> i32 { unsafe { parsed(p, sound::vorbis(lent(data, n))) } }
+pub unsafe fn CSmplPCMWvDt_TakePCMData(p: usize) -> Data { returned_bytes(unsafe { at_box::<Pcm>(p) }.map(|p| std::mem::take(&mut p.bytes)).unwrap_or_default()) }
+
 /// Reverb and pathing: nothing added (their output silent, never stale).
 unsafe fn silent(output: usize) {
     let Some(mut o) = (unsafe { audio::view(output) }) else { return };

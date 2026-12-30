@@ -1,19 +1,7 @@
-//! Sound: s&box mixes in C# (Sandbox.Audio.MixingThread), and native gives
-//! it what to mix with and where to send it.
-//!
-//! - **The device.** Stereo at 44.1 kHz. A thread of ours asks managed for
-//!   each 512 samples (`MixOneBuffer`) as a sound card would, at the pace
-//!   it plays them; managed mixes its voices and sends the mix back
-//!   (`SendOutput`). Where it goes: a WAV file at `ENGINE2_AUDIO_CAPTURE`,
-//!   else nowhere yet (the client's window will bring a sound card).
-//! - **Sounds** (`CSfxTable`): a compiled sound (`.vsnd_c`: a header in its
-//!   DATA block, the samples after the resource) or, in a project, its
-//!   source (`.wav`, `.mp3`), decoded once into floats.
-//! - **Mixers** (`CAudioMixer`): a voice's place in its sound, read 512
-//!   samples at a time at a pitch (linear between samples), looping where
-//!   the sound says, waiting out a delay, stopping at an end.
-//! - **Mix buffers** (`CAudioMixBuffer`, `CAudioMixDeviceBuffers`): 512
-//!   floats each, managed's to fill through their pointer, mixed here.
+//! Sound as s&box had it until it took all its mixing into C# (December
+//! 2026). What it still asks for: Steam Audio's effects, and WAV files read
+//! and written; sound.rs has the rest. What it doesn't: the device's pace, the
+//! sounds and the mixers here, kept with the renderer that ran with them.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -141,10 +129,9 @@ pub fn wav(bytes: &[u8]) -> Result<Sound, String> {
 
 /// An MP3: stereo as it decodes, kept mono if it's mono.
 pub fn mp3(bytes: &[u8]) -> Result<Sound, String> {
-    let (header, samples) = puremp3::read_mp3(bytes).map_err(|e| format!("mp3: {e:?}"))?;
-    let mono = matches!(header.channels, puremp3::Channels::Mono);
-    let data: Vec<f32> = if mono { samples.map(|(l, _)| l).collect() } else { samples.flat_map(|(l, r)| [l, r]).collect() };
-    Ok(Sound { rate: header.sample_rate.hz(), channels: if mono { 1 } else { 2 }, format: MP3, data, ..Default::default() })
+    let d = nanomp3::decode_all::<f32>(bytes);
+    let channels = d.channels.ok_or("mp3: nothing in it")?.num() as usize;
+    Ok(Sound { rate: d.sample_rate, channels, format: MP3, data: d.samples, ..Default::default() })
 }
 
 /// A sound by its game path (`sounds/x.vsnd`): compiled, or its source.

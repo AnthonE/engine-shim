@@ -44,8 +44,13 @@ meshopt = "0.7"
 texture2ddecoder = "0.1.2"
 # A texture's mips compressed with zstd (pure Rust, so wasm too).
 ruzstd = "0.8"
-# Sound: MP3 decoded in pure Rust (a project's sources; compiled sounds are PCM).
-puremp3 = "0.1"
+# Sound, all pure Rust: MP3 (minimp3's port: trimmed as the encoder says, sought
+# to the sample), Ogg Vorbis, and Opus, which voices are too (libopus's port).
+nanomp3 = "0.2"
+lewton = "0.10"
+unsafe-libopus = "0.2"
+# SDL3, which s&box's client brings, found as it runs: the sound card.
+libloading = "0.8"
 # A pose as matrices (standin.rs), and what drawing computes with.
 glam = "0.30"
 # Drawing (feature "render"): wgpu (Vulkan, Metal, DX12, GL; WebGPU in a

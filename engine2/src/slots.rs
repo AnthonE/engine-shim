@@ -1114,27 +1114,27 @@ pub struct S_b2Hull {
 }
 const _: () = assert!(core::mem::size_of::<S_b2Hull>() == 68);
 
-unsafe extern "C" fn s1(_a0: i32, _a1: i32, _a2: i32, _a3: i32, _a4: usize, _a5: i32, _a6: usize, _a7: i32, _a8: usize, _a9: i32) -> usize { hit(1); crate::trace::object(1) }
-unsafe extern "C" fn s2(_a0: usize, _a1: i32) -> i32 { hit(2); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s3(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(3); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s4(_a0: usize) { hit(4);  }
-unsafe extern "C" fn s5() -> i32 { hit(5); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s6() { hit(6);  }
-unsafe extern "C" fn s7(_a0: u32, _a1: i32) -> usize { hit(7); crate::trace::object(7) }
-unsafe extern "C" fn s8(_a0: usize) { hit(8);  }
-unsafe extern "C" fn s9(_a0: usize) -> i32 { hit(9); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s10(_a0: usize) -> i32 { hit(10); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s11(_a0: usize, _a1: usize, _a2: i32) { hit(11);  }
-unsafe extern "C" fn s12(_a0: usize) { hit(12);  }
-unsafe extern "C" fn s13(_a0: usize) -> usize { hit(13); crate::trace::object(13) }
-unsafe extern "C" fn s14(_a0: usize) { hit(14);  }
-unsafe extern "C" fn s15(_a0: u32) -> S_Sandbox_InteropData { hit(15); crate::trace::text(0) }
+unsafe extern "C" fn s1(_a0: i32, _a1: i32, _a2: i32, _a3: i32, _a4: usize, _a5: i32, _a6: usize, _a7: i32, _a8: usize, _a9: i32) -> usize { hit(1); unsafe { crate::impls::AudioDecoder_Open(_a0, _a1, _a2, _a3, _a4, _a5, _a6, _a7, _a8, _a9) } }
+unsafe extern "C" fn s2(_a0: usize, _a1: i32) -> i32 { hit(2); unsafe { crate::impls::AudioDecoder_Seek(_a0, _a1) } }
+unsafe extern "C" fn s3(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(3); unsafe { crate::impls::AudioDecoder_Read(_a0, _a1, _a2) } }
+unsafe extern "C" fn s4(_a0: usize) { hit(4); unsafe { crate::impls::AudioDecoder_Dispose(_a0) } }
+unsafe extern "C" fn s5() -> i32 { hit(5); unsafe { crate::impls::AudioNative_Initialize() } }
+unsafe extern "C" fn s6() { hit(6); unsafe { crate::impls::AudioNative_Shutdown() } }
+unsafe extern "C" fn s7(_a0: u32, _a1: i32) -> usize { hit(7); unsafe { crate::impls::AudioNative_Open(_a0, _a1) } }
+unsafe extern "C" fn s8(_a0: usize) { hit(8); unsafe { crate::impls::AudioNative_Close(_a0) } }
+unsafe extern "C" fn s9(_a0: usize) -> i32 { hit(9); unsafe { crate::impls::AudioNative_Resume(_a0) } }
+unsafe extern "C" fn s10(_a0: usize) -> i32 { hit(10); unsafe { crate::impls::AudioNative_QueuedFrames(_a0) } }
+unsafe extern "C" fn s11(_a0: usize, _a1: usize, _a2: i32) { hit(11); unsafe { crate::impls::AudioNative_Submit(_a0, _a1, _a2) } }
+unsafe extern "C" fn s12(_a0: usize) { hit(12); unsafe { crate::impls::AudioNative_ClearBuffer(_a0) } }
+unsafe extern "C" fn s13(_a0: usize) -> usize { hit(13); unsafe { crate::impls::AudioNative_GetDevices(_a0) } }
+unsafe extern "C" fn s14(_a0: usize) { hit(14); unsafe { crate::impls::AudioNative_FreeDevices(_a0) } }
+unsafe extern "C" fn s15(_a0: u32) -> S_Sandbox_InteropData { hit(15); unsafe { crate::impls::AudioNative_DeviceName(_a0) } }
 unsafe extern "C" fn s16(_a0: usize) { hit(16);  }
-unsafe extern "C" fn s17(_a0: usize) -> usize { hit(17); crate::trace::object(17) }
-unsafe extern "C" fn s18(_a0: usize) -> i32 { hit(18); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s19(_a0: usize) -> i32 { hit(19); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s20(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(20); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s21(_a0: usize) { hit(21);  }
+unsafe extern "C" fn s17(_a0: usize) -> usize { hit(17); unsafe { crate::impls::AudioRead_Begin(_a0) } }
+unsafe extern "C" fn s18(_a0: usize) -> i32 { hit(18); unsafe { crate::impls::AudioRead_IsComplete(_a0) } }
+unsafe extern "C" fn s19(_a0: usize) -> i32 { hit(19); unsafe { crate::impls::AudioRead_Size(_a0) } }
+unsafe extern "C" fn s20(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(20); unsafe { crate::impls::AudioRead_CopyTo(_a0, _a1, _a2) } }
+unsafe extern "C" fn s21(_a0: usize) { hit(21); unsafe { crate::impls::AudioRead_Dispose(_a0) } }
 unsafe extern "C" fn s22(_a0: usize) -> usize { hit(22); _a0 }
 unsafe extern "C" fn s23(_a0: usize) -> usize { hit(23); _a0 }
 unsafe extern "C" fn s24(_a0: usize) -> usize { hit(24); crate::anim2::builder::node(_a0, "CAimIKNode") }
@@ -2371,11 +2371,11 @@ unsafe extern "C" fn s1254(_a0: usize) -> usize { hit(1254); _a0 }
 unsafe extern "C" fn s1255(_a0: usize) -> usize { hit(1255); crate::anim2::builder::node(_a0, "CSelectorNode") }
 unsafe extern "C" fn s1256(_a0: usize) -> usize { hit(1256); crate::anim2::builder::part(_a0, "m_conditionNodeIndices") }
 unsafe extern "C" fn s1257(_a0: usize) -> usize { hit(1257); crate::anim2::builder::part(_a0, "m_optionNodeIndices") }
-unsafe extern "C" fn s1258() -> usize { hit(1258); crate::trace::object(1258) }
-unsafe extern "C" fn s1259(_a0: usize) { hit(1259);  }
-unsafe extern "C" fn s1260(_a0: usize, _a1: usize, _a2: i32) { hit(1260);  }
-unsafe extern "C" fn s1261(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(1261); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s1262(_a0: usize) -> S_Sandbox_InteropData { hit(1262); crate::trace::text(0) }
+unsafe extern "C" fn s1258() -> usize { hit(1258); unsafe { crate::impls::CSmplPCMWvDt_Create() } }
+unsafe extern "C" fn s1259(_a0: usize) { hit(1259); unsafe { crate::impls::CSmplPCMWvDt_Dispose(_a0) } }
+unsafe extern "C" fn s1260(_a0: usize, _a1: usize, _a2: i32) { hit(1260); unsafe { crate::impls::CSmplPCMWvDt_ParseMP3File(_a0, _a1, _a2) } }
+unsafe extern "C" fn s1261(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(1261); unsafe { crate::impls::CSmplPCMWvDt_ParseOGGFile(_a0, _a1, _a2) } }
+unsafe extern "C" fn s1262(_a0: usize) -> S_Sandbox_InteropData { hit(1262); unsafe { crate::impls::CSmplPCMWvDt_TakePCMData(_a0) } }
 unsafe extern "C" fn s1263(_a0: usize) -> u32 { hit(1263); crate::state::get::<u32>(_a0, 34) }
 unsafe extern "C" fn s1264(_a0: usize, _a1: u32) { hit(1264); crate::state::set(_a0, 34, _a1) }
 unsafe extern "C" fn s1265(_a0: usize) -> u32 { hit(1265); crate::state::get::<u32>(_a0, 35) }
@@ -2779,7 +2779,7 @@ unsafe extern "C" fn s1662(_a0: usize) -> S_Sandbox_InteropData { hit(1662); cra
 unsafe extern "C" fn s1663(_a0: usize) -> i64 { hit(1663); unsafe { core::mem::zeroed() } }
 unsafe extern "C" fn s1664(_a0: i32, _a1: i32, _a2: usize, _a3: usize) -> usize { hit(1664); crate::trace::object(1664) }
 unsafe extern "C" fn s1665(_a0: usize) { hit(1665);  }
-unsafe extern "C" fn s1666(_a0: usize, _a1: usize, _a2: usize, _a3: i32) { hit(1666);  }
+unsafe extern "C" fn s1666(_a0: usize, _a1: usize, _a2: usize, _a3: i32) { hit(1666); unsafe { crate::impls::DspInstance_ProcessChannel(_a0, _a1, _a2, _a3) } }
 unsafe extern "C" fn s1667(_a0: usize) -> usize { hit(1667); unsafe { crate::impls::EngineGlue_JsonToKeyValues3(_a0) } }
 unsafe extern "C" fn s1668(_a0: usize) -> S_Sandbox_InteropData { hit(1668); crate::trace::text(0) }
 unsafe extern "C" fn s1669(_a0: usize) -> S_Sandbox_InteropData { hit(1669); crate::trace::text(unsafe { crate::impls::EngineGlue_KeyValues3ToJson(_a0) }) }
@@ -3310,9 +3310,9 @@ unsafe extern "C" fn s2193(_a0: usize) -> usize { hit(2193); crate::trace::objec
 unsafe extern "C" fn s2194(_a0: usize, _a1: i32, _a2: usize, _a3: i32, _a4: usize) { hit(2194);  }
 unsafe extern "C" fn s2195(_a0: usize, _a1: usize, _a2: i64) { hit(2195); unsafe { crate::impls::NativeLowLevel_Copy(_a0, _a1, _a2) } }
 unsafe extern "C" fn s2196(_a0: usize, _a1: i32, _a2: u32) -> u64 { hit(2196); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2197(_a0: i32, _a1: i32) -> usize { hit(2197); crate::trace::object(2197) }
-unsafe extern "C" fn s2198(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2198); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2199(_a0: usize) { hit(2199);  }
+unsafe extern "C" fn s2197(_a0: i32, _a1: i32) -> usize { hit(2197); unsafe { crate::impls::OpusDecoder_Open(_a0, _a1) } }
+unsafe extern "C" fn s2198(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2198); unsafe { crate::impls::OpusDecoder_Decode(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s2199(_a0: usize) { hit(2199); unsafe { crate::impls::OpusDecoder_Close(_a0) } }
 unsafe extern "C" fn s2200(_a0: usize) -> S_PhysicsTrace_Result { hit(2200); unsafe { crate::impls::PhysicsTrace_Trace(_a0) } }
 unsafe extern "C" fn s2201(_a0: usize, _a1: usize) { hit(2201); unsafe { crate::impls::PhysicsTrace_TraceAll(_a0, _a1) } }
 unsafe extern "C" fn s2202(_a0: usize, _a1: usize, _a2: usize) -> S_PhysicsTrace_Result { hit(2202); unsafe { crate::impls::PhysicsTrace_TraceAgainstCapsule(_a0, _a1, _a2) } }
@@ -3683,18 +3683,18 @@ unsafe extern "C" fn s2566(_a0: usize) -> S_Transform { hit(2566); crate::state:
 unsafe extern "C" fn s2567(_a0: usize, _a1: usize) { hit(2567); unsafe { crate::state::set_from::<S_Transform>(_a0, 143, _a1) } }
 unsafe extern "C" fn s2568(_a0: usize) -> S_Transform { hit(2568); crate::state::get::<S_Transform>(_a0, 144) }
 unsafe extern "C" fn s2569(_a0: usize, _a1: usize) { hit(2569); unsafe { crate::state::set_from::<S_Transform>(_a0, 144, _a1) } }
-unsafe extern "C" fn s2570() -> i32 { hit(2570); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2571(_a0: i32) -> S_Sandbox_InteropData { hit(2571); crate::trace::text(0) }
-unsafe extern "C" fn s2572() -> S_Sandbox_InteropData { hit(2572); crate::trace::text(0) }
-unsafe extern "C" fn s2573(_a0: usize, _a1: i32) -> usize { hit(2573); crate::trace::object(2573) }
-unsafe extern "C" fn s2574(_a0: usize) { hit(2574);  }
-unsafe extern "C" fn s2575(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(2575); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2576(_a0: i32, _a1: i32) -> usize { hit(2576); crate::trace::object(2576) }
-unsafe extern "C" fn s2577(_a0: usize) { hit(2577);  }
-unsafe extern "C" fn s2578(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2578); unsafe { core::mem::zeroed() } }
-unsafe extern "C" fn s2579(_a0: i32) -> usize { hit(2579); crate::trace::object(2579) }
-unsafe extern "C" fn s2580(_a0: usize) { hit(2580);  }
-unsafe extern "C" fn s2581(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2581); unsafe { core::mem::zeroed() } }
+unsafe extern "C" fn s2570() -> i32 { hit(2570); unsafe { crate::impls::VoiceGlue_GetRecordingDeviceCount() } }
+unsafe extern "C" fn s2571(_a0: i32) -> S_Sandbox_InteropData { hit(2571); unsafe { crate::impls::VoiceGlue_GetRecordingDeviceName(_a0) } }
+unsafe extern "C" fn s2572() -> S_Sandbox_InteropData { hit(2572); unsafe { crate::impls::VoiceGlue_GetDefaultRecordingDeviceName() } }
+unsafe extern "C" fn s2573(_a0: usize, _a1: i32) -> usize { hit(2573); unsafe { crate::impls::VoiceGlue_OpenCapture(_a0, _a1) } }
+unsafe extern "C" fn s2574(_a0: usize) { hit(2574); unsafe { crate::impls::VoiceGlue_CloseCapture(_a0) } }
+unsafe extern "C" fn s2575(_a0: usize, _a1: usize, _a2: i32) -> i32 { hit(2575); unsafe { crate::impls::VoiceGlue_ReadCapture(_a0, _a1, _a2) } }
+unsafe extern "C" fn s2576(_a0: i32, _a1: i32) -> usize { hit(2576); unsafe { crate::impls::VoiceGlue_CreateEncoder(_a0, _a1) } }
+unsafe extern "C" fn s2577(_a0: usize) { hit(2577); unsafe { crate::impls::VoiceGlue_DestroyEncoder(_a0) } }
+unsafe extern "C" fn s2578(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2578); unsafe { crate::impls::VoiceGlue_Encode(_a0, _a1, _a2, _a3, _a4) } }
+unsafe extern "C" fn s2579(_a0: i32) -> usize { hit(2579); unsafe { crate::impls::VoiceGlue_CreateDecoder(_a0) } }
+unsafe extern "C" fn s2580(_a0: usize) { hit(2580); unsafe { crate::impls::VoiceGlue_DestroyDecoder(_a0) } }
+unsafe extern "C" fn s2581(_a0: usize, _a1: usize, _a2: i32, _a3: usize, _a4: i32) -> i32 { hit(2581); unsafe { crate::impls::VoiceGlue_Decode(_a0, _a1, _a2, _a3, _a4) } }
 unsafe extern "C" fn s2582() -> S_Sandbox_InteropData { hit(2582); crate::trace::text(0) }
 unsafe extern "C" fn s2583() { hit(2583);  }
 unsafe extern "C" fn s2584() { hit(2584); unsafe { crate::impls::g_pngnSrvcMgr_ExitMainLoop() } }

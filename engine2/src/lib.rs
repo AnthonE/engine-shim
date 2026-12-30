@@ -27,6 +27,7 @@ mod physics;
 pub mod relay;
 mod audio;
 mod gpu;
+mod sound;
 mod sprites;
 mod lines;
 #[cfg(feature = "render")]
