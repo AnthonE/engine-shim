@@ -39,9 +39,11 @@ Works, on this library, with none of Facepunch's downloads:
 - **models of mesh files**: `tools/content` compiles FBX, OBJ and DMX, with
   their bones and skins, body groups, skins, attachments, painted blends and
   collision. Checked against 98 of Grubs' models as s&box compiled them (its
-  package of May, from the sources of that day): vertices, normals, uvs,
-  weights, skeletons, triangles' facing, masks and attachments agree on all
-  98, and collision on all but four hulls, simplified another way
+  package of May, from the sources of that day), 300 vertices a mesh and 60
+  triangles a model: places, uvs, weights, skeletons, which way triangles
+  face, masks and attachments agree on all 98 (a mesh in fifty vertices may
+  miss one), and collision on all but four hulls, simplified another way.
+  Normals were compared only where s&box left them uncompressed, on a few
 
 Doesn't yet, or isn't known to:
 
