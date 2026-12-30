@@ -44,6 +44,13 @@ Works, on this library, with none of Facepunch's downloads:
   face, masks and attachments agree on all 98 (a mesh in fifty vertices may
   miss one), and collision on all but four hulls, simplified another way.
   Normals were compared only where s&box left them uncompressed, on a few
+- **animations** (`engine2/src/anim2/`): s&box's new animation graphs
+  (AnimGraph 2) compiled, loaded and run, and so Grubs' grubs, drawn in a
+  match, stand, crawl, fall, slump when hurt and hold and aim a bazooka.
+  A graph is compiled by s&box's own compiler, out of its editor's source,
+  on this library (`tools/graphs`); skeletons and clips from their FBX files
+  by `tools/content`. All ten of Grubs' graphs, nine skeletons and 54 clips
+  compile. See "AnimGraph 2", below, for what was checked and what isn't there
 
 Doesn't yet, or isn't known to:
 
@@ -51,8 +58,9 @@ Doesn't yet, or isn't known to:
   and `render/`) drew the scene native kept. Native keeps none now, so it
   doesn't build against this s&box; the `render` feature is off by default.
   What it did is in the sections below, and builds at 7336e94
-- **what `tools/content` leaves out**: animations (a grub stands in its bind
-  pose), hitboxes, jiggle bones, game data, an FBX's vertex colours, a sky's
+- **what `tools/content` leaves out**: a model's own old-style animations
+  (the sequences in a `.vmdl`), a clip's events, root motion and loop
+  smoothing, hitboxes, jiggle bones, game data, an FBX's vertex colours, a sky's
   cubemap, and levels of detail s&box would simplify (the whole mesh is drawn
   at every one). Each model says what it's without
 - **s&box's own models and images**: its repository names 5,185 mesh files and
@@ -66,8 +74,8 @@ Doesn't yet, or isn't known to:
   missing or drawn over others
 - **sound**: s&box mixes in C# and wants a device to play to
   (`AudioNative`): not answered yet, so a client is silent
-- **models**: `ModelAnimationInstance` (a model's pose) is ported and
-  tested by itself, not yet seen in a game. s&box's new animation graphs (`HAnimGraph2`) are stubs
+- **the rest of AnimGraph 2** (below): aim IK, warps, events in clips that a
+  graph asks about, morphs, and recording
 - **Sandbox** (`SANDBOX_COMMIT`, `tools/fullgame.sh`), the Windows build and `tools/build.sh`'s packages
   haven't been tried on it
 - **a game's code isn't sandboxed.** s&box now sandboxes games with its own
@@ -549,7 +557,7 @@ from where it rested (9 from its graph's pose, 24 to 30 from its bind
 pose), and a shot where it is hits `hand_R`. A player joins and stands as
 before.
 
-**Animation graphs** (`engine2/src/animgraph.rs`). A model's graph (the
+**Animation graphs** (`engine2/src/animgraph.rs`), s&box's first kind. A model's graph (the
 `.vanmgrph` its key values name, or one managed sets) is read from its
 KV3, the editor's own graph: its parameters, which managed lists and sets
 (`AnimVariant`s, a trigger resetting itself once seen), and its nodes,
@@ -568,6 +576,45 @@ the hand it's for swings out furthest, and both come back to rest. Under
 the real server (the watcher, from tick 40): managed finds the graph (73
 parameters), sets a weapon's speeds and `b_attack` through the shim, and
 each attack swings a hand 9 to 11 out, left or right as the graph picks.
+
+**AnimGraph 2** (`engine2/src/anim2/`), s&box's animation graphs since: a
+skeleton (`.skel`), clips made on it (`.anim`) and a graph of nodes (`.ag`),
+none of them the model's. Written from what s&box publishes: its
+`GraphBuilder` and editor nodes, which say what each setting does, and its
+tests, which say what comes out. Its native code for it isn't open, so where
+neither says, this does what seemed right. `def.rs` reads a compiled graph and
+refuses one that makes no sense; `run.rs` runs it: values, clips, 1D, 2D and
+speed blends kept in step by sync events (`track.rs`), selectors, state
+machines (transitions within transitions, matched in time or in step, forced),
+layers and masks, look-at, two-bone and foot IK (`ik.rs`), graphs within
+graphs, triggers and tags. `builder.rs` is the native half of `GraphBuilder`,
+`SkeletonBuilder` and `ClipBuilder`: 759 slots `gen/` routes to it by the
+names in s&box's definitions.
+
+Checked:
+
+- s&box's own tests of it, ported and passing on a skeleton made here
+  (theirs want Citizen): transitions from the frame they're taken on, a blend
+  in step that's over before its source starts again, clips played backwards,
+  what a hand reaches with an offset on its target, where a head looks, nine
+  ways, and what a damaged clip must not read
+- the clips Grubs' grub plays, against the same clips as s&box compiled them
+  (its package of May, sources of that day; `clips_are_as_the_engine_compiled_them`):
+  of 39, 36 have every bone within 0.05 units and half a degree in every
+  frame, one is 1.2 degrees off in one frame, and two weren't the same kind
+  then (added now, whole before)
+- Grubs' graphs under inputs put to them at random for 20 s each: the grub's
+  630 nodes take some 25 us an update, and each input plays the clip its name
+  says (falling `mid_air`, sliding `damage_slide`). Whether s&box blends to the
+  very same pose isn't known: nobody has run both
+- in a match, six grubs before a player's camera, each held in a state. A
+  grub driven by keys wasn't seen moving: drawn in software, a frame of
+  Grubs takes seconds
+
+Not there: aim IK and warps pass their clip through, a chain isn't turned with
+its two-bone target, clips have no foot, curve, ID or transition events for a
+graph to ask about, high detail bones are always moved, and a resource is
+found by its path only, not its GUID.
 
 **Animation events and tags.** A clip's events (its `m_eventArray`: a
 footstep, a sound, a body group set, each at a cycle with KV3 data) fire
@@ -624,7 +671,7 @@ SBOX=../sbox-public sh spike.sh 300 +shimgame $PWD/../sandbox/sandbox.sbproj +sh
 
 What the game's components still can't do:
 
-- **Animation graphs' rest.** IK, look-at and foot locks aren't solved
+- **The first animation graphs' rest.** IK, look-at and foot locks aren't solved
   (their input passes through) and root motion isn't taken out. Nobody
   has compared a pose with Facepunch's engine: a graph runs as its nodes
   are read here. Footsteps, the events a player's walk would fire, are
@@ -1866,7 +1913,8 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `engine2/src/physics.rs` | physics on Rapier: worlds, bodies, shapes, the step and what touched, collision rules, traces and queries |
 | `engine2/src/surfaces.rs` | surfaces: what shapes are made of, by index and by name, and what each does to them |
 | `engine2/src/physics/joints.rs` | joints: s&box's nine kinds as Rapier's generic joint, and when they break |
-| `engine2/src/animgraph.rs` | animation graphs: read from their KV3, and run per scene object |
+| `engine2/src/animgraph.rs` | animation graphs (the first kind, `.vanmgrph`): read from their KV3, and run per scene object |
+| `engine2/src/anim2/` | AnimGraph 2: skeletons, clips and graphs, built by managed (`builder.rs`) or read (`res.rs`, `def.rs`), and run (`run.rs`, `track.rs`, `ik.rs`) |
 | `engine2/src/models.rs` | models, built at runtime or read from their files: their bodies, hulls and meshes, the physics container managed reads back, polygon triangulation; what a builder is given (bones, attachments, mesh groups, hitboxes) as a file's model |
 | `engine2/src/gpu.rs` | the render device as data: render attributes, GPU buffers, textures managed makes and samplers, bindless indices, scene views and managed layers, render contexts that record draws |
 | `engine2/src/render/ui.rs`, `ui.wgsl` | the UI: s&box's batched UI box shader ported to WGSL, its draws split where their images outgrow a draw's bindings |
@@ -1898,7 +1946,8 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `tools/package.sh` | a package's files from sbox.game, at their game paths, for development (never committed) |
 | `tools/surfacerig.sh`, `tools/surfacerig/` | balls and boxes of core's surfaces, and how they bounce, slide, weigh and trace |
 | `tools/client.sh` | what a client that draws needs: meshoptimizer, Slang, the engine's shaders and content compiled |
-| `tools/content/` | compiles materials (s&box's own open `MaterialCompile`), the textures their shaders make of their images, and models of mesh files (FBX and OBJ through ufbx, DMX) or primitives |
+| `tools/content/` | compiles materials (s&box's own open `MaterialCompile`), the textures their shaders make of their images, models of mesh files (FBX and OBJ through ufbx, DMX) or primitives, and AnimGraph 2's skeletons and clips from FBX |
+| `tools/graphs/` | compiles animation graphs (`.ag`) with s&box's own compiler, built out of its editor's source, running on engine2 |
 | `tools/play.sh` | Sandbox hosted here and joined in a window: play it |
 | `tools/build.sh` | a game as a player installs it: one folder with the runtime, the engine and the game, and its `host` and `play` (Linux, or Windows cross-compiled) |
 | `tools/depot.py` | a build as the Elo Pros launcher installs it: its depot and manifest, and the files to serve |
