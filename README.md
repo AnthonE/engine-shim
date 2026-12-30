@@ -1776,12 +1776,15 @@ mixes in C# (`Sandbox.Audio`), and native has the ends of it:
   in them. Games' own decoding (`SoundFile.FromMp3`, `FromOgg`, Opus packets)
   uses the same.
 - **Voices** (`VoiceGlue`): a microphone through SDL3, and Opus both ways.
-- **Where it comes from**: Steam Audio's effects, simpler. The direct
-  path (distance, air, what's in the way) as one gain where Steam Audio
-  has a three-band EQ, gliding from buffer to buffer; a sound's direction
-  as managed's own fallback pans it (`snd_steamaudio 0`), where Steam
-  Audio has an HRTF. A DSP preset (Valve's, not open) lets the sound through
-  as it is.
+- **What's in its way** (`muffle.rs`): s&box traces the walls between a sound
+  and the ear, and the ways round them, and says how much of the lows, middles
+  and highs comes through; this takes off the rest, gliding a quarter of the
+  way each block as Steam Audio does. What's sent to a room's reverb goes
+  through the same. A wall is as thick to it as it is: past half a metre or so
+  of solid nothing comes through, by s&box's own count.
+- **Where it comes from** (`audio.rs`): a sound's direction as managed's own
+  fallback pans it (`snd_steamaudio 0`), where Steam Audio has an HRTF. A DSP
+  preset (Valve's, not open) lets the sound through as it is.
 - **Rooms** (`reverb.rs`): s&box traces rays about each sound and works out
   how long its room rings, low, middle and high, and how much of the sound to
   send; this rings that long, no louder or quieter of itself, each ear its
@@ -1803,14 +1806,17 @@ Checked:
   rings 0.80 s and 2.4 s in the lows and 0.61 and 1.56 in the highs, where the
   rooms' sizes and walls say 0.76, 2.6, 0.56 and 1.59. By itself
   (`cargo test`), five rooms' decays within a tenth and its level within 0.6 dB
+- noise in the same game through a thin wall: 15.0, 19.5 and 22.8 dB down at
+  400, 2,500 and 8,000 Hz, which is what s&box's table has for it. By itself, ten
+  walls and corners within half a dB in each band, no click as one comes or
+  goes, and a sound with nothing in its way untouched to the bit
 - seeking to the sample in MP3 and Vorbis, near it in Opus (it has to
   settle), Vorbis files of several streams, and what isn't what it says
   refused (`cargo test`)
 - 19 MP3s s&box compiled: each as long, to the sample, as it says
 
 Not known, or not there: how the reverb sounds beside s&box's own, which isn't
-open (its lengths and levels are s&box's, its texture is ours); walls muffle a
-sound evenly, not the highs more, and so what's sent to its room; it hasn't been heard on a real card since s&box took
+open (its lengths and levels are s&box's, its texture is ours); it hasn't been heard on a real card since s&box took
 its mixing into C#; no Opus sound s&box compiled was found, so how its seek
 table counts the encoder's lead-in is a guess; FLAC sources aren't read, nor
 `trimSilence` and `normalize`; lip sync and videos' sound aren't answered.
@@ -1950,8 +1956,9 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `engine2/src/render/ui.rs`, `ui.wgsl` | the UI: s&box's batched UI box shader ported to WGSL, its draws split where their images outgrow a draw's bindings |
 | `engine2/src/window.rs` | a client's window: SDL3's windows and events on winit, its swap chain a wgpu surface the main camera draws to |
 | `engine2/src/sound.rs` | sound: the card and microphone (SDL3), sounds' files, decoders, voices' Opus |
+| `engine2/src/muffle.rs` | what walls, corners, air and distance take of a sound, in three bands |
 | `engine2/src/reverb.rs` | a room's reverb: how long it rings in three bands |
-| `engine2/src/audio.rs` | WAV files, Steam Audio's effects, and the device, sounds and mixers of s&box before it mixed all in C# (unused now) |
+| `engine2/src/audio.rs` | WAV files, where a sound comes from, and the device, sounds and mixers of s&box before it mixed all in C# (unused now) |
 | `engine2/src/rendermesh.rs` | meshes made at runtime: MeshGlue's render meshes, their vertex and index buffers, managed's vertex layouts |
 | `engine2/src/assets/` | compiled Source 2 resources: the container (`resource.rs`), binary KeyValues 3 (`kv3.rs`) and as text (`kv3text.rs`), models (`model.rs`) and their animations (`anim.rs`), meshes' buffers (`mesh.rs`), textures (`texture.rs`), materials (`material.rs`), paks (`vpk.rs`), entity lumps (`entities.rs`) |
 | `engine2/src/render/` | what a client draws, begun: models on wgpu, with our own `complex` and `blendable` shaders (`shader.wgsl`) |

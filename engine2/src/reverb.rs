@@ -27,7 +27,7 @@ const PARTS: [f32; 2] = [800.0, 8000.0];
 pub const CENTRES: [f32; 3] = [400.0, 2500.0, 12000.0];
 
 /// A one-pole low-pass's step for a frequency.
-fn pole(hz: f32) -> f32 { 1.0 - (-std::f32::consts::TAU * hz / RATE as f32).exp() }
+pub fn pole(hz: f32) -> f32 { 1.0 - (-std::f32::consts::TAU * hz / RATE as f32).exp() }
 
 /// Gains for the three parts (below the first pole, between, above the
 /// second) that together pass each band's centre as asked. The poles are

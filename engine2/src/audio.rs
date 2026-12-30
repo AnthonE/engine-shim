@@ -1,7 +1,8 @@
 //! Sound as s&box had it until it took all its mixing into C# (December
-//! 2026). What it still asks for: Steam Audio's effects, and WAV files read
-//! and written; sound.rs has the rest. What it doesn't: the device's pace, the
-//! sounds and the mixers here, kept with the renderer that ran with them.
+//! 2026). What it still asks for: where a sound comes from, and WAV files read
+//! and written; sound.rs, muffle.rs and reverb.rs have the rest. What it
+//! doesn't: the device's pace, the sounds and the mixers here, kept with the
+//! renderer that ran with them.
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard, OnceLock};
@@ -412,23 +413,6 @@ pub unsafe fn effect<'a>(p: usize) -> Option<&'a mut Effect> {
     if p == 0 { None } else { Some(unsafe { &mut *(p as *mut Effect) }) }
 }
 
-/// The direct path (CDirectEffect): distance, air and what's in the way, as
-/// one gain (Steam Audio applies the three bands as an EQ; here their
-/// mean), from the last buffer's gain to this one's across it.
-pub fn direct(e: &mut Effect, distance: f32, air: [f32; 3], occlusion: f32, transmission: [f32; 3], input: &DeviceBuffers, output: &mut DeviceBuffers) {
-    let band = |i: usize| air[i] * (occlusion + (1.0 - occlusion) * transmission[i]);
-    let gain = (distance * (band(0) + band(1) + band(2)) / 3.0).max(0.0);
-    debug("direct in", &input.bufs[0].0);
-    debug("direct gain", &[gain]);
-    let from = if e.started { e.gains[0] } else { gain };
-    e.gains[0] = gain;
-    e.started = true;
-    for (o, i) in output.bufs.iter_mut().zip(input.bufs.iter()) {
-        o.0.fill(0.0);
-        mix_ramp(&mut o.0, &i.0, from, gain);
-    }
-}
-
 /// Where a sound comes from (CBinauralEffect), as managed's own fallback
 /// (BinauralEffect, `snd_steamaudio 0`) places it: each side's gain from
 /// how far to that side and how far ahead (in the listener's space, x
@@ -789,18 +773,10 @@ mod tests {
     }
 
     #[test]
-    fn effects_attenuate_and_place() {
+    fn a_sound_is_placed() {
         let input = unsafe { device_buffers(new_device_buffers(2)) }.unwrap();
         let output = unsafe { device_buffers(new_device_buffers(2)) }.unwrap();
         for b in input.bufs.iter_mut() { b.0.fill(1.0); }
-        let mut e = Effect::default();
-        // half the distance gain, open air, nothing in the way
-        direct(&mut e, 0.5, [1.0; 3], 1.0, [1.0; 3], input, output);
-        assert!(output.bufs[0].0.iter().all(|&x| (x - 0.5).abs() < 1e-6));
-        // fully behind a wall that lets a fifth through: from 0.5 to 0.1 across the buffer
-        direct(&mut e, 0.5, [1.0; 3], 0.0, [0.2; 3], input, output);
-        assert!((output.bufs[0].0[0] - 0.5).abs() < 1e-6 && (output.bufs[0].0[511] - 0.1).abs() < 2e-3);
-
         // straight to the left: the left side louder, the right near silent
         let mut b = Effect::default();
         binaural(&mut b, [0.0, 1.0, 0.0], 1.0, input, output);

@@ -460,15 +460,8 @@ unsafe fn samples16(p: usize, out: usize, n: u32, interleaved: bool) -> i32 {
 fn mixer<T>(p: usize, f: impl FnOnce(&mut audio::Mixer) -> T, otherwise: T) -> T { audio::with_mixer(p, f).unwrap_or(otherwise) }
 
 // mix buffers: 512 floats, managed's to fill through their pointer
-// Steam Audio's effects (audio.rs): the direct path and where a sound comes
-// from; pathing adds nothing
-pub unsafe fn CDirectEffect_Create() -> usize { audio::new_effect() }
-pub unsafe fn CDirectEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
-pub unsafe fn CDirectEffect_Apply(p: usize, distance: f32, air0: f32, air1: f32, air2: f32, occlusion: f32, t0: f32, t1: f32, t2: f32, input: usize, output: usize) {
-    let (Some(e), Some(i), Some(mut o)) = (unsafe { audio::effect(p) }, unsafe { audio::view(input) }, unsafe { audio::view(output) }) else { return };
-    audio::direct(e, distance, [air0, air1, air2], occlusion, [t0, t1, t2], &i, &mut o);
-    unsafe { audio::give_back(output, &o) }
-}
+// Steam Audio's effects: where a sound comes from (audio.rs; what's in its
+// way and its room are muffle.rs and reverb.rs); pathing adds nothing
 pub unsafe fn CBinauralEffect_Create() -> usize { audio::new_effect() }
 pub unsafe fn CBinauralEffect_Dispose(p: usize) { unsafe { audio::free_effect(p) } }
 pub unsafe fn CBinauralEffect_Apply(p: usize, direction: usize, blend: f32, _nearest: i32, input: usize, output: usize) {
@@ -486,6 +479,14 @@ pub unsafe fn DspInstance_ProcessChannel(_p: usize, input: usize, output: usize,
 
 // what's played, decoded and said (sound.rs). An object here is its own box
 use crate::sound;
+pub unsafe fn CDirectEffect_Create() -> usize { boxed(Some(crate::muffle::Direct::default())) }
+pub unsafe fn CDirectEffect_Dispose(p: usize) { unsafe { unbox::<crate::muffle::Direct>(p) } }
+#[allow(clippy::too_many_arguments)]
+pub unsafe fn CDirectEffect_Apply(p: usize, distance: f32, air0: f32, air1: f32, air2: f32, occlusion: f32, t0: f32, t1: f32, t2: f32, input: usize, output: usize) {
+    let (Some(d), Some(i), Some(mut o)) = (unsafe { at_box::<crate::muffle::Direct>(p) }, unsafe { audio::view(input) }, unsafe { audio::view(output) }) else { return };
+    d.run(distance, [air0, air1, air2], occlusion, [t0, t1, t2], &i, &mut o);
+    unsafe { audio::give_back(output, &o) }
+}
 pub unsafe fn CReverbEffect_Create() -> usize { boxed(Some(crate::reverb::Reverb::default())) }
 pub unsafe fn CReverbEffect_Dispose(p: usize) { unsafe { unbox::<crate::reverb::Reverb>(p) } }
 pub unsafe fn CReverbEffect_Apply(p: usize, low: f32, mid: f32, high: f32, input: usize, output: usize) {
