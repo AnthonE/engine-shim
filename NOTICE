@@ -50,3 +50,7 @@ at the commit in SBOX_PUBLIC_COMMIT: game/addons/tools/Code/ShaderGraph,
 game/editor/ShaderGraph/Code/Nodes and its ShaderTemplate.cs,
 procedural.hlsl, common/utils/normal.hlsl), under the MIT licence:
 Copyright (c) 2025 Facepunch Studios Ltd.
+
+tools/content reads FBX and OBJ files with ufbx (github.com/ufbx/ufbx), under
+the MIT licence: Copyright (c) 2020 Samuli Raivio. Its source isn't here:
+tools/client.sh fetches it from crates.io.

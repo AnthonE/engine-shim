@@ -32,6 +32,16 @@ Works, on this library, with none of Facepunch's downloads:
   compiled here from s&box's open repository (`tools/client.sh`): its
   shaders, its materials, and those models that are only primitives
   (`tools/content`)
+- **Grubs, from its own sources**: hosted, joined in a window and into a
+  match, its menu's scene, its islands, its terrain (meshes it builds as it
+  runs), its grubs and its HUD drawn, with nothing from sbox.game
+  (`tools/grubs.sh`). See the shader held back for it, below
+- **models of mesh files**: `tools/content` compiles FBX, OBJ and DMX, with
+  their bones and skins, body groups, skins, attachments, painted blends and
+  collision. Checked against 98 of Grubs' models as s&box compiled them (its
+  package of May, from the sources of that day): vertices, normals, uvs,
+  weights, skeletons, triangles' facing, masks and attachments agree on all
+  98, and collision on all but four hulls, simplified another way
 
 Doesn't yet, or isn't known to:
 
@@ -39,17 +49,24 @@ Doesn't yet, or isn't known to:
   and `render/`) drew the scene native kept. Native keeps none now, so it
   doesn't build against this s&box; the `render` feature is off by default.
   What it did is in the sections below, and builds at 7336e94
-- **models of mesh files** (FBX, DMX), a sky's cubemap and animations:
-  s&box compiles those natively, and `tools/content` doesn't yet, so they're
-  not drawn (core's `error.vmdl` among them). Nor does s&box's repository
-  have its images, so core's materials are their shaders' plain default
-  colours. Textures are written uncompressed (RGBA8888)
+- **what `tools/content` leaves out**: animations (a grub stands in its bind
+  pose), hitboxes, jiggle bones, game data, an FBX's vertex colours, a sky's
+  cubemap, and levels of detail s&box would simplify (the whole mesh is drawn
+  at every one). Each model says what it's without
+- **s&box's own models and images**: its repository names 5,185 mesh files and
+  has one, and has next to no images, so the engine's and Citizen's models
+  aren't drawn, and their materials are plain colours (a grub's skin)
+- **a panel with a CSS filter** crashes lavapipe: `ui_filter` drawn with
+  `ui_cssbox_batched` reads through an empty descriptor in Mesa 25.2.8's
+  code. It does with s&box's own compiled models too, and without the game's
+  shaders. Whether a real GPU minds isn't known. Grubs was seen with
+  `game/core/shaders/ui/ui_filter.shader_c` moved away, its filtered panels
+  missing or drawn over others
 - **sound**: s&box mixes in C# and wants a device to play to
   (`AudioNative`): not answered yet, so a client is silent
 - **models**: `ModelAnimationInstance` (a model's pose) is ported and
   tested by itself, not yet seen in a game. s&box's new animation graphs (`HAnimGraph2`) are stubs
-- **Sandbox and Grubs** (`SANDBOX_COMMIT`, `tools/fullgame.sh`,
-  `tools/grubs.sh`), the Windows build and `tools/build.sh`'s packages
+- **Sandbox** (`SANDBOX_COMMIT`, `tools/fullgame.sh`), the Windows build and `tools/build.sh`'s packages
   haven't been tried on it
 - **a game's code isn't sandboxed.** s&box now sandboxes games with its own
   build of .NET, which its download brings; on Microsoft's, which this uses,
@@ -1879,7 +1896,7 @@ and Facepunch's artifact download (`Setup.sh`) is never run.
 | `tools/package.sh` | a package's files from sbox.game, at their game paths, for development (never committed) |
 | `tools/surfacerig.sh`, `tools/surfacerig/` | balls and boxes of core's surfaces, and how they bounce, slide, weigh and trace |
 | `tools/client.sh` | what a client that draws needs: meshoptimizer, Slang, the engine's shaders and content compiled |
-| `tools/content/` | compiles materials (s&box's own open `MaterialCompile`), the textures their shaders make of their images, and models that are only primitives |
+| `tools/content/` | compiles materials (s&box's own open `MaterialCompile`), the textures their shaders make of their images, and models of mesh files (FBX and OBJ through ufbx, DMX) or primitives |
 | `tools/play.sh` | Sandbox hosted here and joined in a window: play it |
 | `tools/build.sh` | a game as a player installs it: one folder with the runtime, the engine and the game, and its `host` and `play` (Linux, or Windows cross-compiled) |
 | `tools/depot.py` | a build as the Elo Pros launcher installs it: its depot and manifest, and the files to serve |

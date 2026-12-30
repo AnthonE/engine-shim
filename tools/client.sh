@@ -8,10 +8,13 @@
 # - the engine's shaders (MIT, game/core/shaders), compiled here by s&box's
 #   ShaderCompiler. That takes some minutes of every core, once: only what
 #   changed is compiled again
-# - the engine's materials and simple models (MIT, game/core), compiled by
-#   tools/content. s&box's repository has no images, so they're plain colours.
-#   For a game's own: dotnet run --project tools/content -c Release
-#   -p:Sbox=<sbox-public> -- <sbox-public> <game>/Assets .
+# - the engine's and Citizen's materials and simple models (MIT, game/core and
+#   game/addons/citizen), compiled by tools/content, which reads mesh files
+#   with ufbx (MIT, its source from crates.io). s&box's repository has no
+#   images and no mesh files, so its materials are plain colours.
+# A game's own content, its models of mesh files too, and its shaders:
+#   dotnet tools/content/bin/Release/net11.0/shimcontent.dll <sbox-public> <game>/Assets .
+#   (cd <sbox-public>/game && ./bin/managed/ShaderCompiler -slang -assets <game>/Assets)
 # Run after tools/setup.sh, from the repository's root. Wants a C++ compiler,
 # python3 and unzip.
 #   sh tools/client.sh [sbox-public dir]
@@ -19,6 +22,7 @@ set -e
 ROOT=$(pwd)
 SBOX=$(cd "${1:-$ROOT/../sbox-public}" && pwd)
 SLANGPY=0.43.1
+UFBX=0.11.8
 [ -z "$DOTNET_ROOT" ] && [ ! -x "$HOME/.dotnet/dotnet" ] && command -v dotnet >/dev/null && DOTNET_ROOT=$(dirname "$(readlink -f "$(command -v dotnet)")")
 export DOTNET_ROOT=${DOTNET_ROOT:-$HOME/.dotnet} PATH=$HOME/.dotnet:$PATH
 natives=$SBOX/game/bin/linuxsteamrt64
@@ -42,7 +46,16 @@ fi
 
 dotnet build "$SBOX/engine/Tools/ShaderCompiler/ShaderCompiler.csproj" -c Release -v q -p:ApplicationIcon=
 (cd "$SBOX/game" && ./bin/managed/ShaderCompiler -slang)
-# what it can't make yet (models of mesh files, a sky's cubemap) it lists
+# what it can't make (its mesh file isn't there, a sky's cubemap) it lists
 dotnet build "$ROOT/tools/content" -c Release -v q -p:Sbox="$SBOX"
-dotnet "$ROOT/tools/content/bin/Release/net11.0/shimcontent.dll" "$SBOX" "$SBOX/game/core" . | grep -v 'default colour instead' || true
+tool=$ROOT/tools/content/bin/Release/net11.0
+if [ ! -e "$tool/libshimmesh.so" ] || [ "$ROOT/tools/content/mesh.c" -nt "$tool/libshimmesh.so" ]; then
+	t=$(mktemp -d)
+	curl -sSfL "https://static.crates.io/crates/ufbx/ufbx-$UFBX.crate" | tar xz -C "$t"
+	cc -O2 -shared -fPIC -I"$t/ufbx-$UFBX/ufbx" -o "$tool/libshimmesh.so" "$ROOT/tools/content/mesh.c" "$t/ufbx-$UFBX/ufbx/ufbx.c" -lm
+	rm -rf "$t"
+fi
+for root in "$SBOX/game/core" "$SBOX/game/addons/citizen/Assets"; do
+	dotnet "$tool/shimcontent.dll" "$SBOX" "$root" . | tail -n 1
+done
 echo "client: ready"
